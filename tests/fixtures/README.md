@@ -40,3 +40,18 @@ encoding specifies.
 | `retrieve.json` | `bedrock-agent-runtime` `Retrieve` |
 | `retrieve_and_generate.json` | `bedrock-agent-runtime` `RetrieveAndGenerate` |
 
+## Reproducing
+
+```bash
+uv venv .cap && uv pip install --python .cap/bin/python \
+  strands-agents==1.68.0 opentelemetry-instrumentation-botocore==0.66b2 \
+  opentelemetry-sdk opentelemetry-exporter-otlp-proto-common boto3
+cd capture
+../.cap/bin/python capture_strands.py single_agent_tool out.json
+OTEL_SEMCONV_STABILITY_OPT_IN=gen_ai_latest_experimental ../.cap/bin/python capture_strands.py single_agent_tool out.json
+../.cap/bin/python capture_botocore.py <out_dir>
+```
+
+Timestamps, trace IDs, span IDs and cycle UUIDs change between runs. Everything else is deterministic.
+Behaviour that the design depends on is pinned by
+`packages/python/tests/test_fixture_contracts.py`.
