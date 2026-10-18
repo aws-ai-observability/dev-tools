@@ -1,0 +1,2736 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "telemetry.sdk.language",
+            "value": {
+              "stringValue": "python"
+            }
+          },
+          {
+            "key": "telemetry.sdk.name",
+            "value": {
+              "stringValue": "opentelemetry"
+            }
+          },
+          {
+            "key": "telemetry.sdk.version",
+            "value": {
+              "stringValue": "1.45.2"
+            }
+          },
+          {
+            "key": "service.instance.id",
+            "value": {
+              "stringValue": "85894317-7f9a-4080-a4cf-f1e429b31e3f"
+            }
+          },
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "fixture-agent"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "strands.telemetry.tracer"
+          },
+          "spans": [
+            {
+              "attributes": [
+                {
+                  "key": "gen_ai.event.start_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:11.148987+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.system",
+                  "value": {
+                    "stringValue": "strands-agents"
+                  }
+                },
+                {
+                  "key": "session.id",
+                  "value": {
+                    "stringValue": "synthetic-session-0001"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "scripted.fixture-model-v1"
+                  }
+                },
+                {
+                  "key": "gen_ai.event.end_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:11.149186+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.prompt_tokens",
+                  "value": {
+                    "intValue": "200"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "200"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.completion_tokens",
+                  "value": {
+                    "intValue": "18"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "18"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.total_tokens",
+                  "value": {
+                    "intValue": "218"
+                  }
+                },
+                {
+                  "key": "gen_ai.server.request.duration",
+                  "value": {
+                    "intValue": "95"
+                  }
+                }
+              ],
+              "endTimeUnixNano": "1795843451149202117",
+              "events": [
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"text\": \"Where is order A-100?\"}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.user.message",
+                  "timeUnixNano": "1795843451149014643"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "finish_reason",
+                      "value": {
+                        "stringValue": "tool_use"
+                      }
+                    },
+                    {
+                      "key": "message",
+                      "value": {
+                        "stringValue": "[{\"toolUse\": {\"toolUseId\": \"tooluse_1000\", \"name\": \"lookup_order_status\", \"input\": {\"order_id\": \"A-100\"}}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.choice",
+                  "timeUnixNano": "1795843451149183273"
+                }
+              ],
+              "flags": 256,
+              "kind": "SPAN_KIND_INTERNAL",
+              "name": "chat",
+              "parentSpanId": "4fcae3d70490ef38",
+              "spanId": "4a48c2f357921d60",
+              "startTimeUnixNano": "1795843451148985549",
+              "status": {
+                "code": "STATUS_CODE_OK"
+              },
+              "traceId": "4808b42ba109fe310750685da67963d3"
+            },
+            {
+              "attributes": [
+                {
+                  "key": "gen_ai.event.start_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:11.149661+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.system",
+                  "value": {
+                    "stringValue": "strands-agents"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "lookup_order_status"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "tooluse_1000"
+                  }
+                },
+                {
+                  "key": "session.id",
+                  "value": {
+                    "stringValue": "synthetic-session-0001"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.description",
+                  "value": {
+                    "stringValue": "Return the shipping status for a synthetic order ID."
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.json_schema",
+                  "value": {
+                    "stringValue": "{\"properties\": {\"order_id\": {\"description\": \"Parameter order_id\", \"type\": \"string\"}}, \"required\": [\"order_id\"], \"type\": \"object\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.event.end_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:11.150119+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.status",
+                  "value": {
+                    "stringValue": "success"
+                  }
+                }
+              ],
+              "endTimeUnixNano": "1795843451150131904",
+              "events": [
+                {
+                  "attributes": [
+                    {
+                      "key": "role",
+                      "value": {
+                        "stringValue": "tool"
+                      }
+                    },
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "{\"order_id\": \"A-100\"}"
+                      }
+                    },
+                    {
+                      "key": "id",
+                      "value": {
+                        "stringValue": "tooluse_1000"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.tool.message",
+                  "timeUnixNano": "1795843451149684803"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "message",
+                      "value": {
+                        "stringValue": "[{\"text\": \"order A-100: shipped\"}]"
+                      }
+                    },
+                    {
+                      "key": "id",
+                      "value": {
+                        "stringValue": "tooluse_1000"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.choice",
+                  "timeUnixNano": "1795843451150115625"
+                }
+              ],
+              "flags": 256,
+              "kind": "SPAN_KIND_INTERNAL",
+              "name": "execute_tool lookup_order_status",
+              "parentSpanId": "4fcae3d70490ef38",
+              "spanId": "62b864494c9549a9",
+              "startTimeUnixNano": "1795843451149659327",
+              "status": {
+                "code": "STATUS_CODE_OK"
+              },
+              "traceId": "4808b42ba109fe310750685da67963d3"
+            },
+            {
+              "attributes": [
+                {
+                  "key": "gen_ai.event.start_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:11.148757+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_event_loop_cycle"
+                  }
+                },
+                {
+                  "key": "gen_ai.system",
+                  "value": {
+                    "stringValue": "strands-agents"
+                  }
+                },
+                {
+                  "key": "event_loop.cycle_id",
+                  "value": {
+                    "stringValue": "f536374e-9796-4ff6-80db-576472336cd3"
+                  }
+                },
+                {
+                  "key": "session.id",
+                  "value": {
+                    "stringValue": "synthetic-session-0001"
+                  }
+                },
+                {
+                  "key": "gen_ai.event.end_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:11.150426+00:00"
+                  }
+                }
+              ],
+              "endTimeUnixNano": "1795843451150432797",
+              "events": [
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"text\": \"Where is order A-100?\"}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.user.message",
+                  "timeUnixNano": "1795843451148787846"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "message",
+                      "value": {
+                        "stringValue": "[{\"toolUse\": {\"toolUseId\": \"tooluse_1000\", \"name\": \"lookup_order_status\", \"input\": {\"order_id\": \"A-100\"}}}]"
+                      }
+                    },
+                    {
+                      "key": "tool.result",
+                      "value": {
+                        "stringValue": "[{\"toolResult\": {\"toolUseId\": \"tooluse_1000\", \"status\": \"success\", \"content\": [{\"text\": \"order A-100: shipped\"}]}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.choice",
+                  "timeUnixNano": "1795843451150423229"
+                }
+              ],
+              "flags": 256,
+              "kind": "SPAN_KIND_INTERNAL",
+              "name": "execute_event_loop_cycle",
+              "parentSpanId": "c3302046588807a0",
+              "spanId": "4fcae3d70490ef38",
+              "startTimeUnixNano": "1795843451148754625",
+              "status": {
+                "code": "STATUS_CODE_OK"
+              },
+              "traceId": "4808b42ba109fe310750685da67963d3"
+            },
+            {
+              "attributes": [
+                {
+                  "key": "gen_ai.event.start_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:11.150664+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.system",
+                  "value": {
+                    "stringValue": "strands-agents"
+                  }
+                },
+                {
+                  "key": "session.id",
+                  "value": {
+                    "stringValue": "synthetic-session-0001"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "scripted.fixture-model-v1"
+                  }
+                },
+                {
+                  "key": "gen_ai.event.end_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:11.150871+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.prompt_tokens",
+                  "value": {
+                    "intValue": "230"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "230"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.completion_tokens",
+                  "value": {
+                    "intValue": "18"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "18"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.total_tokens",
+                  "value": {
+                    "intValue": "248"
+                  }
+                },
+                {
+                  "key": "gen_ai.server.request.duration",
+                  "value": {
+                    "intValue": "95"
+                  }
+                }
+              ],
+              "endTimeUnixNano": "1795843451150881100",
+              "events": [
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"text\": \"Where is order A-100?\"}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.user.message",
+                  "timeUnixNano": "1795843451150680562"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolUse\": {\"toolUseId\": \"tooluse_1000\", \"name\": \"lookup_order_status\", \"input\": {\"order_id\": \"A-100\"}}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.assistant.message",
+                  "timeUnixNano": "1795843451150692223"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolResult\": {\"toolUseId\": \"tooluse_1000\", \"status\": \"success\", \"content\": [{\"text\": \"order A-100: shipped\"}]}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.tool.message",
+                  "timeUnixNano": "1795843451150702602"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "finish_reason",
+                      "value": {
+                        "stringValue": "tool_use"
+                      }
+                    },
+                    {
+                      "key": "message",
+                      "value": {
+                        "stringValue": "[{\"toolUse\": {\"toolUseId\": \"tooluse_1001\", \"name\": \"lookup_order_status\", \"input\": {\"order_id\": \"A-100\"}}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.choice",
+                  "timeUnixNano": "1795843451150869008"
+                }
+              ],
+              "flags": 256,
+              "kind": "SPAN_KIND_INTERNAL",
+              "name": "chat",
+              "parentSpanId": "6f6a55ab0fe846f7",
+              "spanId": "629bdbcb0a2fc49a",
+              "startTimeUnixNano": "1795843451150663300",
+              "status": {
+                "code": "STATUS_CODE_OK"
+              },
+              "traceId": "4808b42ba109fe310750685da67963d3"
+            },
+            {
+              "attributes": [
+                {
+                  "key": "gen_ai.event.start_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:11.151119+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.system",
+                  "value": {
+                    "stringValue": "strands-agents"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "lookup_order_status"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "tooluse_1001"
+                  }
+                },
+                {
+                  "key": "session.id",
+                  "value": {
+                    "stringValue": "synthetic-session-0001"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.description",
+                  "value": {
+                    "stringValue": "Return the shipping status for a synthetic order ID."
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.json_schema",
+                  "value": {
+                    "stringValue": "{\"properties\": {\"order_id\": {\"description\": \"Parameter order_id\", \"type\": \"string\"}}, \"required\": [\"order_id\"], \"type\": \"object\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.event.end_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:11.151336+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.status",
+                  "value": {
+                    "stringValue": "success"
+                  }
+                }
+              ],
+              "endTimeUnixNano": "1795843451151344361",
+              "events": [
+                {
+                  "attributes": [
+                    {
+                      "key": "role",
+                      "value": {
+                        "stringValue": "tool"
+                      }
+                    },
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "{\"order_id\": \"A-100\"}"
+                      }
+                    },
+                    {
+                      "key": "id",
+                      "value": {
+                        "stringValue": "tooluse_1001"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.tool.message",
+                  "timeUnixNano": "1795843451151137932"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "message",
+                      "value": {
+                        "stringValue": "[{\"text\": \"order A-100: shipped\"}]"
+                      }
+                    },
+                    {
+                      "key": "id",
+                      "value": {
+                        "stringValue": "tooluse_1001"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.choice",
+                  "timeUnixNano": "1795843451151334332"
+                }
+              ],
+              "flags": 256,
+              "kind": "SPAN_KIND_INTERNAL",
+              "name": "execute_tool lookup_order_status",
+              "parentSpanId": "6f6a55ab0fe846f7",
+              "spanId": "b07c534307eb9f61",
+              "startTimeUnixNano": "1795843451151118115",
+              "status": {
+                "code": "STATUS_CODE_OK"
+              },
+              "traceId": "4808b42ba109fe310750685da67963d3"
+            },
+            {
+              "attributes": [
+                {
+                  "key": "gen_ai.event.start_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:11.150513+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_event_loop_cycle"
+                  }
+                },
+                {
+                  "key": "gen_ai.system",
+                  "value": {
+                    "stringValue": "strands-agents"
+                  }
+                },
+                {
+                  "key": "event_loop.cycle_id",
+                  "value": {
+                    "stringValue": "190da27b-a1d3-46f3-ada3-4b89bda51d8c"
+                  }
+                },
+                {
+                  "key": "session.id",
+                  "value": {
+                    "stringValue": "synthetic-session-0001"
+                  }
+                },
+                {
+                  "key": "event_loop.parent_cycle_id",
+                  "value": {
+                    "stringValue": "f536374e-9796-4ff6-80db-576472336cd3"
+                  }
+                },
+                {
+                  "key": "gen_ai.event.end_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:11.151542+00:00"
+                  }
+                }
+              ],
+              "endTimeUnixNano": "1795843451151548275",
+              "events": [
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"text\": \"Where is order A-100?\"}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.user.message",
+                  "timeUnixNano": "1795843451150531729"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolUse\": {\"toolUseId\": \"tooluse_1000\", \"name\": \"lookup_order_status\", \"input\": {\"order_id\": \"A-100\"}}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.assistant.message",
+                  "timeUnixNano": "1795843451150541717"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolResult\": {\"toolUseId\": \"tooluse_1000\", \"status\": \"success\", \"content\": [{\"text\": \"order A-100: shipped\"}]}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.tool.message",
+                  "timeUnixNano": "1795843451150549802"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "message",
+                      "value": {
+                        "stringValue": "[{\"toolUse\": {\"toolUseId\": \"tooluse_1001\", \"name\": \"lookup_order_status\", \"input\": {\"order_id\": \"A-100\"}}}]"
+                      }
+                    },
+                    {
+                      "key": "tool.result",
+                      "value": {
+                        "stringValue": "[{\"toolResult\": {\"toolUseId\": \"tooluse_1001\", \"status\": \"success\", \"content\": [{\"text\": \"order A-100: shipped\"}]}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.choice",
+                  "timeUnixNano": "1795843451151540441"
+                }
+              ],
+              "flags": 256,
+              "kind": "SPAN_KIND_INTERNAL",
+              "name": "execute_event_loop_cycle",
+              "parentSpanId": "c3302046588807a0",
+              "spanId": "6f6a55ab0fe846f7",
+              "startTimeUnixNano": "1795843451150512253",
+              "status": {
+                "code": "STATUS_CODE_OK"
+              },
+              "traceId": "4808b42ba109fe310750685da67963d3"
+            },
+            {
+              "attributes": [
+                {
+                  "key": "gen_ai.event.start_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:11.151746+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.system",
+                  "value": {
+                    "stringValue": "strands-agents"
+                  }
+                },
+                {
+                  "key": "session.id",
+                  "value": {
+                    "stringValue": "synthetic-session-0001"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "scripted.fixture-model-v1"
+                  }
+                },
+                {
+                  "key": "gen_ai.event.end_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:11.151912+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.prompt_tokens",
+                  "value": {
+                    "intValue": "260"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "260"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.completion_tokens",
+                  "value": {
+                    "intValue": "18"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "18"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.total_tokens",
+                  "value": {
+                    "intValue": "278"
+                  }
+                },
+                {
+                  "key": "gen_ai.server.request.duration",
+                  "value": {
+                    "intValue": "95"
+                  }
+                }
+              ],
+              "endTimeUnixNano": "1795843451151920819",
+              "events": [
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"text\": \"Where is order A-100?\"}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.user.message",
+                  "timeUnixNano": "1795843451151759864"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolUse\": {\"toolUseId\": \"tooluse_1000\", \"name\": \"lookup_order_status\", \"input\": {\"order_id\": \"A-100\"}}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.assistant.message",
+                  "timeUnixNano": "1795843451151767688"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolResult\": {\"toolUseId\": \"tooluse_1000\", \"status\": \"success\", \"content\": [{\"text\": \"order A-100: shipped\"}]}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.tool.message",
+                  "timeUnixNano": "1795843451151774921"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolUse\": {\"toolUseId\": \"tooluse_1001\", \"name\": \"lookup_order_status\", \"input\": {\"order_id\": \"A-100\"}}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.assistant.message",
+                  "timeUnixNano": "1795843451151781333"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolResult\": {\"toolUseId\": \"tooluse_1001\", \"status\": \"success\", \"content\": [{\"text\": \"order A-100: shipped\"}]}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.tool.message",
+                  "timeUnixNano": "1795843451151787535"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "finish_reason",
+                      "value": {
+                        "stringValue": "tool_use"
+                      }
+                    },
+                    {
+                      "key": "message",
+                      "value": {
+                        "stringValue": "[{\"toolUse\": {\"toolUseId\": \"tooluse_1002\", \"name\": \"lookup_order_status\", \"input\": {\"order_id\": \"A-100\"}}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.choice",
+                  "timeUnixNano": "1795843451151911532"
+                }
+              ],
+              "flags": 256,
+              "kind": "SPAN_KIND_INTERNAL",
+              "name": "chat",
+              "parentSpanId": "3cefcf6d62e01681",
+              "spanId": "c6363b137ded57c4",
+              "startTimeUnixNano": "1795843451151745528",
+              "status": {
+                "code": "STATUS_CODE_OK"
+              },
+              "traceId": "4808b42ba109fe310750685da67963d3"
+            },
+            {
+              "attributes": [
+                {
+                  "key": "gen_ai.event.start_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:11.152119+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.system",
+                  "value": {
+                    "stringValue": "strands-agents"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "lookup_order_status"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "tooluse_1002"
+                  }
+                },
+                {
+                  "key": "session.id",
+                  "value": {
+                    "stringValue": "synthetic-session-0001"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.description",
+                  "value": {
+                    "stringValue": "Return the shipping status for a synthetic order ID."
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.json_schema",
+                  "value": {
+                    "stringValue": "{\"properties\": {\"order_id\": {\"description\": \"Parameter order_id\", \"type\": \"string\"}}, \"required\": [\"order_id\"], \"type\": \"object\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.event.end_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:11.152303+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.status",
+                  "value": {
+                    "stringValue": "success"
+                  }
+                }
+              ],
+              "endTimeUnixNano": "1795843451152310936",
+              "events": [
+                {
+                  "attributes": [
+                    {
+                      "key": "role",
+                      "value": {
+                        "stringValue": "tool"
+                      }
+                    },
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "{\"order_id\": \"A-100\"}"
+                      }
+                    },
+                    {
+                      "key": "id",
+                      "value": {
+                        "stringValue": "tooluse_1002"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.tool.message",
+                  "timeUnixNano": "1795843451152136195"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "message",
+                      "value": {
+                        "stringValue": "[{\"text\": \"order A-100: shipped\"}]"
+                      }
+                    },
+                    {
+                      "key": "id",
+                      "value": {
+                        "stringValue": "tooluse_1002"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.choice",
+                  "timeUnixNano": "1795843451152301539"
+                }
+              ],
+              "flags": 256,
+              "kind": "SPAN_KIND_INTERNAL",
+              "name": "execute_tool lookup_order_status",
+              "parentSpanId": "3cefcf6d62e01681",
+              "spanId": "f3900c03f52589ce",
+              "startTimeUnixNano": "1795843451152118132",
+              "status": {
+                "code": "STATUS_CODE_OK"
+              },
+              "traceId": "4808b42ba109fe310750685da67963d3"
+            },
+            {
+              "attributes": [
+                {
+                  "key": "gen_ai.event.start_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:11.151602+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_event_loop_cycle"
+                  }
+                },
+                {
+                  "key": "gen_ai.system",
+                  "value": {
+                    "stringValue": "strands-agents"
+                  }
+                },
+                {
+                  "key": "event_loop.cycle_id",
+                  "value": {
+                    "stringValue": "8122f2b8-18a6-4771-9298-5459217fd207"
+                  }
+                },
+                {
+                  "key": "session.id",
+                  "value": {
+                    "stringValue": "synthetic-session-0001"
+                  }
+                },
+                {
+                  "key": "event_loop.parent_cycle_id",
+                  "value": {
+                    "stringValue": "190da27b-a1d3-46f3-ada3-4b89bda51d8c"
+                  }
+                },
+                {
+                  "key": "gen_ai.event.end_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:11.152474+00:00"
+                  }
+                }
+              ],
+              "endTimeUnixNano": "1795843451152479866",
+              "events": [
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"text\": \"Where is order A-100?\"}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.user.message",
+                  "timeUnixNano": "1795843451151617012"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolUse\": {\"toolUseId\": \"tooluse_1000\", \"name\": \"lookup_order_status\", \"input\": {\"order_id\": \"A-100\"}}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.assistant.message",
+                  "timeUnixNano": "1795843451151625868"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolResult\": {\"toolUseId\": \"tooluse_1000\", \"status\": \"success\", \"content\": [{\"text\": \"order A-100: shipped\"}]}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.tool.message",
+                  "timeUnixNano": "1795843451151633311"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolUse\": {\"toolUseId\": \"tooluse_1001\", \"name\": \"lookup_order_status\", \"input\": {\"order_id\": \"A-100\"}}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.assistant.message",
+                  "timeUnixNano": "1795843451151639894"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolResult\": {\"toolUseId\": \"tooluse_1001\", \"status\": \"success\", \"content\": [{\"text\": \"order A-100: shipped\"}]}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.tool.message",
+                  "timeUnixNano": "1795843451151646035"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "message",
+                      "value": {
+                        "stringValue": "[{\"toolUse\": {\"toolUseId\": \"tooluse_1002\", \"name\": \"lookup_order_status\", \"input\": {\"order_id\": \"A-100\"}}}]"
+                      }
+                    },
+                    {
+                      "key": "tool.result",
+                      "value": {
+                        "stringValue": "[{\"toolResult\": {\"toolUseId\": \"tooluse_1002\", \"status\": \"success\", \"content\": [{\"text\": \"order A-100: shipped\"}]}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.choice",
+                  "timeUnixNano": "1795843451152473194"
+                }
+              ],
+              "flags": 256,
+              "kind": "SPAN_KIND_INTERNAL",
+              "name": "execute_event_loop_cycle",
+              "parentSpanId": "c3302046588807a0",
+              "spanId": "3cefcf6d62e01681",
+              "startTimeUnixNano": "1795843451151601533",
+              "status": {
+                "code": "STATUS_CODE_OK"
+              },
+              "traceId": "4808b42ba109fe310750685da67963d3"
+            },
+            {
+              "attributes": [
+                {
+                  "key": "gen_ai.event.start_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:11.152708+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.system",
+                  "value": {
+                    "stringValue": "strands-agents"
+                  }
+                },
+                {
+                  "key": "session.id",
+                  "value": {
+                    "stringValue": "synthetic-session-0001"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "scripted.fixture-model-v1"
+                  }
+                },
+                {
+                  "key": "gen_ai.event.end_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:11.152897+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.prompt_tokens",
+                  "value": {
+                    "intValue": "290"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "290"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.completion_tokens",
+                  "value": {
+                    "intValue": "18"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "18"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.total_tokens",
+                  "value": {
+                    "intValue": "308"
+                  }
+                },
+                {
+                  "key": "gen_ai.server.request.duration",
+                  "value": {
+                    "intValue": "95"
+                  }
+                }
+              ],
+              "endTimeUnixNano": "1795843451152905137",
+              "events": [
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"text\": \"Where is order A-100?\"}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.user.message",
+                  "timeUnixNano": "1795843451152722732"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolUse\": {\"toolUseId\": \"tooluse_1000\", \"name\": \"lookup_order_status\", \"input\": {\"order_id\": \"A-100\"}}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.assistant.message",
+                  "timeUnixNano": "1795843451152730807"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolResult\": {\"toolUseId\": \"tooluse_1000\", \"status\": \"success\", \"content\": [{\"text\": \"order A-100: shipped\"}]}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.tool.message",
+                  "timeUnixNano": "1795843451152737329"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolUse\": {\"toolUseId\": \"tooluse_1001\", \"name\": \"lookup_order_status\", \"input\": {\"order_id\": \"A-100\"}}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.assistant.message",
+                  "timeUnixNano": "1795843451152743310"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolResult\": {\"toolUseId\": \"tooluse_1001\", \"status\": \"success\", \"content\": [{\"text\": \"order A-100: shipped\"}]}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.tool.message",
+                  "timeUnixNano": "1795843451152749281"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolUse\": {\"toolUseId\": \"tooluse_1002\", \"name\": \"lookup_order_status\", \"input\": {\"order_id\": \"A-100\"}}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.assistant.message",
+                  "timeUnixNano": "1795843451152755061"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolResult\": {\"toolUseId\": \"tooluse_1002\", \"status\": \"success\", \"content\": [{\"text\": \"order A-100: shipped\"}]}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.tool.message",
+                  "timeUnixNano": "1795843451152760742"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "finish_reason",
+                      "value": {
+                        "stringValue": "tool_use"
+                      }
+                    },
+                    {
+                      "key": "message",
+                      "value": {
+                        "stringValue": "[{\"toolUse\": {\"toolUseId\": \"tooluse_1003\", \"name\": \"lookup_order_status\", \"input\": {\"order_id\": \"A-100\"}}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.choice",
+                  "timeUnixNano": "1795843451152896281"
+                }
+              ],
+              "flags": 256,
+              "kind": "SPAN_KIND_INTERNAL",
+              "name": "chat",
+              "parentSpanId": "887dee70a9c9f586",
+              "spanId": "59374a1f9811b88a",
+              "startTimeUnixNano": "1795843451152708145",
+              "status": {
+                "code": "STATUS_CODE_OK"
+              },
+              "traceId": "4808b42ba109fe310750685da67963d3"
+            },
+            {
+              "attributes": [
+                {
+                  "key": "gen_ai.event.start_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:11.153077+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.system",
+                  "value": {
+                    "stringValue": "strands-agents"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "lookup_order_status"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "tooluse_1003"
+                  }
+                },
+                {
+                  "key": "session.id",
+                  "value": {
+                    "stringValue": "synthetic-session-0001"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.description",
+                  "value": {
+                    "stringValue": "Return the shipping status for a synthetic order ID."
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.json_schema",
+                  "value": {
+                    "stringValue": "{\"properties\": {\"order_id\": {\"description\": \"Parameter order_id\", \"type\": \"string\"}}, \"required\": [\"order_id\"], \"type\": \"object\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.event.end_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:11.153253+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.status",
+                  "value": {
+                    "stringValue": "success"
+                  }
+                }
+              ],
+              "endTimeUnixNano": "1795843451153260139",
+              "events": [
+                {
+                  "attributes": [
+                    {
+                      "key": "role",
+                      "value": {
+                        "stringValue": "tool"
+                      }
+                    },
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "{\"order_id\": \"A-100\"}"
+                      }
+                    },
+                    {
+                      "key": "id",
+                      "value": {
+                        "stringValue": "tooluse_1003"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.tool.message",
+                  "timeUnixNano": "1795843451153093373"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "message",
+                      "value": {
+                        "stringValue": "[{\"text\": \"order A-100: shipped\"}]"
+                      }
+                    },
+                    {
+                      "key": "id",
+                      "value": {
+                        "stringValue": "tooluse_1003"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.choice",
+                  "timeUnixNano": "1795843451153251232"
+                }
+              ],
+              "flags": 256,
+              "kind": "SPAN_KIND_INTERNAL",
+              "name": "execute_tool lookup_order_status",
+              "parentSpanId": "887dee70a9c9f586",
+              "spanId": "3661f397beba1ebd",
+              "startTimeUnixNano": "1795843451153076101",
+              "status": {
+                "code": "STATUS_CODE_OK"
+              },
+              "traceId": "4808b42ba109fe310750685da67963d3"
+            },
+            {
+              "attributes": [
+                {
+                  "key": "gen_ai.event.start_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:11.152546+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_event_loop_cycle"
+                  }
+                },
+                {
+                  "key": "gen_ai.system",
+                  "value": {
+                    "stringValue": "strands-agents"
+                  }
+                },
+                {
+                  "key": "event_loop.cycle_id",
+                  "value": {
+                    "stringValue": "f27b73e2-4341-499e-87df-751ae24c5b0e"
+                  }
+                },
+                {
+                  "key": "session.id",
+                  "value": {
+                    "stringValue": "synthetic-session-0001"
+                  }
+                },
+                {
+                  "key": "event_loop.parent_cycle_id",
+                  "value": {
+                    "stringValue": "8122f2b8-18a6-4771-9298-5459217fd207"
+                  }
+                },
+                {
+                  "key": "gen_ai.event.end_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:11.153422+00:00"
+                  }
+                }
+              ],
+              "endTimeUnixNano": "1795843451153427937",
+              "events": [
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"text\": \"Where is order A-100?\"}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.user.message",
+                  "timeUnixNano": "1795843451152560905"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolUse\": {\"toolUseId\": \"tooluse_1000\", \"name\": \"lookup_order_status\", \"input\": {\"order_id\": \"A-100\"}}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.assistant.message",
+                  "timeUnixNano": "1795843451152569571"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolResult\": {\"toolUseId\": \"tooluse_1000\", \"status\": \"success\", \"content\": [{\"text\": \"order A-100: shipped\"}]}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.tool.message",
+                  "timeUnixNano": "1795843451152576453"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolUse\": {\"toolUseId\": \"tooluse_1001\", \"name\": \"lookup_order_status\", \"input\": {\"order_id\": \"A-100\"}}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.assistant.message",
+                  "timeUnixNano": "1795843451152582605"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolResult\": {\"toolUseId\": \"tooluse_1001\", \"status\": \"success\", \"content\": [{\"text\": \"order A-100: shipped\"}]}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.tool.message",
+                  "timeUnixNano": "1795843451152589117"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolUse\": {\"toolUseId\": \"tooluse_1002\", \"name\": \"lookup_order_status\", \"input\": {\"order_id\": \"A-100\"}}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.assistant.message",
+                  "timeUnixNano": "1795843451152595158"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolResult\": {\"toolUseId\": \"tooluse_1002\", \"status\": \"success\", \"content\": [{\"text\": \"order A-100: shipped\"}]}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.tool.message",
+                  "timeUnixNano": "1795843451152601369"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "message",
+                      "value": {
+                        "stringValue": "[{\"toolUse\": {\"toolUseId\": \"tooluse_1003\", \"name\": \"lookup_order_status\", \"input\": {\"order_id\": \"A-100\"}}}]"
+                      }
+                    },
+                    {
+                      "key": "tool.result",
+                      "value": {
+                        "stringValue": "[{\"toolResult\": {\"toolUseId\": \"tooluse_1003\", \"status\": \"success\", \"content\": [{\"text\": \"order A-100: shipped\"}]}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.choice",
+                  "timeUnixNano": "1795843451153420824"
+                }
+              ],
+              "flags": 256,
+              "kind": "SPAN_KIND_INTERNAL",
+              "name": "execute_event_loop_cycle",
+              "parentSpanId": "c3302046588807a0",
+              "spanId": "887dee70a9c9f586",
+              "startTimeUnixNano": "1795843451152545286",
+              "status": {
+                "code": "STATUS_CODE_OK"
+              },
+              "traceId": "4808b42ba109fe310750685da67963d3"
+            },
+            {
+              "attributes": [
+                {
+                  "key": "gen_ai.event.start_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:11.153665+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.system",
+                  "value": {
+                    "stringValue": "strands-agents"
+                  }
+                },
+                {
+                  "key": "session.id",
+                  "value": {
+                    "stringValue": "synthetic-session-0001"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "scripted.fixture-model-v1"
+                  }
+                },
+                {
+                  "key": "gen_ai.event.end_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:11.153875+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.prompt_tokens",
+                  "value": {
+                    "intValue": "320"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "320"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.completion_tokens",
+                  "value": {
+                    "intValue": "18"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "18"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.total_tokens",
+                  "value": {
+                    "intValue": "338"
+                  }
+                },
+                {
+                  "key": "gen_ai.server.request.duration",
+                  "value": {
+                    "intValue": "95"
+                  }
+                }
+              ],
+              "endTimeUnixNano": "1795843451153886148",
+              "events": [
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"text\": \"Where is order A-100?\"}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.user.message",
+                  "timeUnixNano": "1795843451153679128"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolUse\": {\"toolUseId\": \"tooluse_1000\", \"name\": \"lookup_order_status\", \"input\": {\"order_id\": \"A-100\"}}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.assistant.message",
+                  "timeUnixNano": "1795843451153686902"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolResult\": {\"toolUseId\": \"tooluse_1000\", \"status\": \"success\", \"content\": [{\"text\": \"order A-100: shipped\"}]}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.tool.message",
+                  "timeUnixNano": "1795843451153693424"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolUse\": {\"toolUseId\": \"tooluse_1001\", \"name\": \"lookup_order_status\", \"input\": {\"order_id\": \"A-100\"}}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.assistant.message",
+                  "timeUnixNano": "1795843451153699345"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolResult\": {\"toolUseId\": \"tooluse_1001\", \"status\": \"success\", \"content\": [{\"text\": \"order A-100: shipped\"}]}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.tool.message",
+                  "timeUnixNano": "1795843451153705326"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolUse\": {\"toolUseId\": \"tooluse_1002\", \"name\": \"lookup_order_status\", \"input\": {\"order_id\": \"A-100\"}}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.assistant.message",
+                  "timeUnixNano": "1795843451153711137"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolResult\": {\"toolUseId\": \"tooluse_1002\", \"status\": \"success\", \"content\": [{\"text\": \"order A-100: shipped\"}]}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.tool.message",
+                  "timeUnixNano": "1795843451153716988"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolUse\": {\"toolUseId\": \"tooluse_1003\", \"name\": \"lookup_order_status\", \"input\": {\"order_id\": \"A-100\"}}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.assistant.message",
+                  "timeUnixNano": "1795843451153722668"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolResult\": {\"toolUseId\": \"tooluse_1003\", \"status\": \"success\", \"content\": [{\"text\": \"order A-100: shipped\"}]}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.tool.message",
+                  "timeUnixNano": "1795843451153728519"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "finish_reason",
+                      "value": {
+                        "stringValue": "tool_use"
+                      }
+                    },
+                    {
+                      "key": "message",
+                      "value": {
+                        "stringValue": "[{\"toolUse\": {\"toolUseId\": \"tooluse_1004\", \"name\": \"lookup_order_status\", \"input\": {\"order_id\": \"A-100\"}}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.choice",
+                  "timeUnixNano": "1795843451153873184"
+                }
+              ],
+              "flags": 256,
+              "kind": "SPAN_KIND_INTERNAL",
+              "name": "chat",
+              "parentSpanId": "415af2f42b6dfe70",
+              "spanId": "217d32b5cf077ea5",
+              "startTimeUnixNano": "1795843451153664601",
+              "status": {
+                "code": "STATUS_CODE_OK"
+              },
+              "traceId": "4808b42ba109fe310750685da67963d3"
+            },
+            {
+              "attributes": [
+                {
+                  "key": "gen_ai.event.start_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:11.154055+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.system",
+                  "value": {
+                    "stringValue": "strands-agents"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "lookup_order_status"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "tooluse_1004"
+                  }
+                },
+                {
+                  "key": "session.id",
+                  "value": {
+                    "stringValue": "synthetic-session-0001"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.description",
+                  "value": {
+                    "stringValue": "Return the shipping status for a synthetic order ID."
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.json_schema",
+                  "value": {
+                    "stringValue": "{\"properties\": {\"order_id\": {\"description\": \"Parameter order_id\", \"type\": \"string\"}}, \"required\": [\"order_id\"], \"type\": \"object\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.event.end_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:11.154266+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.status",
+                  "value": {
+                    "stringValue": "success"
+                  }
+                }
+              ],
+              "endTimeUnixNano": "1795843451154274491",
+              "events": [
+                {
+                  "attributes": [
+                    {
+                      "key": "role",
+                      "value": {
+                        "stringValue": "tool"
+                      }
+                    },
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "{\"order_id\": \"A-100\"}"
+                      }
+                    },
+                    {
+                      "key": "id",
+                      "value": {
+                        "stringValue": "tooluse_1004"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.tool.message",
+                  "timeUnixNano": "1795843451154075626"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "message",
+                      "value": {
+                        "stringValue": "[{\"text\": \"order A-100: shipped\"}]"
+                      }
+                    },
+                    {
+                      "key": "id",
+                      "value": {
+                        "stringValue": "tooluse_1004"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.choice",
+                  "timeUnixNano": "1795843451154264653"
+                }
+              ],
+              "flags": 256,
+              "kind": "SPAN_KIND_INTERNAL",
+              "name": "execute_tool lookup_order_status",
+              "parentSpanId": "415af2f42b6dfe70",
+              "spanId": "fb8c3d94d8d9d2ad",
+              "startTimeUnixNano": "1795843451154054227",
+              "status": {
+                "code": "STATUS_CODE_OK"
+              },
+              "traceId": "4808b42ba109fe310750685da67963d3"
+            },
+            {
+              "attributes": [
+                {
+                  "key": "gen_ai.event.start_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:11.153478+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_event_loop_cycle"
+                  }
+                },
+                {
+                  "key": "gen_ai.system",
+                  "value": {
+                    "stringValue": "strands-agents"
+                  }
+                },
+                {
+                  "key": "event_loop.cycle_id",
+                  "value": {
+                    "stringValue": "f870d4ab-bbea-41df-a0bf-8f98b0cbf20f"
+                  }
+                },
+                {
+                  "key": "session.id",
+                  "value": {
+                    "stringValue": "synthetic-session-0001"
+                  }
+                },
+                {
+                  "key": "event_loop.parent_cycle_id",
+                  "value": {
+                    "stringValue": "f27b73e2-4341-499e-87df-751ae24c5b0e"
+                  }
+                },
+                {
+                  "key": "gen_ai.event.end_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:11.154455+00:00"
+                  }
+                }
+              ],
+              "endTimeUnixNano": "1795843451154461575",
+              "events": [
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"text\": \"Where is order A-100?\"}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.user.message",
+                  "timeUnixNano": "1795843451153491564"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolUse\": {\"toolUseId\": \"tooluse_1000\", \"name\": \"lookup_order_status\", \"input\": {\"order_id\": \"A-100\"}}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.assistant.message",
+                  "timeUnixNano": "1795843451153508274"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolResult\": {\"toolUseId\": \"tooluse_1000\", \"status\": \"success\", \"content\": [{\"text\": \"order A-100: shipped\"}]}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.tool.message",
+                  "timeUnixNano": "1795843451153515468"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolUse\": {\"toolUseId\": \"tooluse_1001\", \"name\": \"lookup_order_status\", \"input\": {\"order_id\": \"A-100\"}}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.assistant.message",
+                  "timeUnixNano": "1795843451153525716"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolResult\": {\"toolUseId\": \"tooluse_1001\", \"status\": \"success\", \"content\": [{\"text\": \"order A-100: shipped\"}]}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.tool.message",
+                  "timeUnixNano": "1795843451153531798"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolUse\": {\"toolUseId\": \"tooluse_1002\", \"name\": \"lookup_order_status\", \"input\": {\"order_id\": \"A-100\"}}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.assistant.message",
+                  "timeUnixNano": "1795843451153537388"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolResult\": {\"toolUseId\": \"tooluse_1002\", \"status\": \"success\", \"content\": [{\"text\": \"order A-100: shipped\"}]}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.tool.message",
+                  "timeUnixNano": "1795843451153545132"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolUse\": {\"toolUseId\": \"tooluse_1003\", \"name\": \"lookup_order_status\", \"input\": {\"order_id\": \"A-100\"}}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.assistant.message",
+                  "timeUnixNano": "1795843451153551063"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolResult\": {\"toolUseId\": \"tooluse_1003\", \"status\": \"success\", \"content\": [{\"text\": \"order A-100: shipped\"}]}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.tool.message",
+                  "timeUnixNano": "1795843451153556954"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "message",
+                      "value": {
+                        "stringValue": "[{\"toolUse\": {\"toolUseId\": \"tooluse_1004\", \"name\": \"lookup_order_status\", \"input\": {\"order_id\": \"A-100\"}}}]"
+                      }
+                    },
+                    {
+                      "key": "tool.result",
+                      "value": {
+                        "stringValue": "[{\"toolResult\": {\"toolUseId\": \"tooluse_1004\", \"status\": \"success\", \"content\": [{\"text\": \"order A-100: shipped\"}]}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.choice",
+                  "timeUnixNano": "1795843451154453891"
+                }
+              ],
+              "flags": 256,
+              "kind": "SPAN_KIND_INTERNAL",
+              "name": "execute_event_loop_cycle",
+              "parentSpanId": "c3302046588807a0",
+              "spanId": "415af2f42b6dfe70",
+              "startTimeUnixNano": "1795843451153477237",
+              "status": {
+                "code": "STATUS_CODE_OK"
+              },
+              "traceId": "4808b42ba109fe310750685da67963d3"
+            },
+            {
+              "attributes": [
+                {
+                  "key": "gen_ai.event.start_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:11.154726+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.system",
+                  "value": {
+                    "stringValue": "strands-agents"
+                  }
+                },
+                {
+                  "key": "session.id",
+                  "value": {
+                    "stringValue": "synthetic-session-0001"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "scripted.fixture-model-v1"
+                  }
+                },
+                {
+                  "key": "gen_ai.event.end_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:11.154974+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.prompt_tokens",
+                  "value": {
+                    "intValue": "400"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "400"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.completion_tokens",
+                  "value": {
+                    "intValue": "9"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "9"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.total_tokens",
+                  "value": {
+                    "intValue": "409"
+                  }
+                },
+                {
+                  "key": "gen_ai.server.request.duration",
+                  "value": {
+                    "intValue": "120"
+                  }
+                }
+              ],
+              "endTimeUnixNano": "1795843451154983263",
+              "events": [
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"text\": \"Where is order A-100?\"}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.user.message",
+                  "timeUnixNano": "1795843451154742420"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolUse\": {\"toolUseId\": \"tooluse_1000\", \"name\": \"lookup_order_status\", \"input\": {\"order_id\": \"A-100\"}}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.assistant.message",
+                  "timeUnixNano": "1795843451154750595"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolResult\": {\"toolUseId\": \"tooluse_1000\", \"status\": \"success\", \"content\": [{\"text\": \"order A-100: shipped\"}]}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.tool.message",
+                  "timeUnixNano": "1795843451154757759"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolUse\": {\"toolUseId\": \"tooluse_1001\", \"name\": \"lookup_order_status\", \"input\": {\"order_id\": \"A-100\"}}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.assistant.message",
+                  "timeUnixNano": "1795843451154764120"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolResult\": {\"toolUseId\": \"tooluse_1001\", \"status\": \"success\", \"content\": [{\"text\": \"order A-100: shipped\"}]}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.tool.message",
+                  "timeUnixNano": "1795843451154770141"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolUse\": {\"toolUseId\": \"tooluse_1002\", \"name\": \"lookup_order_status\", \"input\": {\"order_id\": \"A-100\"}}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.assistant.message",
+                  "timeUnixNano": "1795843451154776032"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolResult\": {\"toolUseId\": \"tooluse_1002\", \"status\": \"success\", \"content\": [{\"text\": \"order A-100: shipped\"}]}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.tool.message",
+                  "timeUnixNano": "1795843451154782073"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolUse\": {\"toolUseId\": \"tooluse_1003\", \"name\": \"lookup_order_status\", \"input\": {\"order_id\": \"A-100\"}}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.assistant.message",
+                  "timeUnixNano": "1795843451154788024"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolResult\": {\"toolUseId\": \"tooluse_1003\", \"status\": \"success\", \"content\": [{\"text\": \"order A-100: shipped\"}]}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.tool.message",
+                  "timeUnixNano": "1795843451154794035"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolUse\": {\"toolUseId\": \"tooluse_1004\", \"name\": \"lookup_order_status\", \"input\": {\"order_id\": \"A-100\"}}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.assistant.message",
+                  "timeUnixNano": "1795843451154799776"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolResult\": {\"toolUseId\": \"tooluse_1004\", \"status\": \"success\", \"content\": [{\"text\": \"order A-100: shipped\"}]}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.tool.message",
+                  "timeUnixNano": "1795843451154805677"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "finish_reason",
+                      "value": {
+                        "stringValue": "end_turn"
+                      }
+                    },
+                    {
+                      "key": "message",
+                      "value": {
+                        "stringValue": "[{\"text\": \"Order A-100 has shipped.\"}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.choice",
+                  "timeUnixNano": "1795843451154972964"
+                }
+              ],
+              "flags": 256,
+              "kind": "SPAN_KIND_INTERNAL",
+              "name": "chat",
+              "parentSpanId": "e5fbeeb3686497cc",
+              "spanId": "b09f42b3fe02aa44",
+              "startTimeUnixNano": "1795843451154725459",
+              "status": {
+                "code": "STATUS_CODE_OK"
+              },
+              "traceId": "4808b42ba109fe310750685da67963d3"
+            },
+            {
+              "attributes": [
+                {
+                  "key": "gen_ai.event.start_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:11.154522+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_event_loop_cycle"
+                  }
+                },
+                {
+                  "key": "gen_ai.system",
+                  "value": {
+                    "stringValue": "strands-agents"
+                  }
+                },
+                {
+                  "key": "event_loop.cycle_id",
+                  "value": {
+                    "stringValue": "71c141da-8c78-401a-9880-330046872f47"
+                  }
+                },
+                {
+                  "key": "session.id",
+                  "value": {
+                    "stringValue": "synthetic-session-0001"
+                  }
+                },
+                {
+                  "key": "event_loop.parent_cycle_id",
+                  "value": {
+                    "stringValue": "f870d4ab-bbea-41df-a0bf-8f98b0cbf20f"
+                  }
+                },
+                {
+                  "key": "gen_ai.event.end_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:11.155034+00:00"
+                  }
+                }
+              ],
+              "endTimeUnixNano": "1795843451155038664",
+              "events": [
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"text\": \"Where is order A-100?\"}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.user.message",
+                  "timeUnixNano": "1795843451154540099"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolUse\": {\"toolUseId\": \"tooluse_1000\", \"name\": \"lookup_order_status\", \"input\": {\"order_id\": \"A-100\"}}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.assistant.message",
+                  "timeUnixNano": "1795843451154549216"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolResult\": {\"toolUseId\": \"tooluse_1000\", \"status\": \"success\", \"content\": [{\"text\": \"order A-100: shipped\"}]}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.tool.message",
+                  "timeUnixNano": "1795843451154556549"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolUse\": {\"toolUseId\": \"tooluse_1001\", \"name\": \"lookup_order_status\", \"input\": {\"order_id\": \"A-100\"}}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.assistant.message",
+                  "timeUnixNano": "1795843451154562911"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolResult\": {\"toolUseId\": \"tooluse_1001\", \"status\": \"success\", \"content\": [{\"text\": \"order A-100: shipped\"}]}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.tool.message",
+                  "timeUnixNano": "1795843451154568832"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolUse\": {\"toolUseId\": \"tooluse_1002\", \"name\": \"lookup_order_status\", \"input\": {\"order_id\": \"A-100\"}}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.assistant.message",
+                  "timeUnixNano": "1795843451154575013"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolResult\": {\"toolUseId\": \"tooluse_1002\", \"status\": \"success\", \"content\": [{\"text\": \"order A-100: shipped\"}]}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.tool.message",
+                  "timeUnixNano": "1795843451154581184"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolUse\": {\"toolUseId\": \"tooluse_1003\", \"name\": \"lookup_order_status\", \"input\": {\"order_id\": \"A-100\"}}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.assistant.message",
+                  "timeUnixNano": "1795843451154587536"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolResult\": {\"toolUseId\": \"tooluse_1003\", \"status\": \"success\", \"content\": [{\"text\": \"order A-100: shipped\"}]}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.tool.message",
+                  "timeUnixNano": "1795843451154593978"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolUse\": {\"toolUseId\": \"tooluse_1004\", \"name\": \"lookup_order_status\", \"input\": {\"order_id\": \"A-100\"}}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.assistant.message",
+                  "timeUnixNano": "1795843451154600129"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"toolResult\": {\"toolUseId\": \"tooluse_1004\", \"status\": \"success\", \"content\": [{\"text\": \"order A-100: shipped\"}]}}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.tool.message",
+                  "timeUnixNano": "1795843451154606391"
+                }
+              ],
+              "flags": 256,
+              "kind": "SPAN_KIND_INTERNAL",
+              "name": "execute_event_loop_cycle",
+              "parentSpanId": "c3302046588807a0",
+              "spanId": "e5fbeeb3686497cc",
+              "startTimeUnixNano": "1795843451154521134",
+              "status": {
+                "code": "STATUS_CODE_OK"
+              },
+              "traceId": "4808b42ba109fe310750685da67963d3"
+            },
+            {
+              "attributes": [
+                {
+                  "key": "gen_ai.event.start_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:11.148467+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.system",
+                  "value": {
+                    "stringValue": "strands-agents"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "looping_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "scripted.fixture-model-v1"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.tools",
+                  "value": {
+                    "stringValue": "[\"lookup_order_status\"]"
+                  }
+                },
+                {
+                  "key": "session.id",
+                  "value": {
+                    "stringValue": "synthetic-session-0001"
+                  }
+                },
+                {
+                  "key": "gen_ai.event.end_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:11.155191+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.prompt_tokens",
+                  "value": {
+                    "intValue": "1700"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.completion_tokens",
+                  "value": {
+                    "intValue": "99"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "1700"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "99"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.total_tokens",
+                  "value": {
+                    "intValue": "1799"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_read.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_creation.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_read_input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_write_input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                }
+              ],
+              "endTimeUnixNano": "1795843451155200251",
+              "events": [
+                {
+                  "attributes": [
+                    {
+                      "key": "content",
+                      "value": {
+                        "stringValue": "[{\"text\": \"Where is order A-100?\"}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.user.message",
+                  "timeUnixNano": "1795843451148543989"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "message",
+                      "value": {
+                        "stringValue": "Order A-100 has shipped.\n"
+                      }
+                    },
+                    {
+                      "key": "finish_reason",
+                      "value": {
+                        "stringValue": "end_turn"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.choice",
+                  "timeUnixNano": "1795843451155179252"
+                }
+              ],
+              "flags": 256,
+              "kind": "SPAN_KIND_INTERNAL",
+              "name": "invoke_agent looping_agent",
+              "spanId": "c3302046588807a0",
+              "startTimeUnixNano": "1795843451148461628",
+              "status": {
+                "code": "STATUS_CODE_OK"
+              },
+              "traceId": "4808b42ba109fe310750685da67963d3"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
