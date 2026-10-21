@@ -31,3 +31,14 @@ def _value(v: dict[str, Any]) -> Any:
     return v
 
 
+def spans(path: Path) -> list[Span]:
+    data = json.loads(path.read_text())
+    out: list[Span] = []
+    for rs in data["resourceSpans"]:
+        for ss in rs["scopeSpans"]:
+            for sp in ss["spans"]:
+                sp["attrs"] = {a["key"]: _value(a["value"]) for a in sp.get("attributes", [])}
+                out.append(sp)
+    return out
+
+
