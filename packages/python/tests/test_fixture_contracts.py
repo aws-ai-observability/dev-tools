@@ -1,0 +1,33 @@
+"""Contract tests: pin the upstream telemetry behaviour that the toolkit's design relies on.
+
+If an upstream release changes any of these facts, the failing test identifies which
+mapping or validation rule needs revisiting. Fixtures: tests/fixtures/ at the repo root.
+"""
+
+from __future__ import annotations
+
+import json
+from collections.abc import Iterator
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+FIXTURES = Path(__file__).resolve().parents[3] / "tests" / "fixtures"
+STRANDS = FIXTURES / "strands" / "1.68.0"
+BOTOCORE = FIXTURES / "botocore" / "0.66b2"
+MODES = ["default", "gen_ai_latest_experimental"]
+LATEST_SINGLE = STRANDS / "gen_ai_latest_experimental" / "single_agent_tool.json"
+
+Span = dict[str, Any]
+
+
+def _value(v: dict[str, Any]) -> Any:
+    for key in ("stringValue", "boolValue", "doubleValue"):
+        if key in v:
+            return v[key]
+    if "intValue" in v:
+        return int(v["intValue"])
+    return v
+
+
