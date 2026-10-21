@@ -42,3 +42,7 @@ def spans(path: Path) -> list[Span]:
     return out
 
 
+def by_op(sps: list[Span], op: str) -> Iterator[Span]:
+    return (s for s in sps if s["attrs"].get("gen_ai.operation.name") == op)
+
+
