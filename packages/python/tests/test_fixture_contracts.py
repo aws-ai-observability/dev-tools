@@ -54,3 +54,12 @@ def roots(sps: list[Span]) -> list[Span]:
 # --- Strands 1.68.0 -------------------------------------------------------------------------
 
 
+@pytest.mark.parametrize("mode", MODES)
+def test_strands_agent_span_repeats_child_model_usage(mode: str) -> None:
+    """Agent span carries the sum of chat-span usage, so summing all spans double-counts."""
+    sps = spans(STRANDS / mode / "single_agent_tool.json")
+    agent = next(by_op(sps, "invoke_agent"))
+    chat_total = sum(s["attrs"]["gen_ai.usage.input_tokens"] for s in by_op(sps, "chat"))
+    assert agent["attrs"]["gen_ai.usage.input_tokens"] == chat_total == 470
+
+
