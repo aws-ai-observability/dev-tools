@@ -46,3 +46,11 @@ def by_op(sps: list[Span], op: str) -> Iterator[Span]:
     return (s for s in sps if s["attrs"].get("gen_ai.operation.name") == op)
 
 
+def roots(sps: list[Span]) -> list[Span]:
+    ids = {s["spanId"] for s in sps}
+    return [s for s in sps if s.get("parentSpanId") not in ids]
+
+
+# --- Strands 1.68.0 -------------------------------------------------------------------------
+
+
