@@ -70,3 +70,13 @@ def test_strands_still_emits_deprecated_prompt_completion_tokens(mode: str) -> N
     assert "gen_ai.usage.completion_tokens" in chat["attrs"]
 
 
+def test_strands_provider_attribute_by_mode() -> None:
+    default = next(by_op(spans(STRANDS / "default" / "single_agent_tool.json"), "chat"))
+    latest = next(by_op(spans(LATEST_SINGLE), "chat"))
+    assert default["attrs"]["gen_ai.system"] == "strands-agents"
+    assert "gen_ai.provider.name" not in default["attrs"]
+    # Latest mode names the framework, not the model provider, as the provider.
+    assert latest["attrs"]["gen_ai.provider.name"] == "strands-agents"
+    assert "gen_ai.system" not in latest["attrs"]
+
+
