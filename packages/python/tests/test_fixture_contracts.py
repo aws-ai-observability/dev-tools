@@ -63,3 +63,10 @@ def test_strands_agent_span_repeats_child_model_usage(mode: str) -> None:
     assert agent["attrs"]["gen_ai.usage.input_tokens"] == chat_total == 470
 
 
+@pytest.mark.parametrize("mode", MODES)
+def test_strands_still_emits_deprecated_prompt_completion_tokens(mode: str) -> None:
+    chat = next(by_op(spans(STRANDS / mode / "single_agent_tool.json"), "chat"))
+    assert "gen_ai.usage.prompt_tokens" in chat["attrs"]
+    assert "gen_ai.usage.completion_tokens" in chat["attrs"]
+
+
