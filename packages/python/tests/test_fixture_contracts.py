@@ -86,3 +86,9 @@ def test_strands_latest_uses_pre_v0_1_0_cache_write_name() -> None:
     assert "gen_ai.usage.cache_write.input_tokens" not in agent["attrs"]
 
 
+@pytest.mark.parametrize("mode", MODES)
+def test_strands_all_agent_spans_are_internal(mode: str) -> None:
+    for s in spans(STRANDS / mode / "single_agent_tool.json"):
+        assert s["kind"] == "SPAN_KIND_INTERNAL"
+
+
