@@ -92,3 +92,13 @@ def test_strands_all_agent_spans_are_internal(mode: str) -> None:
         assert s["kind"] == "SPAN_KIND_INTERNAL"
 
 
+@pytest.mark.parametrize("mode", MODES)
+def test_strands_captures_message_content_by_default(mode: str) -> None:
+    """No content opt-in was set, yet message content is recorded."""
+    sps = spans(STRANDS / mode / "single_agent_tool.json")
+    event_keys = {
+        a["key"] for s in sps for e in s.get("events", []) for a in e.get("attributes", [])
+    }
+    assert event_keys & {"content", "gen_ai.input.messages", "gen_ai.output.messages"}
+
+
