@@ -80,3 +80,9 @@ def test_strands_provider_attribute_by_mode() -> None:
     assert "gen_ai.system" not in latest["attrs"]
 
 
+def test_strands_latest_uses_pre_v0_1_0_cache_write_name() -> None:
+    agent = next(by_op(spans(LATEST_SINGLE), "invoke_agent"))
+    assert "gen_ai.usage.cache_creation.input_tokens" in agent["attrs"]
+    assert "gen_ai.usage.cache_write.input_tokens" not in agent["attrs"]
+
+
