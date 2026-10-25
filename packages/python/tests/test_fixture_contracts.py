@@ -108,3 +108,12 @@ def test_strands_latest_puts_tool_arguments_and_results_in_span_attributes() -> 
     assert "gen_ai.tool.call.result" in tool["attrs"]
 
 
+@pytest.mark.parametrize("mode", MODES)
+def test_strands_tool_error_records_stacktrace(mode: str) -> None:
+    tool = next(by_op(spans(STRANDS / mode / "tool_error.json"), "execute_tool"))
+    assert tool["status"]["code"] == "STATUS_CODE_ERROR"
+    assert tool["attrs"]["gen_ai.tool.status"] == "error"
+    exc = next(e for e in tool["events"] if e["name"] == "exception")
+    assert "exception.stacktrace" in {a["key"] for a in exc["attributes"]}
+
+
