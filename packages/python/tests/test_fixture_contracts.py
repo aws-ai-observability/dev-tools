@@ -102,3 +102,9 @@ def test_strands_captures_message_content_by_default(mode: str) -> None:
     assert event_keys & {"content", "gen_ai.input.messages", "gen_ai.output.messages"}
 
 
+def test_strands_latest_puts_tool_arguments_and_results_in_span_attributes() -> None:
+    tool = next(by_op(spans(LATEST_SINGLE), "execute_tool"))
+    assert "gen_ai.tool.call.arguments" in tool["attrs"]
+    assert "gen_ai.tool.call.result" in tool["attrs"]
+
+
