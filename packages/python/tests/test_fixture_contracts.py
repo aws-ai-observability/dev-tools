@@ -117,3 +117,14 @@ def test_strands_tool_error_records_stacktrace(mode: str) -> None:
     assert "exception.stacktrace" in {a["key"] for a in exc["attributes"]}
 
 
+@pytest.mark.parametrize("mode", MODES)
+def test_strands_graph_root_has_no_session_id(mode: str) -> None:
+    """Omni groups sessions by session.id on the root span; graphs lose it."""
+    sps = spans(STRANDS / mode / "multi_agent_graph.json")
+    (root,) = roots(sps)
+    assert root["name"] == "invoke_graph"
+    assert root["kind"] == "SPAN_KIND_CLIENT"
+    assert "session.id" not in root["attrs"]
+    assert all("session.id" in s["attrs"] for s in by_op(sps, "invoke_agent"))
+
+
