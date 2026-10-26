@@ -138,3 +138,12 @@ def test_strands_loop_fixture_repeats_identical_tool_calls(mode: str) -> None:
 # --- opentelemetry-instrumentation-botocore 0.66b2 -------------------------------------------
 
 
+def test_botocore_converse_uses_deprecated_gen_ai_system() -> None:
+    (s,) = spans(BOTOCORE / "converse_success.json")
+    assert s["name"] == "chat anthropic.claude-fixture-v1"
+    assert s["kind"] == "SPAN_KIND_CLIENT"
+    assert s["attrs"]["gen_ai.system"] == "aws.bedrock"
+    assert "gen_ai.provider.name" not in s["attrs"]
+    assert s["attrs"]["gen_ai.usage.input_tokens"] == 42
+
+
