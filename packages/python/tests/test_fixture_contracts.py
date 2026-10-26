@@ -128,3 +128,13 @@ def test_strands_graph_root_has_no_session_id(mode: str) -> None:
     assert all("session.id" in s["attrs"] for s in by_op(sps, "invoke_agent"))
 
 
+@pytest.mark.parametrize("mode", MODES)
+def test_strands_loop_fixture_repeats_identical_tool_calls(mode: str) -> None:
+    tools = list(by_op(spans(STRANDS / mode / "tool_loop.json"), "execute_tool"))
+    assert len(tools) == 5
+    assert {t["attrs"]["gen_ai.tool.name"] for t in tools} == {"lookup_order_status"}
+
+
+# --- opentelemetry-instrumentation-botocore 0.66b2 -------------------------------------------
+
+
