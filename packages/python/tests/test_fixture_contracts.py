@@ -147,3 +147,10 @@ def test_botocore_converse_uses_deprecated_gen_ai_system() -> None:
     assert s["attrs"]["gen_ai.usage.input_tokens"] == 42
 
 
+def test_botocore_throttling_sets_error_type() -> None:
+    (s,) = spans(BOTOCORE / "converse_throttled.json")
+    assert s["status"]["code"] == "STATUS_CODE_ERROR"
+    assert s["attrs"]["error.type"] == "ThrottlingException"
+    assert s["attrs"]["http.status_code"] == 429
+
+
