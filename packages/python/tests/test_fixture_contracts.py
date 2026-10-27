@@ -154,3 +154,11 @@ def test_botocore_throttling_sets_error_type() -> None:
     assert s["attrs"]["http.status_code"] == 429
 
 
+@pytest.mark.parametrize(
+    "fixture",
+    ["apply_guardrail.json", "retrieve.json", "retrieve_and_generate.json"],
+)
+def test_botocore_has_no_genai_attributes_for_guardrail_and_retrieval(fixture: str) -> None:
+    (s,) = spans(BOTOCORE / fixture)
+    assert s["attrs"]["rpc.system"] == "aws-api"
+    assert not [k for k in s["attrs"] if k.startswith("gen_ai.")]
