@@ -1,0 +1,70 @@
+# Reconciliation rules: source telemetry -> semantic-conventions-genai v0.1.0.
+# Every rule cites the fixture that shows the source behaviour and the contract test pinning it
+# (packages/python/tests/test_fixture_contracts.py). Rules are idempotent.
+schema_version: 1
+target: otel-genai@0.1.0
+rules:
+  - id: rename-gen-ai-system
+    applies_to: [strands-agents@1.68.0/default, opentelemetry-instrumentation-botocore@0.66b2]
+    action: rename
+    from: gen_ai.system
+    to: gen_ai.provider.name
+    on_conflict: keep_target
+    evidence:
+      fixtures: [strands/1.68.0/default/single_agent_tool.json, botocore/0.66b2/converse_success.json]
+      tests: [test_strands_provider_attribute_by_mode, test_botocore_converse_uses_deprecated_gen_ai_system]
+
+  - id: drop-framework-as-provider
+    description: >
+      Strands sets gen_ai.provider.name to the framework name ("strands-agents"). v0.1.0 does not require
+      the attribute on internal invoke_agent spans, and on chat spans it must name the model provider.
+      Remove it on agent, cycle and tool spans. On chat spans, replace it when the provider can be
+      derived from the configured model (for example, the Strands BedrockModel -> aws.bedrock);
+      otherwise remove it and report finding GENAI-PROVIDER-UNKNOWN.
+    applies_to: [strands-agents@1.68.0]
+    action: provider_fixup
+    when: {attribute: gen_ai.provider.name, equals: strands-agents}
+    evidence:
+      fixtures: [strands/1.68.0/gen_ai_latest_experimental/single_agent_tool.json]
+      tests: [test_strands_provider_attribute_by_mode]
+
+  - id: rename-prompt-tokens
+    applies_to: [strands-agents@1.68.0]
+    action: rename
+    from: gen_ai.usage.prompt_tokens
+    to: gen_ai.usage.input_tokens
+    on_conflict: keep_target
+    evidence: {tests: [test_strands_still_emits_deprecated_prompt_completion_tokens]}
+
+  - id: rename-completion-tokens
+    applies_to: [strands-agents@1.68.0]
+    action: rename
+    from: gen_ai.usage.completion_tokens
+    to: gen_ai.usage.output_tokens
+    on_conflict: keep_target
+    evidence: {tests: [test_strands_still_emits_deprecated_prompt_completion_tokens]}
+
+  - id: rename-cache-creation
+    applies_to: [strands-agents@1.68.0]
+    action: rename
+    from: gen_ai.usage.cache_creation.input_tokens
+    to: gen_ai.usage.cache_write.input_tokens
+    on_conflict: keep_target
+    evidence: {tests: [test_strands_latest_uses_pre_v0_1_0_cache_write_name]}
+
+  - id: drop-legacy-cache-aliases
+    applies_to: [strands-agents@1.68.0/default]
+    action: remove
+    attributes: [gen_ai.usage.cache_read_input_tokens, gen_ai.usage.cache_write_input_tokens]
+    evidence: {fixtures: [strands/1.68.0/default/single_agent_tool.json]}
+
+  - id: agent-span-usage-not-additive
+    description: >
+      Strands copies the summed child chat-span usage onto invoke_agent spans. v0.1.0 removes cache usage
+      from internal invoke_agent spans. In "model-spans-only" mode (the default), remove gen_ai.usage.*
+      from invoke_agent spans that have chat descendants carrying usage, and record the removed totals
+      as agentic_observability_aws.rollup.usage.* so they are not lost.
+    applies_to: [strands-agents@1.68.0]
+    action: usage_rollup
+    span: {attribute: gen_ai.operation.name, equals: invoke_agent}
+    evidence: {tests: [test_strands_agent_span_repeats_child_model_usage]}
