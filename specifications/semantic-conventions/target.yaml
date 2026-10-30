@@ -1,0 +1,12 @@
+# Convention versions the toolkit targets. One place; everything else references this file.
+genai:
+  repository: https://github.com/open-telemetry/semantic-conventions-genai
+  version: v0.1.0          # released 2026-11-21; first standalone GenAI release
+  depends_on_core: v1.45.0 # https://github.com/open-telemetry/semantic-conventions
+core:
+  repository: https://github.com/open-telemetry/semantic-conventions
+  version: v1.45.0
+validation_tool:
+  name: OpenTelemetry Weaver
+  version: v0.28.0
+  role: per-span registry conformance (missing attributes, type mismatches) via `weaver registry live-check`
