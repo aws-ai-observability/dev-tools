@@ -1,0 +1,61 @@
+# Reference Collector config: OTLP in, CloudWatch OTLP endpoints out (SigV4).
+# Endpoints, protocol (HTTP only) and sigv4auth usage follow
+# https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-OTLPSimplesetup.html
+# Telemetry sent here also appears in CloudWatch Omni (ADR-0005).
+
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  memory_limiter:
+    check_interval: 1s
+    limit_percentage: 80
+    spike_limit_percentage: 20
+  # Filled by the OTTL generator from specifications/attribute-mappings (backlog V-12).
+  transform/genai:
+    error_mode: ignore
+    trace_statements: []
+  batch:
+    # Stay well under the 10,000 spans/request trace endpoint limit.
+    send_batch_size: 1000
+    send_batch_max_size: 5000
+
+extensions:
+  sigv4auth/traces:
+    region: ${env:AWS_REGION}
+    service: xray
+  sigv4auth/logs:
+    region: ${env:AWS_REGION}
+    service: logs
+
+exporters:
+  otlphttp/traces:
+    compression: gzip
+    traces_endpoint: https://xray.${env:AWS_REGION}.amazonaws.com/v1/traces
+    auth:
+      authenticator: sigv4auth/traces
+  otlphttp/logs:
+    compression: gzip
+    logs_endpoint: https://logs.${env:AWS_REGION}.amazonaws.com/v1/logs
+    headers:
+      x-aws-log-group: ${env:AGENTIC_OBSERVABILITY_AWS_LOG_GROUP}
+      x-aws-log-stream: default
+    auth:
+      authenticator: sigv4auth/logs
+
+service:
+  extensions: [sigv4auth/traces, sigv4auth/logs]
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, transform/genai, batch]
+      exporters: [otlphttp/traces]
+    logs:
+      receivers: [otlp]
+      processors: [memory_limiter, batch]
+      exporters: [otlphttp/logs]
