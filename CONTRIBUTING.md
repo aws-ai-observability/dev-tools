@@ -15,3 +15,13 @@ Start with [ROADMAP.md](ROADMAP.md), [docs/backlog.md](docs/backlog.md) and the
   file paths. Use synthetic data and the capture scripts in `tests/fixtures/capture/`.
 - Significant design choices get an ADR in `docs/adr/`.
 
+## Workflow
+
+```bash
+cd packages/python
+uv sync --extra dev
+uv run ruff format . && uv run ruff check . && uv run mypy src && uv run pytest
+```
+
+Use [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, …) and
+update `CHANGELOG.md` under *Unreleased*.
