@@ -22,3 +22,18 @@ It **extends** the telemetry those services and frameworks already emit. It does
 
 It is deliberately **not** a backend, dashboard, agent framework or chaos platform.
 
+## Why this scope
+
+Spans captured from Strands 1.68.0 and botocore 0.66b2 ([fixtures](tests/fixtures/README.md)) show
+that span generation is covered upstream, but the output is not ready to use as-is:
+- names predate semconv-genai v0.1.0;
+- the framework is reported as the model provider;
+- agent spans repeat their children's token totals;
+- Strands records content with no opt-in;
+- graph root spans lack the `session.id` Omni groups on;
+- Bedrock Guardrail and Knowledge Base calls carry no GenAI attributes.
+
+Topology, evaluators, dashboards and SLO tracking already exist in CloudWatch Omni and Application
+Signals, so the toolkit feeds them rather than replacing them. See the
+[Phase 0 research report](docs/research/phase-0-report.md).
+
