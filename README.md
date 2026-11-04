@@ -37,3 +37,16 @@ Topology, evaluators, dashboards and SLO tracking already exist in CloudWatch Om
 Signals, so the toolkit feeds them rather than replacing them. See the
 [Phase 0 research report](docs/research/phase-0-report.md).
 
+## Repository layout
+
+```text
+packages/python/       Python SDK + CLI (agentic_observability_aws)
+packages/typescript/   TypeScript SDK (v0.3 milestone)
+collector/             Reference OpenTelemetry Collector configs and builder manifest
+specifications/        Versioned convention mappings, schemas and reliability models (data, not code)
+tests/                 Captured telemetry fixtures, integration and compatibility tests
+examples/              Runnable examples (fixture-based first)
+benchmarks/            Overhead benchmarks
+docs/                  Research, ADRs, backlog, user docs
+```
+
