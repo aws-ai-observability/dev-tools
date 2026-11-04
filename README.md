@@ -50,3 +50,21 @@ benchmarks/            Overhead benchmarks
 docs/                  Research, ADRs, backlog, user docs
 ```
 
+## Development
+
+Requires Python ≥ 3.10 and [uv](https://docs.astral.sh/uv/). Node ≥ 20 is needed only for the TypeScript package.
+
+```bash
+cd packages/python
+uv sync --extra dev
+uv run pytest
+uv run ruff check . && uv run mypy src
+uv run agentic-observability-aws --version
+```
+
+```bash
+cd packages/typescript
+npm install
+npm test
+```
+
