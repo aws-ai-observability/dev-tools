@@ -68,3 +68,13 @@ npm install
 npm test
 ```
 
+## Design principles
+
+1. Don't duplicate native AWS or OpenTelemetry functionality. Verify a gap before building ([ADR-0001](docs/adr/0001-extend-not-replace.md)).
+2. Never install a competing tracer provider ([ADR-0002](docs/adr/0002-attach-to-existing-tracer-provider.md)).
+3. Mappings are versioned data backed by captured fixtures ([ADR-0003](docs/adr/0003-versioned-convention-mappings.md)).
+4. Redaction covers attributes, events and stack traces, and fails closed ([ADR-0004](docs/adr/0004-privacy-fail-closed.md)).
+5. Feed native AWS services (Omni, Application Signals SLOs) rather than rebuilding them ([ADR-0005](docs/adr/0005-omni-via-cloudwatch-otlp.md), [ADR-0006](docs/adr/0006-slos-via-application-signals.md)).
+6. No AWS resources, costs or package publishing without explicit approval.
+7. No claims of novelty or performance without evidence.
+
