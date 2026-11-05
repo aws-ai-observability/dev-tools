@@ -78,3 +78,7 @@ npm test
 6. No AWS resources, costs or package publishing without explicit approval.
 7. No claims of novelty or performance without evidence.
 
+## Contributing and security
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+
