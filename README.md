@@ -82,3 +82,6 @@ npm test
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 
+## License
+
+[MIT](LICENSE)
