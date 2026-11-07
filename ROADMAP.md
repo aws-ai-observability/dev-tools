@@ -19,3 +19,8 @@ original project specification (section numbers below refer to it) and the evide
 
 ## Phases
 
+### v0.0: Research and architecture ✅
+Omni, Strands, botocore/Bedrock, AgentCore, semconv and Application Signals research. Fixtures captured
+from Strands 1.68.0 and botocore 0.66b2 with contract tests. Competitor comparison. Convention target
+pinned. ADRs 0001–0007. Monorepo scaffold and CI.
+
