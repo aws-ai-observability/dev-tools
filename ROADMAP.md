@@ -17,3 +17,5 @@ original project specification (section numbers below refer to it) and the evide
 | §7.2 SLO engine computes compliance | Toolkit emits good/total counters and generates **Application Signals request-based SLO** definitions | Application Signals supports SLOs on any CloudWatch metric, with burn rates and error budgets ([ADR-0006](docs/adr/0006-slos-via-application-signals.md)) |
 | Toolkit installs its own provider | Attach to the existing TracerProvider | ADOT owns it in AgentCore ([ADR-0002](docs/adr/0002-attach-to-existing-tracer-provider.md)) |
 
+## Phases
+
