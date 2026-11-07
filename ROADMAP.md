@@ -3,3 +3,17 @@
 This is the working plan after Phase 0 (completed 2026-11-27). It records every departure from the
 original project specification (section numbers below refer to it) and the evidence for it.
 
+## Changes from the original specification
+
+| Original plan | Decision | Evidence ([Phase 0 report](docs/research/phase-0-report.md)) |
+|---|---|---|
+| v0.1 flagship: Strands normalization to GenAI + OpenInference | v0.1: **reconcile Strands and botocore output to semconv-genai v0.1.0**, cross-span validation, fail-closed redaction. OpenInference via the upstream processor | Strands emits GenAI natively but with pre-v0.1.0 names. `openinference-instrumentation-strands-agents` already exists |
+| "Verify current conventions" | Target **semantic-conventions-genai v0.1.0 / core v1.45.0** | First standalone GenAI release (2026-11-21) |
+| §5.3 validator checks schema conformance | **Per-span conformance through OTel Weaver live-check**. Toolkit owns cross-span, source-specific and AWS rules | Weaver already ships `missing_attribute` / `type_mismatch` advisors ([ADR-0007](docs/adr/0007-weaver-for-per-span-conformance.md)) |
+| §4.4 "Omni integration" adapter | Omni validation profile + CloudWatch OTLP export configs + `doctor omni` + root `session.id` enrichment | Omni reads existing CloudWatch data. Strands graph roots lack `session.id` ([ADR-0005](docs/adr/0005-omni-via-cloudwatch-otlp.md)) |
+| §5.4 redaction | Covers events and stack traces too, with in-value patterns | Strands records content with no opt-in, in events and attributes ([ADR-0004](docs/adr/0004-privacy-fail-closed.md)) |
+| §4.2 Bedrock instrumentation | Reuse botocore for Converse and InvokeModel. Build ApplyGuardrail, Retrieve, RetrieveAndGenerate and Converse guardrail metadata | botocore 0.66b2 has no GenAI telemetry for those operations |
+| §6.3 multi-agent topology | Machine-readable dependency export only | Omni discovers topology and RED metrics |
+| §7.2 SLO engine computes compliance | Toolkit emits good/total counters and generates **Application Signals request-based SLO** definitions | Application Signals supports SLOs on any CloudWatch metric, with burn rates and error budgets ([ADR-0006](docs/adr/0006-slos-via-application-signals.md)) |
+| Toolkit installs its own provider | Attach to the existing TracerProvider | ADOT owns it in AgentCore ([ADR-0002](docs/adr/0002-attach-to-existing-tracer-provider.md)) |
+
