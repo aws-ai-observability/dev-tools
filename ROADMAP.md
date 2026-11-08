@@ -30,3 +30,8 @@ conformance bridge. `telemetry validate | normalize | inspect`. In-process `Span
 `session.id` root enrichment. OTTL generation for Collector mode. Read-only `doctor`.
 Works entirely on local fixtures. Backlog V-01–V-15.
 
+### v0.2: Bedrock gaps and AgentCore
+GenAI telemetry for ApplyGuardrail, Retrieve and RetrieveAndGenerate. Converse guardrail metadata.
+Versioned cost estimates. Error classification. AgentCore correlation checks. Failure taxonomy.
+Backlog B-01–B-05, A-01–A-02.
+
