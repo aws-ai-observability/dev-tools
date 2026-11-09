@@ -35,3 +35,7 @@ GenAI telemetry for ApplyGuardrail, Retrieve and RetrieveAndGenerate. Converse g
 Versioned cost estimates. Error classification. AgentCore correlation checks. Failure taxonomy.
 Backlog B-01–B-05, A-01–A-02.
 
+### v0.3: Export and interoperability
+CloudWatch OTLP reference deployments (Collector and in-process). Multi-backend routing (Langfuse,
+Datadog, Tempo, Jaeger) via Collector. TypeScript SDK reusing the mapping files.
+
