@@ -39,3 +39,8 @@ Backlog B-01–B-05, A-01–A-02.
 CloudWatch OTLP reference deployments (Collector and in-process). Multi-backend routing (Langfuse,
 Datadog, Tempo, Jaeger) via Collector. TypeScript SDK reusing the mapping files.
 
+### v0.4: Agentic behavioural observability
+Deterministic rules over completed traces: loops (the `tool_loop` fixture), retry amplification,
+tool-call amplification, fan-out, stagnation, timeouts. Concurrency-aware execution profiling. Trace
+reconstruction. AI-aware tail-sampling policies for the Collector.
+
