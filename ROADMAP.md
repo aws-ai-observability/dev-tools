@@ -48,3 +48,6 @@ reconstruction. AI-aware tail-sampling policies for the Collector.
 Experiment attribute schema, baseline vs experiment comparison, and recovery and degradation metrics,
 using mocks or existing chaos tools.
 
+### v0.6: SRE and operational reliability
+SLI counters, generation of Application Signals SLO definitions, CI reliability gates.
+
