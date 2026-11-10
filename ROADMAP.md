@@ -44,3 +44,7 @@ Deterministic rules over completed traces: loops (the `tool_loop` fixture), retr
 tool-call amplification, fan-out, stagnation, timeouts. Concurrency-aware execution profiling. Trace
 reconstruction. AI-aware tail-sampling policies for the Collector.
 
+### v0.5: Chaos engineering observability
+Experiment attribute schema, baseline vs experiment comparison, and recovery and degradation metrics,
+using mocks or existing chaos tools.
+
