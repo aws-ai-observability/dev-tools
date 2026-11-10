@@ -51,3 +51,7 @@ using mocks or existing chaos tools.
 ### v0.6: SRE and operational reliability
 SLI counters, generation of Application Signals SLO definitions, CI reliability gates.
 
+### v1.0: Production-ready
+Stable APIs, Python + TypeScript SDKs, Collector image, benchmarks, security hardening, reference
+architectures.
+
