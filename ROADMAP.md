@@ -55,3 +55,7 @@ SLI counters, generation of Application Signals SLO definitions, CI reliability 
 Stable APIs, Python + TypeScript SDKs, Collector image, benchmarks, security hardening, reference
 architectures.
 
+## Out of scope
+Proprietary backend, standalone dashboard, agent framework, MCP gateway, inference platform, chaos
+platform, SaaS, and re-implementing Omni topology, evaluators, RED metrics, or Application Signals
+SLO tracking.
