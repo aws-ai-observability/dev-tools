@@ -3,3 +3,23 @@
 Ordered by dependency, then value. IDs are stable. Every item ships with its tests, and anything
 touching telemetry shape ships with a fixture contract test.
 
+## v0.1: GenAI telemetry reconciliation, validation and redaction
+
+| ID | Item | Depends on |
+|---|---|---|
+| V-01 | OTLP JSON loader → internal span model (IDs, parents, events, resource, scope) | — |
+| V-02 | Mapping-file JSON Schema + loader for `specifications/attribute-mappings/*.yaml` (ADR-0003) | — |
+| V-03 | Rule engine for `rename`, `remove`, `provider_fixup`, `usage_rollup`; idempotence tests on every fixture | V-01, V-02 |
+| V-04 | Cross-span validator: usage double-count, root-span `session.id`, broken parents, duplicate span IDs, malformed timestamps | V-01 |
+| V-05 | `omni` profile: span/batch/resource size, timestamp window, HTTP protocol (ADR-0005) | V-04 |
+| V-06 | Content-exposure findings: content attributes or events present, secrets in stack traces | V-01 |
+| V-07 | Weaver live-check bridge: replay fixtures to a Weaver listener; merge its report (ADR-0007) | V-01 |
+| V-08 | CLI: `telemetry validate` (warn/strict exit codes, `--conformance`), `telemetry normalize`, `telemetry inspect` | V-03–V-07 |
+| V-09 | In-process `SpanProcessor` applying rules; attaches to existing provider (ADR-0002) | V-03 |
+| V-10 | Redactor: attributes, events, stack traces, pattern detectors, fail-closed (ADR-0004) | V-09 |
+| V-11 | Enricher rule: propagate `session.id` to root spans that lack it | V-09 |
+| V-12 | OTTL generator: mapping rules → Collector `transform` statements (OTTL-expressible rules) | V-03 |
+| V-13 | `doctor`: tracer provider owner, exporter endpoint and protocol, credential resolution (read-only) | V-09 |
+| V-14 | Quickstart docs that run entirely on `tests/fixtures` | V-08 |
+| V-15 | SpanProcessor overhead benchmark (p95 added latency per span, documented conditions) | V-09 |
+
