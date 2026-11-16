@@ -23,3 +23,15 @@ touching telemetry shape ships with a fixture contract test.
 | V-14 | Quickstart docs that run entirely on `tests/fixtures` | V-08 |
 | V-15 | SpanProcessor overhead benchmark (p95 added latency per span, documented conditions) | V-09 |
 
+## v0.2: Bedrock gaps and AgentCore
+
+| ID | Item |
+|---|---|
+| B-01 | `ApplyGuardrail` enrichment: guardrail ID and version, source, action, policy unit usage |
+| B-02 | `Retrieve` / `RetrieveAndGenerate` enrichment as `gen_ai.retrieval` spans: knowledge-base ID, result count, top score, `gen_ai.retrieval.top_k` |
+| B-03 | `Converse` guardrail metadata (`guardrailConfig` ID and version, intervention flag) on the existing botocore span |
+| B-04 | Versioned Bedrock price table + cost estimate attribute `agentic_observability_aws.cost.estimate_usd` (labelled estimate, includes price-table version) |
+| B-05 | Error classification: throttling, timeout, validation, service, guardrail-blocked |
+| A-01 | AgentCore correlation checks: `session.id` baggage present, `AgentCore.Runtime.Invoke` parenting |
+| A-02 | Failure taxonomy v1 (infrastructure / model / agent / tool / memory / unknown) with evidence and confidence |
+
