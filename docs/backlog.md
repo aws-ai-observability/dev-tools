@@ -35,3 +35,7 @@ touching telemetry shape ships with a fixture contract test.
 | A-01 | AgentCore correlation checks: `session.id` baggage present, `AgentCore.Runtime.Invoke` parenting |
 | A-02 | Failure taxonomy v1 (infrastructure / model / agent / tool / memory / unknown) with evidence and confidence |
 
+## v0.3 onwards
+
+See [ROADMAP.md](../ROADMAP.md): export and routing (v0.3), behavioural rules (v0.4), chaos
+observability (v0.5), SLI counters and Application Signals SLO generation (v0.6, ADR-0006).
