@@ -26,3 +26,5 @@ Evidence comes from three places:
 | D8 | OpenInference output reuses `openinference-instrumentation-strands-agents`. | §4 |
 | D9 | Package name `agentic-observability-aws` (PyPI, npm); repository `github.com/aws-ai-observability/dev-tools`. AWS appears as a "for AWS" suffix, not an `aws-` prefix, so the package is not mistaken for an official Amazon package. | §5 |
 
+## 2. Findings by technology
+
