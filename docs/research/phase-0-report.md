@@ -28,3 +28,30 @@ Evidence comes from three places:
 
 ## 2. Findings by technology
 
+### 2.1 Amazon CloudWatch Omni
+
+- GA in September 2026; 11 Regions since October 2026; Azure platform telemetry since November 2026
+  ([launch](https://aws.amazon.com/about-aws/whats-new/2026/09/amazon-cloudwatch-omni-ai/),
+  [Regions](https://aws.amazon.com/about-aws/whats-new/2026/10/amazon-cloudwatch-omni-8-regions/),
+  [Azure](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-cloudwatch-omni-microsoft-azure/)).
+- Omni is "an interface and set of workflows built on Amazon CloudWatch" that reads existing CloudWatch
+  data stores. There is no separate ingestion API
+  ([docs](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch-omni.html)).
+- Ingestion uses the CloudWatch OTLP endpoints: `https://xray.<region>.amazonaws.com/v1/traces` and
+  `https://logs.<region>.amazonaws.com/v1/logs`. They accept HTTP only, OTLP 1.x, binary or JSON,
+  gzip or no compression, with SigV4 or bearer-token auth. Trace limits: 5 MB uncompressed per
+  request, 10,000 spans per request, 200 KB per span, 16 KB per resource+scope, and timestamps
+  between 14 days in the past and 2 hours in the future
+  ([limits](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-OTLPEndpoint.html)).
+- Sessions are grouped **only** by `session.id` on the root span of each turn. `gen_ai.conversation.id`
+  is not used for grouping
+  ([sessions](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-agent-sessions.html)).
+- Native features: topology discovery, RED metrics, NL→SQL/PromQL, the Omni agent, DevOps Agent
+  investigations, alerts, online and offline evaluators, and an IDE extension.
+- Omni "does not automatically detect or redact personally identifiable information". Its guidance
+  layers ADOT `AWS_REDACT_SPAN_ATTRIBUTES` (span attributes, by name, wildcards), OpenInference hide
+  flags, Collector processors, and CloudWatch Logs data-protection policies, which apply to log groups
+  and not to traces
+  ([data protection](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-data-protection.html),
+  [enterprise practices](https://aws.amazon.com/blogs/mt/best-practices-for-deploying-amazon-cloudwatch-omni-at-enterprise-scale/)).
+
