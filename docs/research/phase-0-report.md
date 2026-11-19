@@ -87,3 +87,24 @@ Strands documents the `gen_ai_usage_on_model_spans_only` opt-in for the double-c
 The toolkit's rule applies the same effect to telemetry from apps that did not set it, and in
 Collector mode.
 
+### 2.3 Amazon Bedrock: opentelemetry-instrumentation-botocore 0.66b2 (from source and fixtures)
+
+- Extension registry (`extensions/__init__.py`): **only `bedrock-runtime`** has a GenAI extension.
+  There is none for `bedrock-agent-runtime`, and the async client (aiobotocore) has no Bedrock
+  extension at all.
+- `_BedrockRuntimeExtension._HANDLED_OPERATIONS = {Converse, ConverseStream, InvokeModel, InvokeModelWithResponseStream}`.
+  InvokeModel request and response parsing is per model family: Titan, Nova, Claude, Command,
+  Command R, Llama and Mistral.
+- Emits the deprecated `gen_ai.system=aws.bedrock`, and the pre-v0.1.0 histograms
+  `gen_ai.client.operation.duration` and `gen_ai.client.token.usage`.
+- Content capture is off unless `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT=true`.
+- Fixtures:
+  - `Converse` produces `chat <model>` (CLIENT) with request params, `gen_ai.response.finish_reasons`
+    and input/output tokens.
+  - Throttling sets ERROR status with `error.type=ThrottlingException` and `http.status_code=429`.
+  - With a guardrail intervention, `finish_reasons=[guardrail_intervened]` is the **only** guardrail
+    signal. The guardrail ID, version and action are absent.
+  - **`ApplyGuardrail`, `Retrieve` and `RetrieveAndGenerate` produce generic RPC spans**
+    (`rpc.system=aws-api`) with **no `gen_ai.*` attributes**: no knowledge-base ID, result count,
+    scores or guardrail action.
+
