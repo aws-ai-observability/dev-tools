@@ -55,3 +55,35 @@ Evidence comes from three places:
   ([data protection](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-data-protection.html),
   [enterprise practices](https://aws.amazon.com/blogs/mt/best-practices-for-deploying-amazon-cloudwatch-omni-at-enterprise-scale/)).
 
+### 2.2 Strands Agents SDK 1.68.0 (from fixtures)
+
+Span tree for one agent turn (identical in both modes):
+
+```text
+invoke_agent <name>                 INTERNAL   usage = Σ child chat spans
+├── execute_event_loop_cycle        INTERNAL
+│   ├── chat                        INTERNAL   gen_ai.request.model, usage, gen_ai.server.request.duration
+│   └── execute_tool <tool>         INTERNAL   gen_ai.tool.{name,call.id,status,description,json_schema}
+└── execute_event_loop_cycle        INTERNAL   event_loop.parent_cycle_id links cycles
+    └── chat
+```
+
+Graphs add an `invoke_graph` root span (CLIENT kind) above the agents.
+
+| Observation | default | gen_ai_latest_experimental | Consequence |
+|---|---|---|---|
+| Provider attribute | `gen_ai.system=strands-agents` | `gen_ai.provider.name=strands-agents` | Framework name is reported as the provider: rule `drop-framework-as-provider` |
+| `gen_ai.usage.prompt_tokens` / `completion_tokens` (deprecated) | emitted | **still emitted** | rename rules |
+| Cache tokens | new + legacy aliases | `cache_creation.input_tokens` (pre-v0.1.0 name) | rename to `cache_write.input_tokens` |
+| Agent-span usage | sum of chat spans (470 = 210 + 260) | same | double-counting in summing backends: rule `agent-span-usage-not-additive` |
+| Message content | span **events** (`gen_ai.user.message`, `gen_ai.choice`, …) | `gen_ai.client.inference.operation.details` events + `gen_ai.tool.call.arguments` / `.result` **attributes** | captured **with no opt-in**: redaction must cover events and attributes |
+| Tool failure | ERROR status, `gen_ai.tool.status=error`, `exception` event with full stack trace | same | stack traces can carry paths and values: redaction scope |
+| `session.id` | only when passed through `trace_attributes` | same | a plain `Agent` emits none |
+| Graph root `invoke_graph` | no `session.id`, CLIENT kind | same | Omni cannot group multi-agent turns: `omni` profile finding + enricher propagates `session.id` to the root |
+| Span kinds | all INTERNAL | all INTERNAL | `chat` is not CLIENT: finding only (not rewritten) |
+
+Strands documents the `gen_ai_usage_on_model_spans_only` opt-in for the double-count issue
+([traces](https://strandsagents.com/docs/user-guide/sdk/observability-evaluation/traces/index.md)).
+The toolkit's rule applies the same effect to telemetry from apps that did not set it, and in
+Collector mode.
+
