@@ -123,3 +123,12 @@ Collector mode.
   Because ADOT owns the tracer provider here, the toolkit attaches to it
   ([ADR-0002](../adr/0002-attach-to-existing-tracer-provider.md)).
 
+### 2.5 OpenTelemetry GenAI semantic conventions
+
+- `open-telemetry/semantic-conventions-genai` **v0.1.0** was released on 2026-11-21: the first standalone
+  GenAI release, depending on core **v1.45.0** (2026-11-02).
+- In `opentelemetry-semantic-conventions` 0.66b2, the core registry marks GenAI attributes
+  "Deprecated: Moved to the OpenTelemetry GenAI semantic conventions repository".
+- v0.1.0 breaking changes that the fixtures hit are listed in
+  [specifications/semantic-conventions](../../specifications/semantic-conventions/README.md).
+
