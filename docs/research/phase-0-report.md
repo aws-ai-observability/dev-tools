@@ -108,3 +108,18 @@ Collector mode.
     (`rpc.system=aws-api`) with **no `gen_ai.*` attributes**: no knowledge-base ID, result count,
     scores or guardrail action.
 
+### 2.4 Amazon Bedrock AgentCore
+
+- Service-provided metrics exist by default for Agent, Memory, Payments, Gateway, Tools and Policy.
+  Spans and logs need enabling for most of them, and Gateway emits spans by default. All of this
+  requires CloudWatch Transaction Search
+  ([service-provided data](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-service-provided.html)).
+- Agent code is instrumented by ADOT (`aws-opentelemetry-distro`, `opentelemetry-instrument`), which
+  auto-instruments Strands and Bedrock. Sessions use OTel baggage `session.id`
+  ([get started](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-get-started.html)).
+- Runtime injects OTel environment variables and an `AgentCore.Runtime.Invoke` span.
+  `DISABLE_ADOT_OBSERVABILITY=true` opts out
+  ([configure](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-configure.html)).
+  Because ADOT owns the tracer provider here, the toolkit attaches to it
+  ([ADR-0002](../adr/0002-attach-to-existing-tracer-provider.md)).
+
