@@ -132,3 +132,12 @@ Collector mode.
 - v0.1.0 breaking changes that the fixtures hit are listed in
   [specifications/semantic-conventions](../../specifications/semantic-conventions/README.md).
 
+### 2.6 CloudWatch Application Signals SLOs
+
+- `CreateServiceLevelObjective` supports SLOs "against any CloudWatch metric or math expression that
+  produces a time series". It supports period-based and **request-based** SLOs (good/total requests),
+  up to 10 `BurnRateConfigurations`, and error-budget reports
+  ([API](https://docs.aws.amazon.com/applicationsignals/latest/APIReference/API_CreateServiceLevelObjective.html)).
+- Agent-outcome SLIs (§7.1 of the original spec) therefore map directly to request-based SLOs over
+  toolkit-emitted counters, so the native SLO engine covers compliance, burn rate and error budget.
+
