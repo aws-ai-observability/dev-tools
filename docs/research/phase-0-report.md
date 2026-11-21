@@ -141,3 +141,15 @@ Collector mode.
 - Agent-outcome SLIs (§7.1 of the original spec) therefore map directly to request-based SLOs over
   toolkit-emitted counters, so the native SLO engine covers compliance, burn rate and error budget.
 
+## 3. Gaps the toolkit fills
+
+| Gap | Evidence |
+|---|---|
+| Reconcile Strands and botocore output to semconv-genai v0.1.0 | §2.2, §2.3; neither source emits v0.1.0 names |
+| Cross-span rules: usage double-count, root-span `session.id`, parent integrity, loop patterns | §2.2; Weaver advisors are per-span (`missing_attribute`, `type_mismatch`) |
+| AWS-limit rules: span size, batch size, resource+scope size, timestamp window, HTTP protocol | §2.1 |
+| Redaction of events, stack traces and in-value patterns, failing closed | §2.2; ADOT redaction works on span attributes by name |
+| GenAI spans for Guardrail and Knowledge Base operations | §2.3 |
+| Agent-outcome SLI counters + Application Signals SLO generation | §2.6 |
+| Behavioural rules, chaos-experiment correlation, failure taxonomy | No equivalent found in §4 |
+
