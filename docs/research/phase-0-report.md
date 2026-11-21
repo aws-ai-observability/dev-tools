@@ -153,3 +153,34 @@ Collector mode.
 | Agent-outcome SLI counters + Application Signals SLO generation | §2.6 |
 | Behavioural rules, chaos-experiment correlation, failure taxonomy | No equivalent found in §4 |
 
+## 4. Competitor and upstream comparison
+
+Legend: ✅ covered · ◐ partial · ✗ absent.
+
+| Capability | Strands | botocore OTel | ADOT / AgentCore | Omni | OpenInference / Phoenix | Langfuse | OpenLLMetry | Datadog LLM Obs | Dynatrace GenAI Normalizer | Weaver | **Toolkit** |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Agent / model / tool spans | ✅ | — | ✅ | consumes | ✅ | ✅ | ✅ | ✅ | — | — | reuse |
+| Bedrock Converse / InvokeModel spans | — | ✅ | ✅ | consumes | ✅ | ✅ | ✅ | ✅ | — | — | reuse |
+| Guardrail / KB retrieval GenAI spans | — | ✗ | ✗ | — | — | — | — | — | — | — | **build** |
+| Normalize to OTel GenAI | opt-in flag | — | — | — | — | — | — | accepts ≥1.37 + OpenInference | ✅ from OpenInference / OpenLLMetry (Collector processor) | — | **build** (Strands / botocore → v0.1.0) |
+| GenAI → OpenInference | — | — | — | — | ✅ Strands processor | — | — | — | — | — | reuse |
+| Per-span convention conformance | — | — | — | — | — | — | — | — | — | ✅ live-check | **reuse Weaver** |
+| Cross-span validation | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | **build** |
+| Content controls | ✗ (capture on) | on/off flag | attribute-name redaction | none (by design) | hide flags + masking | `mask_otel_spans` (Langfuse SDK only) | on/off (`TRACELOOP_TRACE_CONTENT`) | — | — | — | **build** (events, stack traces, patterns, fail-closed) |
+| Topology, RED, evaluators | — | — | ◐ | ✅ | ✅ | ✅ | — | ✅ | — | — | don't build |
+| Agent-outcome SLOs | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ◐ | ✗ | ✗ | **build** (via App Signals) |
+| Loop / retry-amplification rules | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | **build** |
+| Chaos-experiment correlation | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | ✗ | **build** |
+
+Sources: [OpenInference Strands processor](https://pypi.org/project/openinference-instrumentation-strands-agents/),
+[Phoenix masking](https://arize.com/docs/phoenix/tracing/how-to-tracing/advanced/masking-span-attributes),
+[Langfuse masking](https://langfuse.com/docs/observability/features/masking),
+[Langfuse export-stage masking](https://langfuse.com/changelog/2026-06-16-python-sdk-export-stage-masking),
+[OpenLLMetry Bedrock](https://pypi.org/project/opentelemetry-instrumentation-bedrock),
+[Datadog OTel GenAI](https://docs.datadoghq.com/llm_observability/instrumentation/otel_instrumentation/),
+[Dynatrace GenAI Normalizer](https://community.dynatrace.com/t/lets-learn-about-the-opentelemetry-genai-normalizer/56855),
+[Weaver live-check for GenAI](https://opentelemetry.io/blog/2026/agent-harness-genai-instrumentation/).
+
+Positioning: the toolkit is complementary to every column. It feeds cleaner, safer, convention-current
+telemetry into any of these backends, and adds the reliability layer none of them provide.
+
