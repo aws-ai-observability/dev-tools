@@ -184,3 +184,7 @@ Sources: [OpenInference Strands processor](https://pypi.org/project/openinferenc
 Positioning: the toolkit is complementary to every column. It feeds cleaner, safer, convention-current
 telemetry into any of these backends, and adds the reliability layer none of them provide.
 
+## 5. Name availability (2026-11-27)
+
+`agentic-observability-aws` returned HTTP 404 (free) on PyPI and npm on 2026-11-27. Source lives in the
+`aws-ai-observability` GitHub organization, repository `dev-tools`.
