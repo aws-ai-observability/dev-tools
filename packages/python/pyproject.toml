@@ -47,9 +47,13 @@ agentic-observability-aws = "agentic_observability_aws.cli.main:app"
 [tool.hatch.build.targets.wheel]
 packages = ["src/agentic_observability_aws"]
 
+[tool.hatch.build.targets.wheel.hooks.custom]
+[tool.hatch.build.targets.sdist.hooks.custom]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-q"
+markers = ["integration: needs Docker; runs only with AOA_INTEGRATION=1"]
 
 [tool.ruff]
 line-length = 100
