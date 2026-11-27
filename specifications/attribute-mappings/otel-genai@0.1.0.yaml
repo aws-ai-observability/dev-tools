@@ -1,8 +1,22 @@
 # Reconciliation rules: source telemetry -> semantic-conventions-genai v0.1.0.
+# Schema: specifications/telemetry-schemas/attribute-mapping.schema.json (ADR-0003).
 # Every rule cites the fixture that shows the source behaviour and the contract test pinning it
 # (packages/python/tests/test_fixture_contracts.py). Rules are idempotent.
+#
+# applies_to entries are `<source>@<verified version>[/<capture mode>]`. A rule runs on every span
+# whose instrumentation scope matches the source. When the scope reports a different version, the
+# rule still runs and the engine reports MAPPING-VERSION-UNVERIFIED (info) once per source version.
+# The capture-mode suffix records where the evidence came from; rules are written to be no-ops
+# when their trigger attributes are absent, so they are safe in every mode.
 schema_version: 1
 target: otel-genai@0.1.0
+
+sources:
+  strands-agents:
+    scope_name_prefixes: ["strands."]
+  opentelemetry-instrumentation-botocore:
+    scope_name_prefixes: ["opentelemetry.instrumentation.botocore"]
+
 rules:
   - id: rename-gen-ai-system
     applies_to: [strands-agents@1.68.0/default, opentelemetry-instrumentation-botocore@0.66b2]
