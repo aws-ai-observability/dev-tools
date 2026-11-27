@@ -90,4 +90,7 @@ rules:
     applies_to: [strands-agents@1.68.0]
     action: usage_rollup
     span: {attribute: gen_ai.operation.name, equals: invoke_agent}
+    descendant: {attribute: gen_ai.operation.name, equals: chat}
+    usage_prefix: gen_ai.usage.
+    rollup_prefix: agentic_observability_aws.rollup.usage.
     evidence: {tests: [test_strands_agent_span_repeats_child_model_usage]}
