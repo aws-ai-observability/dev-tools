@@ -66,10 +66,15 @@ target-version = "py310"
 select = ["E", "F", "W", "I", "B", "UP", "S", "RUF"]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S101"]
+"tests/**" = ["S101", "S603", "S607"]
+"benchmarks/**" = ["S101"]
 
 [tool.mypy]
 python_version = "3.10"
 strict = true
 packages = ["agentic_observability_aws"]
 mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = ["botocore", "botocore.*"]
+ignore_missing_imports = true
