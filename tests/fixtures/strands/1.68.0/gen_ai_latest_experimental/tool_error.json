@@ -1,0 +1,691 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "telemetry.sdk.language",
+            "value": {
+              "stringValue": "python"
+            }
+          },
+          {
+            "key": "telemetry.sdk.name",
+            "value": {
+              "stringValue": "opentelemetry"
+            }
+          },
+          {
+            "key": "telemetry.sdk.version",
+            "value": {
+              "stringValue": "1.45.2"
+            }
+          },
+          {
+            "key": "service.instance.id",
+            "value": {
+              "stringValue": "d0592277-a1bd-457c-a3c5-44b6844807ed"
+            }
+          },
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "fixture-agent"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "strands.telemetry.tracer"
+          },
+          "spans": [
+            {
+              "attributes": [
+                {
+                  "key": "gen_ai.event.start_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:10.633949+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "strands-agents"
+                  }
+                },
+                {
+                  "key": "session.id",
+                  "value": {
+                    "stringValue": "synthetic-session-0001"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "scripted.fixture-model-v1"
+                  }
+                },
+                {
+                  "key": "gen_ai.event.end_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:10.634264+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.prompt_tokens",
+                  "value": {
+                    "intValue": "200"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "200"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.completion_tokens",
+                  "value": {
+                    "intValue": "15"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "15"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.total_tokens",
+                  "value": {
+                    "intValue": "215"
+                  }
+                },
+                {
+                  "key": "gen_ai.server.request.duration",
+                  "value": {
+                    "intValue": "95"
+                  }
+                }
+              ],
+              "endTimeUnixNano": "1795843450634279356",
+              "events": [
+                {
+                  "attributes": [
+                    {
+                      "key": "gen_ai.input.messages",
+                      "value": {
+                        "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Is SKU-1 in stock?\"}]}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.client.inference.operation.details",
+                  "timeUnixNano": "1795843450633994303"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "gen_ai.output.messages",
+                      "value": {
+                        "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"name\": \"failing_inventory_check\", \"id\": \"tooluse_0002\", \"arguments\": {\"sku\": \"SKU-1\"}}], \"finish_reason\": \"tool_use\"}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.client.inference.operation.details",
+                  "timeUnixNano": "1795843450634258919"
+                }
+              ],
+              "flags": 256,
+              "kind": "SPAN_KIND_INTERNAL",
+              "name": "chat",
+              "parentSpanId": "c0d3520f91c4a8e9",
+              "spanId": "977cd0c728e7525b",
+              "startTimeUnixNano": "1795843450633946956",
+              "status": {
+                "code": "STATUS_CODE_OK"
+              },
+              "traceId": "26ec767f2f5aed8b3d1e51a7c159cde4"
+            },
+            {
+              "attributes": [
+                {
+                  "key": "gen_ai.event.start_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:10.634683+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_tool"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "strands-agents"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.name",
+                  "value": {
+                    "stringValue": "failing_inventory_check"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.id",
+                  "value": {
+                    "stringValue": "tooluse_0002"
+                  }
+                },
+                {
+                  "key": "session.id",
+                  "value": {
+                    "stringValue": "synthetic-session-0001"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.call.arguments",
+                  "value": {
+                    "stringValue": "{\"sku\": \"SKU-1\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.description",
+                  "value": {
+                    "stringValue": "Synthetic tool that always fails."
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.json_schema",
+                  "value": {
+                    "stringValue": "{\"properties\": {\"sku\": {\"description\": \"Parameter sku\", \"type\": \"string\"}}, \"required\": [\"sku\"], \"type\": \"object\"}"
+                  }
+                },
+                {
+                  "key": "gen_ai.event.end_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:10.635089+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.tool.status",
+                  "value": {
+                    "stringValue": "error"
+                  }
+                }
+              ],
+              "endTimeUnixNano": "1795843450635880236",
+              "events": [
+                {
+                  "attributes": [
+                    {
+                      "key": "gen_ai.input.messages",
+                      "value": {
+                        "stringValue": "[{\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call\", \"name\": \"failing_inventory_check\", \"id\": \"tooluse_0002\", \"arguments\": {\"sku\": \"SKU-1\"}}]}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.client.inference.operation.details",
+                  "timeUnixNano": "1795843450634715547"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "gen_ai.output.messages",
+                      "value": {
+                        "stringValue": "[{\"role\": \"tool\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"tooluse_0002\", \"response\": [{\"text\": \"Error: RuntimeError - synthetic dependency unavailable\"}]}]}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.client.inference.operation.details",
+                  "timeUnixNano": "1795843450635085066"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "exception.type",
+                      "value": {
+                        "stringValue": "RuntimeError"
+                      }
+                    },
+                    {
+                      "key": "exception.message",
+                      "value": {
+                        "stringValue": "synthetic dependency unavailable"
+                      }
+                    },
+                    {
+                      "key": "exception.stacktrace",
+                      "value": {
+                        "stringValue": "Traceback (most recent call last):\n  File \"<site-packages>/strands/tools/decorator.py\", line 654, in stream\n    result = await asyncio.to_thread(self._tool_func, **validated_input)  # type: ignore\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<stdlib>/asyncio/threads.py\", line 26, in to_thread\n    return await loop.run_in_executor(None, func_call)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<stdlib>/concurrent/futures/thread.py\", line 86, in run\n    result = ctx.run(self.task)\n  File \"<stdlib>/concurrent/futures/thread.py\", line 73, in run\n    return fn(*args, **kwargs)\n  File \"<site-packages>/opentelemetry/instrumentation/threading/__init__.py\", line 162, in wrapped_func\n    return original_func(*func_args, **func_kwargs)\n  File \"<capture>/capture_strands.py\", line 83, in failing_inventory_check\n    raise RuntimeError(\"synthetic dependency unavailable\")\nRuntimeError: synthetic dependency unavailable\n"
+                      }
+                    },
+                    {
+                      "key": "exception.escaped",
+                      "value": {
+                        "stringValue": "False"
+                      }
+                    }
+                  ],
+                  "name": "exception",
+                  "timeUnixNano": "1795843450635877230"
+                }
+              ],
+              "flags": 256,
+              "kind": "SPAN_KIND_INTERNAL",
+              "name": "execute_tool failing_inventory_check",
+              "parentSpanId": "c0d3520f91c4a8e9",
+              "spanId": "7f35163af259b85a",
+              "startTimeUnixNano": "1795843450634682046",
+              "status": {
+                "code": "STATUS_CODE_ERROR",
+                "message": "synthetic dependency unavailable"
+              },
+              "traceId": "26ec767f2f5aed8b3d1e51a7c159cde4"
+            },
+            {
+              "attributes": [
+                {
+                  "key": "gen_ai.event.start_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:10.633612+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_event_loop_cycle"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "strands-agents"
+                  }
+                },
+                {
+                  "key": "event_loop.cycle_id",
+                  "value": {
+                    "stringValue": "8a346220-b357-4070-88d4-62cccfc25c56"
+                  }
+                },
+                {
+                  "key": "session.id",
+                  "value": {
+                    "stringValue": "synthetic-session-0001"
+                  }
+                },
+                {
+                  "key": "gen_ai.event.end_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:10.636191+00:00"
+                  }
+                }
+              ],
+              "endTimeUnixNano": "1795843450636199622",
+              "events": [
+                {
+                  "attributes": [
+                    {
+                      "key": "gen_ai.input.messages",
+                      "value": {
+                        "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Is SKU-1 in stock?\"}]}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.client.inference.operation.details",
+                  "timeUnixNano": "1795843450633670468"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "gen_ai.input.messages",
+                      "value": {
+                        "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"tooluse_0002\", \"response\": [{\"text\": \"Error: RuntimeError - synthetic dependency unavailable\"}]}]}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.client.inference.operation.details",
+                  "timeUnixNano": "1795843450636188853"
+                }
+              ],
+              "flags": 256,
+              "kind": "SPAN_KIND_INTERNAL",
+              "name": "execute_event_loop_cycle",
+              "parentSpanId": "b3b18394bf137d33",
+              "spanId": "c0d3520f91c4a8e9",
+              "startTimeUnixNano": "1795843450633606922",
+              "status": {
+                "code": "STATUS_CODE_OK"
+              },
+              "traceId": "26ec767f2f5aed8b3d1e51a7c159cde4"
+            },
+            {
+              "attributes": [
+                {
+                  "key": "gen_ai.event.start_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:10.636429+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "strands-agents"
+                  }
+                },
+                {
+                  "key": "session.id",
+                  "value": {
+                    "stringValue": "synthetic-session-0001"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "scripted.fixture-model-v1"
+                  }
+                },
+                {
+                  "key": "gen_ai.event.end_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:10.636598+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.prompt_tokens",
+                  "value": {
+                    "intValue": "240"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "240"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.completion_tokens",
+                  "value": {
+                    "intValue": "8"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "8"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.total_tokens",
+                  "value": {
+                    "intValue": "248"
+                  }
+                },
+                {
+                  "key": "gen_ai.server.request.duration",
+                  "value": {
+                    "intValue": "120"
+                  }
+                }
+              ],
+              "endTimeUnixNano": "1795843450636607291",
+              "events": [
+                {
+                  "attributes": [
+                    {
+                      "key": "gen_ai.input.messages",
+                      "value": {
+                        "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Is SKU-1 in stock?\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"name\": \"failing_inventory_check\", \"id\": \"tooluse_0002\", \"arguments\": {\"sku\": \"SKU-1\"}}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"tooluse_0002\", \"response\": [{\"text\": \"Error: RuntimeError - synthetic dependency unavailable\"}]}]}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.client.inference.operation.details",
+                  "timeUnixNano": "1795843450636457326"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "gen_ai.output.messages",
+                      "value": {
+                        "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"The inventory service is unavailable.\"}], \"finish_reason\": \"end_turn\"}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.client.inference.operation.details",
+                  "timeUnixNano": "1795843450636596331"
+                }
+              ],
+              "flags": 256,
+              "kind": "SPAN_KIND_INTERNAL",
+              "name": "chat",
+              "parentSpanId": "5daa66181da10d7b",
+              "spanId": "9299c94e0e5780be",
+              "startTimeUnixNano": "1795843450636428262",
+              "status": {
+                "code": "STATUS_CODE_OK"
+              },
+              "traceId": "26ec767f2f5aed8b3d1e51a7c159cde4"
+            },
+            {
+              "attributes": [
+                {
+                  "key": "gen_ai.event.start_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:10.636269+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_event_loop_cycle"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "strands-agents"
+                  }
+                },
+                {
+                  "key": "event_loop.cycle_id",
+                  "value": {
+                    "stringValue": "592d1d10-3460-44e7-ad97-26f002ff8695"
+                  }
+                },
+                {
+                  "key": "session.id",
+                  "value": {
+                    "stringValue": "synthetic-session-0001"
+                  }
+                },
+                {
+                  "key": "event_loop.parent_cycle_id",
+                  "value": {
+                    "stringValue": "8a346220-b357-4070-88d4-62cccfc25c56"
+                  }
+                },
+                {
+                  "key": "gen_ai.event.end_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:10.636671+00:00"
+                  }
+                }
+              ],
+              "endTimeUnixNano": "1795843450636676238",
+              "events": [
+                {
+                  "attributes": [
+                    {
+                      "key": "gen_ai.input.messages",
+                      "value": {
+                        "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Is SKU-1 in stock?\"}]}, {\"role\": \"assistant\", \"parts\": [{\"type\": \"tool_call\", \"name\": \"failing_inventory_check\", \"id\": \"tooluse_0002\", \"arguments\": {\"sku\": \"SKU-1\"}}]}, {\"role\": \"user\", \"parts\": [{\"type\": \"tool_call_response\", \"id\": \"tooluse_0002\", \"response\": [{\"text\": \"Error: RuntimeError - synthetic dependency unavailable\"}]}]}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.client.inference.operation.details",
+                  "timeUnixNano": "1795843450636309174"
+                }
+              ],
+              "flags": 256,
+              "kind": "SPAN_KIND_INTERNAL",
+              "name": "execute_event_loop_cycle",
+              "parentSpanId": "b3b18394bf137d33",
+              "spanId": "5daa66181da10d7b",
+              "startTimeUnixNano": "1795843450636268198",
+              "status": {
+                "code": "STATUS_CODE_OK"
+              },
+              "traceId": "26ec767f2f5aed8b3d1e51a7c159cde4"
+            },
+            {
+              "attributes": [
+                {
+                  "key": "gen_ai.event.start_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:10.633150+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "strands-agents"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "inventory_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "scripted.fixture-model-v1"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.tools",
+                  "value": {
+                    "stringValue": "[\"failing_inventory_check\"]"
+                  }
+                },
+                {
+                  "key": "session.id",
+                  "value": {
+                    "stringValue": "synthetic-session-0001"
+                  }
+                },
+                {
+                  "key": "gen_ai.event.end_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:10.636823+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.prompt_tokens",
+                  "value": {
+                    "intValue": "440"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.completion_tokens",
+                  "value": {
+                    "intValue": "23"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "440"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "23"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.total_tokens",
+                  "value": {
+                    "intValue": "463"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_read.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_creation.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                }
+              ],
+              "endTimeUnixNano": "1795843450636832264",
+              "events": [
+                {
+                  "attributes": [
+                    {
+                      "key": "gen_ai.input.messages",
+                      "value": {
+                        "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Is SKU-1 in stock?\"}]}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.client.inference.operation.details",
+                  "timeUnixNano": "1795843450633268420"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "gen_ai.output.messages",
+                      "value": {
+                        "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"The inventory service is unavailable.\\n\"}], \"finish_reason\": \"end_turn\"}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.client.inference.operation.details",
+                  "timeUnixNano": "1795843450636812989"
+                }
+              ],
+              "flags": 256,
+              "kind": "SPAN_KIND_INTERNAL",
+              "name": "invoke_agent inventory_agent",
+              "spanId": "b3b18394bf137d33",
+              "startTimeUnixNano": "1795843450633142890",
+              "status": {
+                "code": "STATUS_CODE_OK"
+              },
+              "traceId": "26ec767f2f5aed8b3d1e51a7c159cde4"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

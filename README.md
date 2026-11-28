@@ -1,0 +1,87 @@
+# agentic-observability-aws
+
+> Release line 0.0.x: research, architecture, fixtures and scaffold are complete. v0.1 is the current milestone ([ROADMAP](ROADMAP.md)).
+
+An open-source, AWS-first, OpenTelemetry-native toolkit for the telemetry of production AI and
+agentic AI systems built on Amazon Bedrock, Amazon Bedrock AgentCore and the Strands Agents SDK,
+and viewed in Amazon CloudWatch / CloudWatch Omni or any OTLP backend.
+
+It **extends** the telemetry those services and frameworks already emit. It does not replace them:
+
+- **Reconcile** Strands and botocore/Bedrock telemetry to OpenTelemetry
+  [semantic-conventions-genai v0.1.0](specifications/semantic-conventions/README.md): deprecated names,
+  framework-as-provider, double-counted token usage.
+- **Validate** across spans, which per-span schema checkers can't do: root `session.id` for CloudWatch Omni
+  sessions, parent integrity, AWS OTLP endpoint limits, content exposure. Per-span conformance is delegated
+  to [OTel Weaver](https://github.com/open-telemetry/weaver).
+- **Redact** prompts, completions, tool arguments and secrets in attributes, span events and stack traces,
+  failing closed.
+- **Fill Bedrock gaps**: GenAI telemetry for ApplyGuardrail, Retrieve and RetrieveAndGenerate.
+- **Agent reliability**: behavioural rules, chaos-experiment analysis, and agent-outcome SLIs that feed
+  CloudWatch Application Signals SLOs.
+
+It is deliberately **not** a backend, dashboard, agent framework or chaos platform.
+
+## Why this scope
+
+Spans captured from Strands 1.68.0 and botocore 0.66b2 ([fixtures](tests/fixtures/README.md)) show
+that span generation is covered upstream, but the output is not ready to use as-is:
+- names predate semconv-genai v0.1.0;
+- the framework is reported as the model provider;
+- agent spans repeat their children's token totals;
+- Strands records content with no opt-in;
+- graph root spans lack the `session.id` Omni groups on;
+- Bedrock Guardrail and Knowledge Base calls carry no GenAI attributes.
+
+Topology, evaluators, dashboards and SLO tracking already exist in CloudWatch Omni and Application
+Signals, so the toolkit feeds them rather than replacing them. See the
+[Phase 0 research report](docs/research/phase-0-report.md).
+
+## Repository layout
+
+```text
+packages/python/       Python SDK + CLI (agentic_observability_aws)
+packages/typescript/   TypeScript SDK (v0.3 milestone)
+collector/             Reference OpenTelemetry Collector configs and builder manifest
+specifications/        Versioned convention mappings, schemas and reliability models (data, not code)
+tests/                 Captured telemetry fixtures, integration and compatibility tests
+examples/              Runnable examples (fixture-based first)
+benchmarks/            Overhead benchmarks
+docs/                  Research, ADRs, backlog, user docs
+```
+
+## Development
+
+Requires Python ≥ 3.10 and [uv](https://docs.astral.sh/uv/). Node ≥ 20 is needed only for the TypeScript package.
+
+```bash
+cd packages/python
+uv sync --extra dev
+uv run pytest
+uv run ruff check . && uv run mypy src
+uv run agentic-observability-aws --version
+```
+
+```bash
+cd packages/typescript
+npm install
+npm test
+```
+
+## Design principles
+
+1. Don't duplicate native AWS or OpenTelemetry functionality. Verify a gap before building ([ADR-0001](docs/adr/0001-extend-not-replace.md)).
+2. Never install a competing tracer provider ([ADR-0002](docs/adr/0002-attach-to-existing-tracer-provider.md)).
+3. Mappings are versioned data backed by captured fixtures ([ADR-0003](docs/adr/0003-versioned-convention-mappings.md)).
+4. Redaction covers attributes, events and stack traces, and fails closed ([ADR-0004](docs/adr/0004-privacy-fail-closed.md)).
+5. Feed native AWS services (Omni, Application Signals SLOs) rather than rebuilding them ([ADR-0005](docs/adr/0005-omni-via-cloudwatch-otlp.md), [ADR-0006](docs/adr/0006-slos-via-application-signals.md)).
+6. No AWS resources, costs or package publishing without explicit approval.
+7. No claims of novelty or performance without evidence.
+
+## Contributing and security
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+
+## License
+
+[MIT](LICENSE)

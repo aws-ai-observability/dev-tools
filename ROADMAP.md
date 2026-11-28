@@ -1,0 +1,61 @@
+# Roadmap
+
+This is the working plan after Phase 0 (completed 2026-11-27). It records every departure from the
+original project specification (section numbers below refer to it) and the evidence for it.
+
+## Changes from the original specification
+
+| Original plan | Decision | Evidence ([Phase 0 report](docs/research/phase-0-report.md)) |
+|---|---|---|
+| v0.1 flagship: Strands normalization to GenAI + OpenInference | v0.1: **reconcile Strands and botocore output to semconv-genai v0.1.0**, cross-span validation, fail-closed redaction. OpenInference via the upstream processor | Strands emits GenAI natively but with pre-v0.1.0 names. `openinference-instrumentation-strands-agents` already exists |
+| "Verify current conventions" | Target **semantic-conventions-genai v0.1.0 / core v1.45.0** | First standalone GenAI release (2026-11-21) |
+| §5.3 validator checks schema conformance | **Per-span conformance through OTel Weaver live-check**. Toolkit owns cross-span, source-specific and AWS rules | Weaver already ships `missing_attribute` / `type_mismatch` advisors ([ADR-0007](docs/adr/0007-weaver-for-per-span-conformance.md)) |
+| §4.4 "Omni integration" adapter | Omni validation profile + CloudWatch OTLP export configs + `doctor omni` + root `session.id` enrichment | Omni reads existing CloudWatch data. Strands graph roots lack `session.id` ([ADR-0005](docs/adr/0005-omni-via-cloudwatch-otlp.md)) |
+| §5.4 redaction | Covers events and stack traces too, with in-value patterns | Strands records content with no opt-in, in events and attributes ([ADR-0004](docs/adr/0004-privacy-fail-closed.md)) |
+| §4.2 Bedrock instrumentation | Reuse botocore for Converse and InvokeModel. Build ApplyGuardrail, Retrieve, RetrieveAndGenerate and Converse guardrail metadata | botocore 0.66b2 has no GenAI telemetry for those operations |
+| §6.3 multi-agent topology | Machine-readable dependency export only | Omni discovers topology and RED metrics |
+| §7.2 SLO engine computes compliance | Toolkit emits good/total counters and generates **Application Signals request-based SLO** definitions | Application Signals supports SLOs on any CloudWatch metric, with burn rates and error budgets ([ADR-0006](docs/adr/0006-slos-via-application-signals.md)) |
+| Toolkit installs its own provider | Attach to the existing TracerProvider | ADOT owns it in AgentCore ([ADR-0002](docs/adr/0002-attach-to-existing-tracer-provider.md)) |
+
+## Phases
+
+### v0.0: Research and architecture ✅
+Omni, Strands, botocore/Bedrock, AgentCore, semconv and Application Signals research. Fixtures captured
+from Strands 1.68.0 and botocore 0.66b2 with contract tests. Competitor comparison. Convention target
+pinned. ADRs 0001–0007. Monorepo scaffold and CI.
+
+### v0.1: GenAI telemetry reconciliation, validation and redaction
+OTLP JSON loader. Mapping engine for `otel-genai@0.1.0`. Cross-span and `omni` validation. Weaver
+conformance bridge. `telemetry validate | normalize | inspect`. In-process `SpanProcessor`. Redactor.
+`session.id` root enrichment. OTTL generation for Collector mode. Read-only `doctor`.
+Works entirely on local fixtures. Backlog V-01–V-15.
+
+### v0.2: Bedrock gaps and AgentCore
+GenAI telemetry for ApplyGuardrail, Retrieve and RetrieveAndGenerate. Converse guardrail metadata.
+Versioned cost estimates. Error classification. AgentCore correlation checks. Failure taxonomy.
+Backlog B-01–B-05, A-01–A-02.
+
+### v0.3: Export and interoperability
+CloudWatch OTLP reference deployments (Collector and in-process). Multi-backend routing (Langfuse,
+Datadog, Tempo, Jaeger) via Collector. TypeScript SDK reusing the mapping files.
+
+### v0.4: Agentic behavioural observability
+Deterministic rules over completed traces: loops (the `tool_loop` fixture), retry amplification,
+tool-call amplification, fan-out, stagnation, timeouts. Concurrency-aware execution profiling. Trace
+reconstruction. AI-aware tail-sampling policies for the Collector.
+
+### v0.5: Chaos engineering observability
+Experiment attribute schema, baseline vs experiment comparison, and recovery and degradation metrics,
+using mocks or existing chaos tools.
+
+### v0.6: SRE and operational reliability
+SLI counters, generation of Application Signals SLO definitions, CI reliability gates.
+
+### v1.0: Production-ready
+Stable APIs, Python + TypeScript SDKs, Collector image, benchmarks, security hardening, reference
+architectures.
+
+## Out of scope
+Proprietary backend, standalone dashboard, agent framework, MCP gateway, inference platform, chaos
+platform, SaaS, and re-implementing Omni topology, evaluators, RED metrics, or Application Signals
+SLO tracking.

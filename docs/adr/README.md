@@ -1,0 +1,13 @@
+# Architecture Decision Records
+
+Format: context, decision, consequences.
+
+| ADR | Title | Status |
+|---|---|---|
+| [0001](0001-extend-not-replace.md) | Extend native AWS/OTel telemetry; do not re-instrument | Accepted |
+| [0002](0002-attach-to-existing-tracer-provider.md) | Attach to the existing TracerProvider; never install a competing one | Accepted |
+| [0003](0003-versioned-convention-mappings.md) | Declarative, versioned convention mappings targeting semconv-genai v0.1.0 | Accepted |
+| [0004](0004-privacy-fail-closed.md) | Redaction covers attributes, events and stack traces, and fails closed | Accepted |
+| [0005](0005-omni-via-cloudwatch-otlp.md) | Reach CloudWatch Omni via standard CloudWatch OTLP endpoints | Accepted |
+| [0006](0006-slos-via-application-signals.md) | Agent SLOs run on CloudWatch Application Signals | Accepted |
+| [0007](0007-weaver-for-per-span-conformance.md) | Per-span conformance via OTel Weaver; toolkit owns cross-span rules | Accepted |

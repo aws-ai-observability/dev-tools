@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+.coverage
+htmlcov/
+# Node
+node_modules/
+packages/typescript/dist/
+coverage/
+# Local
+.env
+.env.*
+.DS_Store
+.idea/
+.vscode/
+# Never commit captured real telemetry
+tests/fixtures/**/*.raw.json
+
+# Original project specification (kept locally, not versioned)
+/AWS_AI_Observability_Roadmap.md

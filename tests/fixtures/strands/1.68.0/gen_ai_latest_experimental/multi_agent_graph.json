@@ -1,0 +1,699 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "telemetry.sdk.language",
+            "value": {
+              "stringValue": "python"
+            }
+          },
+          {
+            "key": "telemetry.sdk.name",
+            "value": {
+              "stringValue": "opentelemetry"
+            }
+          },
+          {
+            "key": "telemetry.sdk.version",
+            "value": {
+              "stringValue": "1.45.2"
+            }
+          },
+          {
+            "key": "service.instance.id",
+            "value": {
+              "stringValue": "0849b4cf-d0a6-4143-8c50-2113fb637991"
+            }
+          },
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "fixture-agent"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "strands.telemetry.tracer"
+          },
+          "spans": [
+            {
+              "attributes": [
+                {
+                  "key": "gen_ai.event.start_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:12.426152+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "strands-agents"
+                  }
+                },
+                {
+                  "key": "session.id",
+                  "value": {
+                    "stringValue": "synthetic-session-0001"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "scripted.fixture-model-v1"
+                  }
+                },
+                {
+                  "key": "gen_ai.event.end_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:12.426329+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.prompt_tokens",
+                  "value": {
+                    "intValue": "120"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "120"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.completion_tokens",
+                  "value": {
+                    "intValue": "6"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "6"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.total_tokens",
+                  "value": {
+                    "intValue": "126"
+                  }
+                },
+                {
+                  "key": "gen_ai.server.request.duration",
+                  "value": {
+                    "intValue": "120"
+                  }
+                }
+              ],
+              "endTimeUnixNano": "1795843452426345491",
+              "events": [
+                {
+                  "attributes": [
+                    {
+                      "key": "gen_ai.input.messages",
+                      "value": {
+                        "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Summarise synthetic topic X.\"}]}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.client.inference.operation.details",
+                  "timeUnixNano": "1795843452426171772"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "gen_ai.output.messages",
+                      "value": {
+                        "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Findings: synthetic.\"}], \"finish_reason\": \"end_turn\"}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.client.inference.operation.details",
+                  "timeUnixNano": "1795843452426326106"
+                }
+              ],
+              "flags": 256,
+              "kind": "SPAN_KIND_INTERNAL",
+              "name": "chat",
+              "parentSpanId": "92ab0eb80eb633f9",
+              "spanId": "b52ebddce6e0def5",
+              "startTimeUnixNano": "1795843452426151826",
+              "status": {
+                "code": "STATUS_CODE_OK"
+              },
+              "traceId": "e1ba86cfecf693f406bee088c09206b7"
+            },
+            {
+              "attributes": [
+                {
+                  "key": "gen_ai.event.start_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:12.426005+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_event_loop_cycle"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "strands-agents"
+                  }
+                },
+                {
+                  "key": "event_loop.cycle_id",
+                  "value": {
+                    "stringValue": "11f3c32f-b1ab-4311-b6ea-3aea3c8337e5"
+                  }
+                },
+                {
+                  "key": "session.id",
+                  "value": {
+                    "stringValue": "synthetic-session-0001"
+                  }
+                },
+                {
+                  "key": "gen_ai.event.end_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:12.426449+00:00"
+                  }
+                }
+              ],
+              "endTimeUnixNano": "1795843452426457357",
+              "events": [
+                {
+                  "attributes": [
+                    {
+                      "key": "gen_ai.input.messages",
+                      "value": {
+                        "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Summarise synthetic topic X.\"}]}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.client.inference.operation.details",
+                  "timeUnixNano": "1795843452426029121"
+                }
+              ],
+              "flags": 256,
+              "kind": "SPAN_KIND_INTERNAL",
+              "name": "execute_event_loop_cycle",
+              "parentSpanId": "ed424633bac7efea",
+              "spanId": "92ab0eb80eb633f9",
+              "startTimeUnixNano": "1795843452426004535",
+              "status": {
+                "code": "STATUS_CODE_OK"
+              },
+              "traceId": "e1ba86cfecf693f406bee088c09206b7"
+            },
+            {
+              "attributes": [
+                {
+                  "key": "gen_ai.event.start_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:12.425795+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "strands-agents"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "research_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "scripted.fixture-model-v1"
+                  }
+                },
+                {
+                  "key": "session.id",
+                  "value": {
+                    "stringValue": "synthetic-session-0001"
+                  }
+                },
+                {
+                  "key": "gen_ai.event.end_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:12.426682+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.prompt_tokens",
+                  "value": {
+                    "intValue": "120"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.completion_tokens",
+                  "value": {
+                    "intValue": "6"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "120"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "6"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.total_tokens",
+                  "value": {
+                    "intValue": "126"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_read.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_creation.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                }
+              ],
+              "endTimeUnixNano": "1795843452426692679",
+              "events": [
+                {
+                  "attributes": [
+                    {
+                      "key": "gen_ai.input.messages",
+                      "value": {
+                        "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Summarise synthetic topic X.\"}]}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.client.inference.operation.details",
+                  "timeUnixNano": "1795843452425830636"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "gen_ai.output.messages",
+                      "value": {
+                        "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Findings: synthetic.\\n\"}], \"finish_reason\": \"end_turn\"}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.client.inference.operation.details",
+                  "timeUnixNano": "1795843452426670639"
+                }
+              ],
+              "flags": 256,
+              "kind": "SPAN_KIND_INTERNAL",
+              "name": "invoke_agent research_agent",
+              "parentSpanId": "c3734e46f77d1447",
+              "spanId": "ed424633bac7efea",
+              "startTimeUnixNano": "1795843452425793297",
+              "status": {
+                "code": "STATUS_CODE_OK"
+              },
+              "traceId": "e1ba86cfecf693f406bee088c09206b7"
+            },
+            {
+              "attributes": [
+                {
+                  "key": "gen_ai.event.start_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:12.427247+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "strands-agents"
+                  }
+                },
+                {
+                  "key": "session.id",
+                  "value": {
+                    "stringValue": "synthetic-session-0001"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "scripted.fixture-model-v1"
+                  }
+                },
+                {
+                  "key": "gen_ai.event.end_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:12.427400+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.prompt_tokens",
+                  "value": {
+                    "intValue": "150"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "150"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.completion_tokens",
+                  "value": {
+                    "intValue": "5"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "5"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.total_tokens",
+                  "value": {
+                    "intValue": "155"
+                  }
+                },
+                {
+                  "key": "gen_ai.server.request.duration",
+                  "value": {
+                    "intValue": "120"
+                  }
+                }
+              ],
+              "endTimeUnixNano": "1795843452427408864",
+              "events": [
+                {
+                  "attributes": [
+                    {
+                      "key": "gen_ai.input.messages",
+                      "value": {
+                        "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Original Task: Summarise synthetic topic X.\"}, {\"type\": \"text\", \"content\": \"\\nInputs from previous nodes:\"}, {\"type\": \"text\", \"content\": \"\\nFrom research:\"}, {\"type\": \"text\", \"content\": \"  - Agent: Findings: synthetic.\\n\"}]}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.client.inference.operation.details",
+                  "timeUnixNano": "1795843452427269628"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "gen_ai.output.messages",
+                      "value": {
+                        "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Summary: synthetic.\"}], \"finish_reason\": \"end_turn\"}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.client.inference.operation.details",
+                  "timeUnixNano": "1795843452427398014"
+                }
+              ],
+              "flags": 256,
+              "kind": "SPAN_KIND_INTERNAL",
+              "name": "chat",
+              "parentSpanId": "6caa949b6b5e03a1",
+              "spanId": "44aaf01940dd2a54",
+              "startTimeUnixNano": "1795843452427246376",
+              "status": {
+                "code": "STATUS_CODE_OK"
+              },
+              "traceId": "e1ba86cfecf693f406bee088c09206b7"
+            },
+            {
+              "attributes": [
+                {
+                  "key": "gen_ai.event.start_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:12.427112+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "execute_event_loop_cycle"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "strands-agents"
+                  }
+                },
+                {
+                  "key": "event_loop.cycle_id",
+                  "value": {
+                    "stringValue": "3c55bfcb-036f-4b8d-86ff-f1e30d2d9ed1"
+                  }
+                },
+                {
+                  "key": "session.id",
+                  "value": {
+                    "stringValue": "synthetic-session-0001"
+                  }
+                },
+                {
+                  "key": "gen_ai.event.end_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:12.427477+00:00"
+                  }
+                }
+              ],
+              "endTimeUnixNano": "1795843452427482720",
+              "events": [
+                {
+                  "attributes": [
+                    {
+                      "key": "gen_ai.input.messages",
+                      "value": {
+                        "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Original Task: Summarise synthetic topic X.\"}, {\"type\": \"text\", \"content\": \"\\nInputs from previous nodes:\"}, {\"type\": \"text\", \"content\": \"\\nFrom research:\"}, {\"type\": \"text\", \"content\": \"  - Agent: Findings: synthetic.\\n\"}]}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.client.inference.operation.details",
+                  "timeUnixNano": "1795843452427143336"
+                }
+              ],
+              "flags": 256,
+              "kind": "SPAN_KIND_INTERNAL",
+              "name": "execute_event_loop_cycle",
+              "parentSpanId": "330438ae5c232cae",
+              "spanId": "6caa949b6b5e03a1",
+              "startTimeUnixNano": "1795843452427111758",
+              "status": {
+                "code": "STATUS_CODE_OK"
+              },
+              "traceId": "e1ba86cfecf693f406bee088c09206b7"
+            },
+            {
+              "attributes": [
+                {
+                  "key": "gen_ai.event.start_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:12.426936+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "strands-agents"
+                  }
+                },
+                {
+                  "key": "gen_ai.agent.name",
+                  "value": {
+                    "stringValue": "writer_agent"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "scripted.fixture-model-v1"
+                  }
+                },
+                {
+                  "key": "session.id",
+                  "value": {
+                    "stringValue": "synthetic-session-0001"
+                  }
+                },
+                {
+                  "key": "gen_ai.event.end_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:12.427641+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.prompt_tokens",
+                  "value": {
+                    "intValue": "150"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.completion_tokens",
+                  "value": {
+                    "intValue": "5"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.input_tokens",
+                  "value": {
+                    "intValue": "150"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.output_tokens",
+                  "value": {
+                    "intValue": "5"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.total_tokens",
+                  "value": {
+                    "intValue": "155"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_read.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                },
+                {
+                  "key": "gen_ai.usage.cache_creation.input_tokens",
+                  "value": {
+                    "intValue": "0"
+                  }
+                }
+              ],
+              "endTimeUnixNano": "1795843452427649826",
+              "events": [
+                {
+                  "attributes": [
+                    {
+                      "key": "gen_ai.input.messages",
+                      "value": {
+                        "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Original Task: Summarise synthetic topic X.\"}, {\"type\": \"text\", \"content\": \"\\nInputs from previous nodes:\"}, {\"type\": \"text\", \"content\": \"\\nFrom research:\"}, {\"type\": \"text\", \"content\": \"  - Agent: Findings: synthetic.\\n\"}]}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.client.inference.operation.details",
+                  "timeUnixNano": "1795843452426981609"
+                },
+                {
+                  "attributes": [
+                    {
+                      "key": "gen_ai.output.messages",
+                      "value": {
+                        "stringValue": "[{\"role\": \"assistant\", \"parts\": [{\"type\": \"text\", \"content\": \"Summary: synthetic.\\n\"}], \"finish_reason\": \"end_turn\"}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.client.inference.operation.details",
+                  "timeUnixNano": "1795843452427630801"
+                }
+              ],
+              "flags": 256,
+              "kind": "SPAN_KIND_INTERNAL",
+              "name": "invoke_agent writer_agent",
+              "parentSpanId": "c3734e46f77d1447",
+              "spanId": "330438ae5c232cae",
+              "startTimeUnixNano": "1795843452426934363",
+              "status": {
+                "code": "STATUS_CODE_OK"
+              },
+              "traceId": "e1ba86cfecf693f406bee088c09206b7"
+            },
+            {
+              "attributes": [
+                {
+                  "key": "gen_ai.event.start_time",
+                  "value": {
+                    "stringValue": "2026-11-28T05:24:12.425452+00:00"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "invoke_graph"
+                  }
+                },
+                {
+                  "key": "gen_ai.provider.name",
+                  "value": {
+                    "stringValue": "strands-agents"
+                  }
+                }
+              ],
+              "endTimeUnixNano": "1795843452427768554",
+              "events": [
+                {
+                  "attributes": [
+                    {
+                      "key": "gen_ai.input.messages",
+                      "value": {
+                        "stringValue": "[{\"role\": \"user\", \"parts\": [{\"type\": \"text\", \"content\": \"Summarise synthetic topic X.\"}]}]"
+                      }
+                    }
+                  ],
+                  "name": "gen_ai.client.inference.operation.details",
+                  "timeUnixNano": "1795843452425561592"
+                }
+              ],
+              "flags": 256,
+              "kind": "SPAN_KIND_CLIENT",
+              "name": "invoke_graph",
+              "spanId": "c3734e46f77d1447",
+              "startTimeUnixNano": "1795843452425446771",
+              "status": {},
+              "traceId": "e1ba86cfecf693f406bee088c09206b7"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

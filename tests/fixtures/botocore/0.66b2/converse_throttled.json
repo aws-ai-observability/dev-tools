@@ -1,0 +1,164 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "telemetry.sdk.language",
+            "value": {
+              "stringValue": "python"
+            }
+          },
+          {
+            "key": "telemetry.sdk.name",
+            "value": {
+              "stringValue": "opentelemetry"
+            }
+          },
+          {
+            "key": "telemetry.sdk.version",
+            "value": {
+              "stringValue": "1.45.2"
+            }
+          },
+          {
+            "key": "service.instance.id",
+            "value": {
+              "stringValue": "4d1e01a5-025e-4301-ad76-fea9df750b51"
+            }
+          },
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "fixture-bedrock-client"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "schemaUrl": "https://opentelemetry.io/schemas/1.11.0",
+          "scope": {
+            "name": "opentelemetry.instrumentation.botocore.bedrock-runtime",
+            "version": "0.66b2"
+          },
+          "spans": [
+            {
+              "attributes": [
+                {
+                  "key": "rpc.system",
+                  "value": {
+                    "stringValue": "aws-api"
+                  }
+                },
+                {
+                  "key": "rpc.service",
+                  "value": {
+                    "stringValue": "Bedrock Runtime"
+                  }
+                },
+                {
+                  "key": "rpc.method",
+                  "value": {
+                    "stringValue": "Converse"
+                  }
+                },
+                {
+                  "key": "cloud.region",
+                  "value": {
+                    "stringValue": "us-east-1"
+                  }
+                },
+                {
+                  "key": "server.address",
+                  "value": {
+                    "stringValue": "bedrock-runtime.us-east-1.amazonaws.com"
+                  }
+                },
+                {
+                  "key": "server.port",
+                  "value": {
+                    "intValue": "443"
+                  }
+                },
+                {
+                  "key": "gen_ai.system",
+                  "value": {
+                    "stringValue": "aws.bedrock"
+                  }
+                },
+                {
+                  "key": "gen_ai.request.model",
+                  "value": {
+                    "stringValue": "anthropic.claude-fixture-v1"
+                  }
+                },
+                {
+                  "key": "gen_ai.operation.name",
+                  "value": {
+                    "stringValue": "chat"
+                  }
+                },
+                {
+                  "key": "http.status_code",
+                  "value": {
+                    "intValue": "429"
+                  }
+                },
+                {
+                  "key": "error.type",
+                  "value": {
+                    "stringValue": "ThrottlingException"
+                  }
+                }
+              ],
+              "endTimeUnixNano": "1795843511135335900",
+              "events": [
+                {
+                  "attributes": [
+                    {
+                      "key": "exception.type",
+                      "value": {
+                        "stringValue": "botocore.errorfactory.ThrottlingException"
+                      }
+                    },
+                    {
+                      "key": "exception.message",
+                      "value": {
+                        "stringValue": "An error occurred (ThrottlingException) when calling the Converse operation: Too many requests (synthetic)"
+                      }
+                    },
+                    {
+                      "key": "exception.stacktrace",
+                      "value": {
+                        "stringValue": "Traceback (most recent call last):\n  File \"<site-packages>/opentelemetry/trace/__init__.py\", line 602, in use_span\n    yield span\n  File \"<site-packages>/opentelemetry/sdk/trace/__init__.py\", line 1136, in start_as_current_span\n    yield span\n  File \"<site-packages>/opentelemetry/instrumentation/botocore/__init__.py\", line 292, in _patched_api_call\n    result = original_func(*args, **kwargs)\n  File \"<site-packages>/botocore/context.py\", line 123, in wrapper\n    return func(*args, **kwargs)\n  File \"<site-packages>/botocore/client.py\", line 1094, in _make_api_call\n    raise error_class(parsed_response, operation_name)\nbotocore.errorfactory.ThrottlingException: An error occurred (ThrottlingException) when calling the Converse operation: Too many requests (synthetic)\n"
+                      }
+                    },
+                    {
+                      "key": "exception.escaped",
+                      "value": {
+                        "stringValue": "False"
+                      }
+                    }
+                  ],
+                  "name": "exception",
+                  "timeUnixNano": "1795843511135330751"
+                }
+              ],
+              "flags": 256,
+              "kind": "SPAN_KIND_CLIENT",
+              "name": "chat anthropic.claude-fixture-v1",
+              "spanId": "00c96215bfae2d72",
+              "startTimeUnixNano": "1795843511133946619",
+              "status": {
+                "code": "STATUS_CODE_ERROR",
+                "message": "An error occurred (ThrottlingException) when calling the Converse operation: Too many requests (synthetic)"
+              },
+              "traceId": "7125be401d29c20ee56c6fa98cf09009"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
