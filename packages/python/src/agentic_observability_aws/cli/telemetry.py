@@ -15,7 +15,8 @@ import typer
 from agentic_observability_aws.core import otlp_json
 from agentic_observability_aws.core.findings import Finding, Severity, summarize
 from agentic_observability_aws.core.model import Span, TraceBatch
-from agentic_observability_aws.core.specs import DEFAULT_MAPPING
+from agentic_observability_aws.core.specs import DEFAULT_MAPPING, DEFAULT_PRICE_TABLE
+from agentic_observability_aws.integrations.bedrock.pricing import PricingError
 from agentic_observability_aws.processors.normalizer.engine import Report
 from agentic_observability_aws.processors.normalizer.mapping import MappingError
 from agentic_observability_aws.processors.pipeline import Pipeline, PipelineConfig
