@@ -1,0 +1,33 @@
+# Bedrock model IDs priced by the generated aws-bedrock@<version>.yaml table.
+#
+# Key: the Bedrock base model ID (geography prefixes such as `us.` or `global.` are stripped at lookup).
+# Value: the `model` attribute of the matching products in the AWS Price List offer `AmazonBedrock`.
+#
+# Each model listed here is matched exactly to its price-list entries.
+schema_version: 1
+models:
+  amazon.nova-micro-v1:0: Nova Micro
+  amazon.nova-lite-v1:0: Nova Lite
+  amazon.nova-pro-v1:0: Nova Pro
+  amazon.nova-premier-v1:0: Nova Premier
+  amazon.nova-2-lite-v1:0: Nova 2.0 Lite
+  meta.llama3-8b-instruct-v1:0: Llama 3 8B
+  meta.llama3-70b-instruct-v1:0: Llama 3 70B
+  meta.llama3-1-8b-instruct-v1:0: Llama 3.1 8B
+  meta.llama3-1-70b-instruct-v1:0: Llama 3.1 70B
+  meta.llama3-2-1b-instruct-v1:0: Llama 3.2 1B
+  meta.llama3-2-3b-instruct-v1:0: Llama 3.2 3B
+  meta.llama3-2-11b-instruct-v1:0: Llama 3.2 11B
+  meta.llama3-2-90b-instruct-v1:0: Llama 3.2 90B
+  meta.llama3-3-70b-instruct-v1:0: Llama 3.3 70B
+  meta.llama4-scout-17b-instruct-v1:0: Llama 4 Scout 17B
+  meta.llama4-maverick-17b-instruct-v1:0: Llama 4 Maverick 17B
+  mistral.mistral-7b-instruct-v0:2: Mistral 7B
+  mistral.mixtral-8x7b-instruct-v0:1: Mixtral 8x7B
+  mistral.mistral-large-2402-v1:0: Mistral Large
+  mistral.mistral-small-2402-v1:0: Mistral Small
+  mistral.pixtral-large-2502-v1:0: Pixtral Large 25.02
+  deepseek.r1-v1:0: R1
+  openai.gpt-oss-20b-1:0: gpt-oss-20b
+  openai.gpt-oss-120b-1:0: gpt-oss-120b
+regions: [us-east-1, us-west-2]
