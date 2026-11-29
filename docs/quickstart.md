@@ -215,9 +215,15 @@ Weaver reports `deprecated` for `gen_ai.system`, `gen_ai.usage.prompt_tokens` an
 | `OMNI-SPAN-TOO-LARGE`, `OMNI-REQUEST-TOO-MANY-SPANS`, `OMNI-REQUEST-TOO-LARGE`, `OMNI-RESOURCE-SCOPE-TOO-LARGE` | error | omni | CloudWatch OTLP endpoint would reject the request |
 | `OMNI-TIMESTAMP-OUT-OF-WINDOW` | error | omni | Outside 14 days past / 2 hours ahead |
 | `OMNI-PROTOCOL-NOT-HTTP` | error | omni | `OTEL_EXPORTER_OTLP_(TRACES_)PROTOCOL=grpc`; the endpoints are HTTP only |
+| `AGENTCORE-TRACE-NOT-CONTINUED` | error | agentcore | In AgentCore Runtime, an agent span starts a new trace instead of continuing `AgentCore.Runtime.Invoke` |
+| `AGENTCORE-NOT-UNDER-INVOKE` | warning | agentcore | The invoke span is in the trace but the agent continued another context |
+| `AGENTCORE-SESSION-ID-MISSING` | warning | agentcore | No agent span carries `session.id` |
+| `AGENTCORE-SERVICE-NAME-MISSING` | warning | agentcore | Agent hosted outside AgentCore reports without `service.name` |
+| `COST-NOT-ESTIMATED` | info | cost | Note naming the price table and the model or Region a Bedrock span used |
 | `GENAI-PROVIDER-UNKNOWN` | warning | normalize | Framework-as-provider removed and the real provider could not be derived |
 | `MAPPING-VERSION-UNVERIFIED` | info | normalize | Source version differs from the one the rules were verified against |
 | Weaver advice ids (`deprecated`, `missing_attribute`, …) | by Weaver level | conformance | From `weaver registry live-check`; `not_stable` is filtered out |
 
 Exit codes for `telemetry validate`: 0 report produced (always, in `--mode warn`), 1 findings at
 warning or error in `--mode strict`, 2 unreadable input, bad options, or Weaver unavailable.
+`telemetry diagnose`: 0, or 1 with `--strict` when a trace's outcome is `failed`; 2 for bad input.
