@@ -246,6 +246,8 @@ def normalize_cmd(
                     "mapping": pipeline.mapping.target,
                     "changes": [c.to_dict() for c in rep.changes],
                     "findings": [f.to_dict() for f in rep.findings],
+                    "diagnoses": [d.to_dict() for d in rep.diagnoses],
+                    "trace_costs_usd": {k: float(v) for k, v in rep.trace_costs.items()},
                 },
                 indent=2,
             ),
