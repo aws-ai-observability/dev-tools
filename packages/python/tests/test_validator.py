@@ -27,10 +27,11 @@ def codes(findings: list) -> set[str]:  # type: ignore[type-arg]
 def test_normalized_fixtures_have_no_errors_or_warnings_in_omni_profile(fixture: str) -> None:
     batch = Pipeline().process_batch(load(fixture))
     bad = [f for f in validate(batch, OMNI) if f.severity is not Severity.INFO]
-    # tool_loop: redaction removes the tool arguments, so repeated-call detection needs the raw
-    # telemetry (validate before normalizing; see test_repeated_identical_tool_calls).
+    # tool_loop: the loop is real, and the argument fingerprint (V-16) survives redaction.
     if fixture.startswith("botocore/"):  # standalone Bedrock calls carry no session at all
         assert codes(bad) == {"OMNI-ROOT-SESSION-MISSING"}
+    elif fixture.endswith("tool_loop.json"):
+        assert codes(bad) == {"TOOL-REPEATED-IDENTICAL-CALL"}
     else:
         assert bad == [], [f.to_dict() for f in bad]
 
