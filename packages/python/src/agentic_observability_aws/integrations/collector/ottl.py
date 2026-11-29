@@ -1,12 +1,12 @@
 """Generate OTel Collector ``transform`` processor statements from a mapping file (V-12, ADR-0003).
 
-OTTL runs on one span at a time, so rules that need other spans are only partly expressible:
+OTTL runs on one span at a time:
 
-* ``rename`` and ``remove``: fully expressible.
-* ``provider_fixup``: the ``request_model`` derivation and the removal fallback are expressible;
-  ``child_provider`` (look at a child span) is not, so in Collector mode a Strands chat span whose
-  model ID does not identify the provider loses the attribute instead of inheriting it.
-* ``usage_rollup`` and root ``session.id`` enrichment: not expressible; SDK and CLI only.
+* ``rename`` and ``remove``: generated in full.
+* ``provider_fixup``: the ``request_model`` derivation and the removal fallback are generated;
+  ``child_provider`` reads child spans and runs in the SDK and CLI.
+* ``usage_rollup`` and root ``session.id`` enrichment read descendant spans and run in the SDK and
+  CLI.
 """
 
 from __future__ import annotations
@@ -49,7 +49,7 @@ def _scope_condition(mapping: MappingFile, sources: frozenset[str]) -> str:
 
 
 def statements(mapping: MappingFile) -> list[str]:
-    """OTTL statements, interleaved with ``# comment`` lines for rules that cannot be expressed."""
+    """OTTL statements, interleaved with ``# comment`` lines for rules that run in the SDK/CLI."""
     out: list[str] = []
     for rule in mapping.rules:
         scope = _scope_condition(mapping, rule.source_names)
@@ -80,11 +80,13 @@ def statements(mapping: MappingFile) -> list[str]:
                         f"and IsMatch({model}, {_lit(d.matches)}) and {scope}"
                     )
                 elif isinstance(d, ChildProviderDerivation):
-                    out.append("# child_provider derivation needs child spans: SDK and CLI only")
+                    out.append(
+                        "# child_provider derivation reads child spans: runs in the SDK and CLI"
+                    )
             out.append(f"delete_key(attributes, {_lit(key)}) where {when} and {scope}")
         elif isinstance(rule, UsageRollupRule):
-            out.append("# needs descendant spans: not expressible in OTTL; SDK and CLI only")
-    out.append("# enrich-root-session-id: needs descendant spans; SDK and CLI only")
+            out.append("# usage_rollup reads descendant spans: runs in the SDK and CLI")
+    out.append("# enrich-root-session-id reads descendant spans: runs in the SDK and CLI")
     return out
 
 
