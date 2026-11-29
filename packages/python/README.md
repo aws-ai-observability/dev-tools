@@ -9,7 +9,16 @@ telemetry across spans, redacts sensitive content before export, and adds agent 
 
 ```bash
 pip install agentic-observability-aws
-agentic-observability-aws --version
+agentic-observability-aws telemetry validate traces.json --profile omni
+agentic-observability-aws telemetry normalize traces.json -o normalized.json
 ```
 
-Release line 0.0.x reserves the package name. v0.1 delivers the first commands. License: MIT.
+```python
+import agentic_observability_aws as aoa
+
+aoa.configure()  # after ADOT / Strands telemetry setup: reconcile, enrich session.id, redact
+```
+
+Extras: `[conformance]` for OTel Weaver live-check replay (`telemetry validate --conformance`).
+Documentation: [quickstart](https://github.com/aws-ai-observability/dev-tools/blob/main/docs/quickstart.md).
+License: MIT.
