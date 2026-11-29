@@ -327,13 +327,124 @@ def check_omni(
 # --- entry points ----------------------------------------------------------------------------
 
 
+# --- Bedrock hooks (B-01 to B-03) ----------------------------------------------------------
+
+
+def check_bedrock(instrumentor: Any = None) -> list[Check]:
+    """Is botocore instrumented, and are the toolkit's Bedrock hooks chained onto it?"""
+    from agentic_observability_aws.integrations.bedrock import hooks
+
+    if instrumentor is None:
+        try:
+            from opentelemetry.instrumentation.botocore import BotocoreInstrumentor
+        except ImportError:
+            return [
+                Check(
+                    "Bedrock hooks",
+                    SKIP,
+                    "opentelemetry-instrumentation-botocore is not installed (extra 'bedrock')",
+                )
+            ]
+        instrumentor = BotocoreInstrumentor()  # type: ignore[no-untyped-call]
+    if not getattr(instrumentor, "is_instrumented_by_opentelemetry", False):
+        return [
+            Check(
+                "Bedrock hooks",
+                INFO,
+                "botocore is not instrumented in this process; run doctor inside the application",
+            )
+        ]
+    ours = hooks._is_ours(getattr(instrumentor, "request_hook", None))
+    return [
+        Check(
+            "Bedrock hooks",
+            OK if ours else WARN,
+            "ApplyGuardrail, Retrieve, RetrieveAndGenerate and guardrail metadata are recorded"
+            if ours
+            else "botocore is instrumented without the toolkit's Bedrock hooks "
+            "(call agentic_observability_aws.configure())",
+        )
+    ]
+
+
+# --- AgentCore (A-01) -----------------------------------------------------------------------
+
+
+def _resource_attributes(env: Mapping[str, str]) -> dict[str, str]:
+    out: dict[str, str] = {}
+    for part in env.get("OTEL_RESOURCE_ATTRIBUTES", "").split(","):
+        key, sep, value = part.partition("=")
+        if sep and key.strip():
+            out[key.strip()] = value.strip()
+    return out
+
+
+def check_agentcore(env: Mapping[str, str]) -> list[Check]:
+    """Settings AgentCore Observability needs, from the environment only (no AWS calls)."""
+    res = _resource_attributes(env)
+    log_groups = res.get("aws.log.group.names", "")
+    observability = env.get("AGENT_OBSERVABILITY_ENABLED", "").lower() in TRUTHY
+    in_runtime = res.get("cloud.platform") == "aws_bedrock_agentcore"
+    if not (observability or in_runtime or "/aws/bedrock-agentcore/" in log_groups):
+        return [Check("AgentCore", SKIP, "no AgentCore Observability settings in the environment")]
+    out: list[Check] = []
+    if env.get("DISABLE_ADOT_OBSERVABILITY", "").lower() in TRUTHY:
+        out.append(
+            Check(
+                "AgentCore ADOT",
+                INFO,
+                "DISABLE_ADOT_OBSERVABILITY=true: AgentCore Runtime adds no OTel settings; "
+                "the agent's telemetry configuration is entirely your own",
+            )
+        )
+        return out
+    distro = env.get("OTEL_PYTHON_DISTRO", "")
+    configurator = env.get("OTEL_PYTHON_CONFIGURATOR", "")
+    out.append(
+        Check(
+            "AgentCore ADOT",
+            OK
+            if (distro, configurator) == ("aws_distro", "aws_configurator") or in_runtime
+            else WARN,
+            f"OTEL_PYTHON_DISTRO={distro or '(unset)'}, "
+            f"OTEL_PYTHON_CONFIGURATOR={configurator or '(unset)'}"
+            + ("" if in_runtime else " (AgentCore expects aws_distro / aws_configurator)"),
+        )
+    )
+    if not in_runtime:
+        good = log_groups.startswith("/aws/bedrock-agentcore/runtimes/")
+        out.append(
+            Check(
+                "AgentCore log group",
+                OK if good else WARN,
+                f"aws.log.group.names={log_groups}"
+                if good
+                else "OTEL_RESOURCE_ATTRIBUTES needs aws.log.group.names="
+                "/aws/bedrock-agentcore/runtimes/<agent-id> for AgentCore Observability",
+            )
+        )
+        named = bool(env.get("OTEL_SERVICE_NAME") or res.get("service.name"))
+        out.append(
+            Check(
+                "AgentCore service.name",
+                OK if named else WARN,
+                "set"
+                if named
+                else "set OTEL_SERVICE_NAME or service.name; agents are listed by it",
+            )
+        )
+    return out
+
+
 def run(env: Mapping[str, str] | None = None, provider: Any = None) -> list[Check]:
     env = os.environ if env is None else env
     return [
         *check_provider(env, provider),
+        *check_bedrock(),
         *check_exporter(env),
         *check_content_capture(env),
         *check_credentials(env),
+        *check_agentcore(env),
     ]
 
 

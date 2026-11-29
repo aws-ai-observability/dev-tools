@@ -13,6 +13,8 @@ original project specification (section numbers below refer to it) and the evide
 | §4.4 "Omni integration" adapter | Omni validation profile + CloudWatch OTLP export configs + `doctor omni` + root `session.id` enrichment | Omni reads existing CloudWatch data. Strands graph roots lack `session.id` ([ADR-0005](docs/adr/0005-omni-via-cloudwatch-otlp.md)) |
 | §5.4 redaction | Covers events and stack traces too, with in-value patterns | Strands records content with no opt-in, in events and attributes ([ADR-0004](docs/adr/0004-privacy-fail-closed.md)) |
 | §4.2 Bedrock instrumentation | Reuse botocore for Converse and InvokeModel. Build ApplyGuardrail, Retrieve, RetrieveAndGenerate and Converse guardrail metadata | botocore 0.66b2 has no GenAI telemetry for those operations |
+| B-02: Knowledge Base calls as `gen_ai.retrieval` spans | Keep the botocore RPC span; add `aws.bedrock.knowledge_base.id`, `gen_ai.data_source.id`, `gen_ai.retrieval.top_k` and toolkit counts | semantic-conventions-genai v0.1.0 deprecates `gen_ai.retrieval.client`: hosted retrieval calls follow RPC/database conventions |
+| §7 cost tracking from a hand-kept price list | Price tables generated from the public AWS Price List, versioned by offer version | A generated table can be refreshed and audited, and every estimate names the table it used |
 | §6.3 multi-agent topology | Machine-readable dependency export only | Omni discovers topology and RED metrics |
 | §7.2 SLO engine computes compliance | Toolkit emits good/total counters and generates **Application Signals request-based SLO** definitions | Application Signals supports SLOs on any CloudWatch metric, with burn rates and error budgets ([ADR-0006](docs/adr/0006-slos-via-application-signals.md)) |
 | Toolkit installs its own provider | Attach to the existing TracerProvider | ADOT owns it in AgentCore ([ADR-0002](docs/adr/0002-attach-to-existing-tracer-provider.md)) |
@@ -28,13 +30,15 @@ pinned. ADRs 0001–0007. Monorepo scaffold and CI.
 OTLP JSON loader. Mapping engine for `otel-genai@0.1.0`. Cross-span and `omni` validation. Weaver
 conformance bridge. `telemetry validate | normalize | inspect`. In-process `SpanProcessor`. Redactor.
 `session.id` root enrichment. OTTL generation for Collector mode. Read-only `doctor`.
-Works entirely on local fixtures. Backlog V-01–V-15, all done; follow-ups V-16–V-19.
+Works entirely on local fixtures. Backlog V-01–V-15, all done.
 Start at the [quickstart](docs/quickstart.md).
 
-### v0.2: Bedrock gaps and AgentCore
-GenAI telemetry for ApplyGuardrail, Retrieve and RetrieveAndGenerate. Converse guardrail metadata.
-Versioned cost estimates. Error classification. AgentCore correlation checks. Failure taxonomy.
-Backlog B-01–B-05, A-01–A-02.
+### v0.2: Bedrock Guardrails, Knowledge Bases and AgentCore ✅ (released as 0.2.0, 2026-11-29)
+Guardrail and Knowledge Base attributes for ApplyGuardrail, Retrieve and RetrieveAndGenerate, and
+Converse guardrail metadata, via hooks chained onto botocore instrumentation. Versioned cost
+estimates from the AWS Price List. Error classification. AgentCore correlation checks and
+`doctor agentcore`. Failure taxonomy v1 with `telemetry diagnose`. Content-free tool-argument
+fingerprints (V-16). Backlog B-01–B-05, A-01–A-02, all done.
 
 ### v0.3: Export and interoperability
 CloudWatch OTLP reference deployments (Collector and in-process). Multi-backend routing (Langfuse,

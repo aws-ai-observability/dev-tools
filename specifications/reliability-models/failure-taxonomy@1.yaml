@@ -1,0 +1,44 @@
+# Failure taxonomy v1 (backlog A-02). Data for reliability/failure/taxonomy.py.
+#
+# Every failing trace gets exactly one category, the evidence (span, signal) behind it and a
+# confidence. The root cause is taken to be the failing span that ended first: in an agent trace
+# a failing tool or model call ends before the agent span it fails.
+#
+# Confidence:
+#   high   explicit evidence (an error class or a tool status) and one category among the signals
+#   medium explicit evidence, but signals point to more than one category
+#   low    only indirect evidence (an agent span failed with no failing child), or `unknown`
+# Result attributes on the trace's root span:
+#   agentic_observability_aws.failure.category / .confidence / .span_id
+schema_version: 1
+id: failure-taxonomy@1
+categories:
+  infrastructure:
+    description: The platform failed the call (throttling, timeouts, service errors, access).
+    error_classes: [throttling, timeout, service, access_denied]
+  model:
+    description: >
+      The model call completed but could not be used: guardrail intervention, invalid request,
+      output cut off or malformed.
+    error_classes: [guardrail_blocked, validation]
+    finish_reasons: [max_tokens, length, model_context_window_exceeded, malformed_model_output,
+                     malformed_tool_use]
+    operations: [chat, text_completion, generate_content, embeddings]
+  tool:
+    description: A tool call failed.
+    operations: [execute_tool]
+  memory:
+    description: Reading or writing agent memory failed.
+    operations: [search_memory, create_memory, update_memory, upsert_memory, delete_memory,
+                 create_memory_store, delete_memory_store]
+    rpc_methods: [CreateEvent, GetEvent, ListEvents, DeleteEvent, RetrieveMemoryRecords,
+                  GetMemoryRecord, ListMemoryRecords, BatchCreateMemoryRecords,
+                  BatchUpdateMemoryRecords, BatchDeleteMemoryRecords, DeleteMemoryRecord]
+  agent:
+    description: >
+      The agent's own control flow failed: an agent or orchestration span failed with no
+      failing child, or the agent repeated an identical tool call.
+    operations: [invoke_agent, invoke_workflow, create_agent]
+    repeated_tool_call_threshold: 3
+  unknown:
+    description: The trace failed but no rule identified why.

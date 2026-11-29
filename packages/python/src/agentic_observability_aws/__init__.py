@@ -1,11 +1,14 @@
 """agentic-observability-aws: AWS-first, OpenTelemetry-native toolkit for agentic AI telemetry.
 
-v0.1 public API:
+Public API:
 
-* :func:`configure` attaches reconciliation, ``session.id`` enrichment and fail-closed redaction
-  to the TracerProvider that is already installed (ADOT, Strands, or your own).
+* :func:`configure` attaches reconciliation, ``session.id`` enrichment, error classification,
+  failure diagnosis, cost estimates and fail-closed redaction to the TracerProvider that is
+  already installed (ADOT, Strands, or your own), and adds the Bedrock hooks to botocore
+  instrumentation (:func:`instrument_bedrock`).
 * :class:`ReconcilingSpanExporter` wraps one exporter explicitly.
-* :class:`Pipeline` and :func:`validate` work on OTLP/JSON loaded with :func:`load_otlp_json`.
+* :class:`Pipeline` and :func:`validate` work on OTLP/JSON loaded with :func:`load_otlp_json`;
+  pass a :class:`Report` to collect changes, diagnoses and per-trace cost totals.
 """
 
 from importlib.metadata import PackageNotFoundError, version
@@ -14,6 +17,8 @@ from agentic_observability_aws.core.findings import Finding, Severity
 from agentic_observability_aws.core.otlp_json import dumps as dump_otlp_json
 from agentic_observability_aws.core.otlp_json import load as load_otlp_json
 from agentic_observability_aws.exporters.reconciling import ReconcilingSpanExporter
+from agentic_observability_aws.integrations.bedrock.hooks import instrument as instrument_bedrock
+from agentic_observability_aws.processors.normalizer.engine import Report
 from agentic_observability_aws.processors.pipeline import Pipeline, PipelineConfig
 from agentic_observability_aws.processors.redactor.redactor import RedactionPolicy
 from agentic_observability_aws.processors.validator.runner import ValidationOptions, validate
@@ -32,11 +37,13 @@ __all__ = [
     "PipelineConfig",
     "ReconcilingSpanExporter",
     "RedactionPolicy",
+    "Report",
     "Severity",
     "ValidationOptions",
     "__version__",
     "configure",
     "dump_otlp_json",
+    "instrument_bedrock",
     "load_otlp_json",
     "validate",
 ]

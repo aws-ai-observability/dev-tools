@@ -5,7 +5,7 @@ touching telemetry shape ships with a fixture contract test.
 
 ## v0.1: GenAI telemetry reconciliation, validation and redaction
 
-Status 2026-11-28: all items implemented (✅). Follow-ups found while building are listed below the table.
+Status 2026-11-28: all items implemented (✅). Enhancements planned while building are listed below the table.
 
 | ID | Item | Depends on |
 |---|---|---|
@@ -25,26 +25,38 @@ Status 2026-11-28: all items implemented (✅). Follow-ups found while building 
 | V-14 ✅ | Quickstart docs that run entirely on `tests/fixtures` | V-08 |
 | V-15 ✅ | SpanProcessor overhead benchmark (p95 added latency per span, documented conditions) | V-09 |
 
-Follow-ups (not yet scheduled):
+Planned enhancements:
 
-| ID | Item | Why |
+| ID | Item | Benefit |
 |---|---|---|
-| V-16 | Keep a content-free fingerprint of tool arguments through redaction | Redaction removes the arguments `TOOL-REPEATED-IDENTICAL-CALL` compares, so loop findings need raw input today |
-| V-17 | Faster detector pass (one combined regex, or skip known-safe attributes) | Detectors are most of the default-policy cost ([benchmark](../benchmarks/README.md)) |
-| V-18 | Capture a fixture of Strands `BedrockModel` + botocore in one trace | `child_provider` derivation is tested with a synthetic child span only |
-| V-19 | Collector-mode content redaction (OTTL for content attributes; event removal) | Collector mode currently reconciles names but does not redact |
+| V-16 ✅ | Content-free fingerprint of tool arguments through redaction | Done in v0.2: `agentic_observability_aws.tool.call.fingerprint` |
+| V-17 | Faster detector pass (one combined regex, or skip known-safe attributes) | Lower default-policy cost ([benchmark](../benchmarks/README.md)) |
+| V-18 | Fixture of Strands `BedrockModel` + botocore in one trace | A captured trace for `child_provider` derivation |
+| V-19 | Collector-mode content redaction (OTTL for content attributes; event removal) | Redaction in Collector mode as well as in the SDK and CLI |
 
-## v0.2: Bedrock gaps and AgentCore
+## v0.2: Bedrock Guardrails, Knowledge Bases and AgentCore
 
-| ID | Item |
-|---|---|
-| B-01 | `ApplyGuardrail` enrichment: guardrail ID and version, source, action, policy unit usage |
-| B-02 | `Retrieve` / `RetrieveAndGenerate` enrichment as `gen_ai.retrieval` spans: knowledge-base ID, result count, top score, `gen_ai.retrieval.top_k` |
-| B-03 | `Converse` guardrail metadata (`guardrailConfig` ID and version, intervention flag) on the existing botocore span |
-| B-04 | Versioned Bedrock price table + cost estimate attribute `agentic_observability_aws.cost.estimate_usd` (labelled estimate, includes price-table version) |
-| B-05 | Error classification: throttling, timeout, validation, service, guardrail-blocked |
-| A-01 | AgentCore correlation checks: `session.id` baggage present, `AgentCore.Runtime.Invoke` parenting |
-| A-02 | Failure taxonomy v1 (infrastructure / model / agent / tool / memory / unknown) with evidence and confidence |
+Status 2026-11-29: all items implemented (✅). Notes record where the result differs from the
+original wording.
+
+| ID | Item | Notes |
+|---|---|---|
+| B-01 ✅ | `ApplyGuardrail` enrichment: guardrail ID and version, source, action, policy unit usage | `integrations/bedrock/hooks.py`; `aws.bedrock.guardrail.id` + toolkit attributes |
+| B-02 ✅ | `Retrieve` / `RetrieveAndGenerate` enrichment: knowledge-base ID, result count, top score, `gen_ai.retrieval.top_k` | Stays an RPC span, not `gen_ai.retrieval`: semconv-genai v0.1.0 deprecates `gen_ai.retrieval.client` for hosted retrieval |
+| B-03 ✅ | `Converse` guardrail metadata (`guardrailConfig` ID and version, intervention flag) on the existing botocore span | Also `InvokeModel` guardrail parameters and RAG `guardrailConfiguration` |
+| B-04 ✅ | Versioned Bedrock price table + cost estimate attribute `agentic_observability_aws.cost.estimate_usd` (labelled estimate, includes price-table version) | Generated from the AWS Price List (`specifications/pricing`); 24 models, us-east-1 and us-west-2, plus guardrail policy units |
+| B-05 ✅ | Error classification: throttling, timeout, validation, service, guardrail-blocked | Plus `access_denied` and `other`; data in `error-classes@1.yaml` |
+| A-01 ✅ | AgentCore correlation checks: `session.id` baggage present, `AgentCore.Runtime.Invoke` parenting | Validator checks + `doctor agentcore`; tested on synthetic traces built from the documented resource attributes |
+| A-02 ✅ | Failure taxonomy v1 (infrastructure / model / agent / tool / memory / unknown) with evidence and confidence | `failure-taxonomy@1.yaml`, root-span attributes, `telemetry diagnose`; outcome `failed` / `recovered` |
+
+Planned enhancements:
+
+| ID | Item | Benefit |
+|---|---|---|
+| V-20 | Captured AgentCore Runtime fixture | A recorded trace alongside the documented-attribute tests |
+| V-21 | Prices from AWS Marketplace model offers (Anthropic Claude) | Cost estimates for Marketplace-billed models |
+| V-22 | Bedrock hooks for aiobotocore | Guardrail and Knowledge Base attributes for async clients |
+| V-23 | Response attributes for `ConverseStream` and `RetrieveAndGenerateStream` | Guardrail action and result counts on streamed calls |
 
 ## v0.3 onwards
 

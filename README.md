@@ -1,6 +1,7 @@
 # agentic-observability-aws
 
-> v0.1 (reconciliation, validation, redaction) is released as [`0.1.0` on PyPI](https://pypi.org/project/agentic-observability-aws/): `pip install agentic-observability-aws`.
+> [`0.2.0` on PyPI](https://pypi.org/project/agentic-observability-aws/): `pip install agentic-observability-aws`.
+> Reconciliation, validation and redaction (v0.1), plus Bedrock Guardrail and Knowledge Base telemetry, cost estimates, error classes, failure taxonomy and AgentCore checks (v0.2).
 > Start with the [quickstart](docs/quickstart.md), which runs entirely on captured fixtures. See the [ROADMAP](ROADMAP.md).
 
 An open-source, AWS-first, OpenTelemetry-native toolkit for the telemetry of production AI and
@@ -12,12 +13,13 @@ It **extends** the telemetry those services and frameworks already emit. It does
 - **Reconcile** Strands and botocore/Bedrock telemetry to OpenTelemetry
   [semantic-conventions-genai v0.1.0](specifications/semantic-conventions/README.md): deprecated names,
   framework-as-provider, double-counted token usage.
-- **Validate** across spans, which per-span schema checkers can't do: root `session.id` for CloudWatch Omni
+- **Validate** across spans: root `session.id` for CloudWatch Omni
   sessions, parent integrity, AWS OTLP endpoint limits, content exposure. Per-span conformance is delegated
   to [OTel Weaver](https://github.com/open-telemetry/weaver).
 - **Redact** prompts, completions, tool arguments and secrets in attributes, span events and stack traces,
   failing closed.
-- **Fill Bedrock gaps**: GenAI telemetry for ApplyGuardrail, Retrieve and RetrieveAndGenerate.
+- **Bedrock Guardrails and Knowledge Bases**: guardrail and knowledge-base telemetry for ApplyGuardrail,
+  Retrieve and RetrieveAndGenerate, plus cost estimates for Bedrock calls.
 - **Agent reliability**: behavioural rules, chaos-experiment analysis, and agent-outcome SLIs that feed
   CloudWatch Application Signals SLOs.
 
@@ -45,6 +47,7 @@ cd packages/python && uv sync && cd ../..
 A=packages/python/.venv/bin/agentic-observability-aws
 $A telemetry validate tests/fixtures/strands/1.68.0/default/multi_agent_graph.json --profile omni --now 2026-11-28T10:00:00Z
 $A telemetry normalize tests/fixtures/strands/1.68.0/default/multi_agent_graph.json -o normalized.json
+$A telemetry diagnose tests/fixtures/botocore/0.66b2/converse_throttled.json tests/fixtures/strands/1.68.0/default/tool_error.json
 ```
 
 In an application, after ADOT or Strands has set up telemetry:
@@ -52,17 +55,18 @@ In an application, after ADOT or Strands has set up telemetry:
 ```python
 import agentic_observability_aws as aoa
 
-aoa.configure()  # wraps the existing provider's exporters: reconcile, enrich session.id, redact
+aoa.configure()  # wraps the existing provider's exporters: reconcile, enrich, classify, redact
 ```
 
 | Surface | What it does |
 |---|---|
-| `telemetry validate` | Cross-span, content-exposure and (`--profile omni`) CloudWatch OTLP / Omni checks; `--conformance` adds Weaver |
-| `telemetry normalize` | Applies [`otel-genai@0.1.0`](specifications/attribute-mappings/otel-genai@0.1.0.yaml), enriches root `session.id`, redacts |
+| `telemetry validate` | Cross-span, content-exposure, AgentCore and (`--profile omni`) CloudWatch OTLP / Omni checks; `--conformance` adds Weaver |
+| `telemetry normalize` | Applies [`otel-genai@0.1.0`](specifications/attribute-mappings/otel-genai@0.1.0.yaml), enriches root `session.id`, adds error classes, failure categories and cost estimates, redacts |
+| `telemetry diagnose` | Failure category, root-cause span, evidence and confidence per failing trace ([taxonomy](specifications/reliability-models/failure-taxonomy@1.yaml)); Bedrock cost estimate per trace ([price tables](specifications/pricing/README.md)) |
 | `telemetry inspect` | Span tree with GenAI attributes and model-span token totals |
 | `collector ottl` | Generates the Collector `transform` block from the same mapping file |
-| `doctor`, `doctor omni` | Read-only checks: provider, exporter endpoint and protocol, credentials, Transaction Search |
-| `configure()` / `ReconcilingSpanExporter` | The same pipeline in-process, on the export path ([benchmark](benchmarks/README.md)) |
+| `doctor`, `doctor omni`, `doctor agentcore` | Read-only checks: provider, Bedrock hooks, exporter endpoint and protocol, credentials, Transaction Search, AgentCore settings |
+| `configure()` / `ReconcilingSpanExporter` | The same pipeline in-process, on the export path ([benchmark](benchmarks/README.md)), plus Guardrail / Knowledge Base attributes on botocore spans |
 
 ## Repository layout
 
@@ -98,7 +102,7 @@ npm test
 
 ## Design principles
 
-1. Don't duplicate native AWS or OpenTelemetry functionality. Verify a gap before building ([ADR-0001](docs/adr/0001-extend-not-replace.md)).
+1. Don't duplicate native AWS or OpenTelemetry functionality. Verify the need before building ([ADR-0001](docs/adr/0001-extend-not-replace.md)).
 2. Never install a competing tracer provider ([ADR-0002](docs/adr/0002-attach-to-existing-tracer-provider.md)).
 3. Mappings are versioned data backed by captured fixtures ([ADR-0003](docs/adr/0003-versioned-convention-mappings.md)).
 4. Redaction covers attributes, events and stack traces, and fails closed ([ADR-0004](docs/adr/0004-privacy-fail-closed.md)).

@@ -9,7 +9,7 @@ cd packages/python && uv sync && cd ../..
 alias agentic-observability-aws="packages/python/.venv/bin/agentic-observability-aws"
 ```
 
-(Or `pip install agentic-observability-aws` once a v0.1 release is published.)
+(Or `pip install agentic-observability-aws`. Sections 4b and 5b cover the v0.2 features.)
 
 ## 1. Look at what Strands emits
 
@@ -59,11 +59,13 @@ to the file name. The strict validation now passes. `changes.json` lists every c
 no content values. Use `--content mask` to keep events with masked values, or `--no-redact` to
 reconcile names only.
 
-Validate **before** normalizing when you want behavioural findings such as
-`TOOL-REPEATED-IDENTICAL-CALL`: redaction removes the tool arguments it compares.
+Behavioural findings such as `TOOL-REPEATED-IDENTICAL-CALL` still work after redaction:
+`normalize` keeps a SHA-256 prefix of each tool call's arguments
+(`agentic_observability_aws.tool.call.fingerprint`), never the arguments themselves.
 
 ```bash
-agentic-observability-aws telemetry validate tests/fixtures/strands/1.68.0/default/tool_loop.json --min-severity warning
+agentic-observability-aws telemetry normalize tests/fixtures/strands/1.68.0/default/tool_loop.json -o loop.json
+agentic-observability-aws telemetry validate loop.json --min-severity warning
 ```
 
 ## 4. Do the same inside your application
@@ -91,14 +93,66 @@ result = aoa.configure()               # default redaction policy (ADR-0004)
 print(result.wrapped, result.not_wrapped)
 ```
 
-`result.not_wrapped` lists span processors the toolkit cannot see into. Spans those processors
-export are **not** processed. Check it at start-up, or run `doctor` inside the application:
+`result.not_wrapped` lists span processors with custom exporters. Wrap those exporters in
+`aoa.ReconcilingSpanExporter` to process their spans too. Check it at start-up, or run `doctor`
+inside the application:
 
 ```python
 from agentic_observability_aws.diagnostics import doctor
 
 for check in doctor.run():
     print(check.status, check.name, check.detail)
+```
+
+## 4b. Diagnose failures and estimate cost (v0.2)
+
+```bash
+agentic-observability-aws telemetry diagnose tests/fixtures/botocore/0.66b2/converse_throttled.json tests/fixtures/strands/1.68.0/default/tool_error.json tests/fixtures/strands/1.68.0/default/tool_loop.json
+agentic-observability-aws telemetry diagnose tests/fixtures/botocore/0.66b2/converse_throttled.json --strict  # exits 1
+```
+
+Each failing trace gets one category from the
+[failure taxonomy](../specifications/reliability-models/failure-taxonomy@1.yaml) (infrastructure,
+model, agent, tool, memory, unknown), the span that failed first, the evidence and a confidence.
+Here: the throttled `Converse` call is **infrastructure** (error class `throttling`), the failing
+tool is **tool** (the agent recovered), and five identical tool calls are **agent**. Failed spans
+also get an [error class](../specifications/reliability-models/error-classes@1.yaml)
+(`agentic_observability_aws.error.class`), and the root span of a failing trace gets
+`agentic_observability_aws.failure.category`, so you can filter on them in CloudWatch.
+
+Bedrock model and guardrail spans get `agentic_observability_aws.cost.estimate_usd`, computed from a
+[price table](../specifications/pricing/README.md) generated from the public AWS Price List. The
+table's version is recorded next to every estimate:
+
+<!-- quickstart:run -->
+```python
+import agentic_observability_aws as aoa
+
+batch = aoa.load_otlp_json("tests/fixtures/botocore/0.66b2/converse_success.json")
+(span,) = batch.spans()
+span.attributes["gen_ai.request.model"] = "us.amazon.nova-pro-v1:0"  # a model in the price table
+report = aoa.Report()
+aoa.Pipeline().process_batch(batch, report)
+# 42 input tokens at $0.80/M + 7 output tokens at $3.20/M, us-east-1 list price
+assert span.attributes["agentic_observability_aws.cost.estimate_usd"] == 0.0000560
+assert span.attributes["agentic_observability_aws.cost.price_table"] == "aws-bedrock@20261129014822"
+```
+
+Estimates use on-demand list prices. `diagnose` lists the price table used and a note for any
+model priced outside it.
+
+### Bedrock Guardrails and Knowledge Bases, in-process
+
+`configure()` chains hooks onto botocore instrumentation (ADOT sets it up) so `ApplyGuardrail`,
+`Retrieve` and `RetrieveAndGenerate` spans carry the guardrail ID, version, action and policy
+units, and the knowledge-base ID, `top_k`, result count and top score. `Converse` spans get the
+guardrail ID and version. Queries, passages and generated text stay out of the telemetry.
+
+```python
+import agentic_observability_aws as aoa
+
+result = aoa.configure()
+print(result.bedrock_hooks)  # installed | already_installed | botocore_not_instrumented | unavailable
 ```
 
 ## 5. Collector mode
@@ -112,9 +166,22 @@ agentic-observability-aws collector ottl
 agentic-observability-aws collector ottl --check collector/config/cloudwatch-otlp.yaml
 ```
 
-OTTL sees one span at a time, so three things stay SDK/CLI-only: rolling up `invoke_agent` usage,
-deriving the provider from a child span, and copying `session.id` onto root spans. Redaction of
-events and stack traces is not generated either. Use the SDK path when you need them.
+The Collector applies the renames and removals. Rolling up `invoke_agent` usage, deriving the
+provider from a child span, copying `session.id` onto root spans, error classes, failure
+categories, tool-argument fingerprints, cost estimates and redaction of events and stack traces
+work across spans, and run in the SDK and CLI.
+
+## 5b. AgentCore (v0.2)
+
+`telemetry validate` also checks traces whose resource marks them as AgentCore telemetry
+(`cloud.platform=aws_bedrock_agentcore`, or an `/aws/bedrock-agentcore/...` log group): the
+agent's spans must continue the `AgentCore.Runtime.Invoke` trace, and spans must carry
+`session.id`. `doctor agentcore` checks the ADOT settings AgentCore Observability needs, from the
+environment only:
+
+```bash
+agentic-observability-aws doctor agentcore
+```
 
 ## 6. Per-span conformance with Weaver (optional)
 
@@ -148,9 +215,15 @@ Weaver reports `deprecated` for `gen_ai.system`, `gen_ai.usage.prompt_tokens` an
 | `OMNI-SPAN-TOO-LARGE`, `OMNI-REQUEST-TOO-MANY-SPANS`, `OMNI-REQUEST-TOO-LARGE`, `OMNI-RESOURCE-SCOPE-TOO-LARGE` | error | omni | CloudWatch OTLP endpoint would reject the request |
 | `OMNI-TIMESTAMP-OUT-OF-WINDOW` | error | omni | Outside 14 days past / 2 hours ahead |
 | `OMNI-PROTOCOL-NOT-HTTP` | error | omni | `OTEL_EXPORTER_OTLP_(TRACES_)PROTOCOL=grpc`; the endpoints are HTTP only |
+| `AGENTCORE-TRACE-NOT-CONTINUED` | error | agentcore | In AgentCore Runtime, an agent span starts a new trace instead of continuing `AgentCore.Runtime.Invoke` |
+| `AGENTCORE-NOT-UNDER-INVOKE` | warning | agentcore | The invoke span is in the trace but the agent continued another context |
+| `AGENTCORE-SESSION-ID-MISSING` | warning | agentcore | No agent span carries `session.id` |
+| `AGENTCORE-SERVICE-NAME-MISSING` | warning | agentcore | Agent hosted outside AgentCore reports without `service.name` |
+| `COST-NOT-ESTIMATED` | info | cost | Note naming the price table and the model or Region a Bedrock span used |
 | `GENAI-PROVIDER-UNKNOWN` | warning | normalize | Framework-as-provider removed and the real provider could not be derived |
 | `MAPPING-VERSION-UNVERIFIED` | info | normalize | Source version differs from the one the rules were verified against |
 | Weaver advice ids (`deprecated`, `missing_attribute`, …) | by Weaver level | conformance | From `weaver registry live-check`; `not_stable` is filtered out |
 
 Exit codes for `telemetry validate`: 0 report produced (always, in `--mode warn`), 1 findings at
 warning or error in `--mode strict`, 2 unreadable input, bad options, or Weaver unavailable.
+`telemetry diagnose`: 0, or 1 with `--strict` when a trace's outcome is `failed`; 2 for bad input.

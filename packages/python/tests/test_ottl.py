@@ -35,7 +35,7 @@ def test_statements_cover_every_rule() -> None:
         assert f"# {rule.id} ({rule.action})" in sts
     real = [s for s in sts if not s.startswith("#")]
     assert all("IsMatch(instrumentation_scope.name" in s for s in real)
-    assert any("not expressible" in s for s in sts)
+    assert any("runs in the SDK and CLI" in s for s in sts)
 
 
 def test_literals_are_escaped() -> None:
@@ -112,11 +112,21 @@ def test_collector_output_matches_sdk_engine(tmp_path: Path) -> None:
         subprocess.run(["docker", "rm", "-f", name], capture_output=True, check=False)
 
     collected = {s.span_id: s for s in otlp_json.load(out / "traces.json").spans()}
-    engine = Pipeline(PipelineConfig(enrich_session=False, redaction=None))
+    # Session enrichment, classification, fingerprints and cost run in the SDK/CLI (documented).
+    engine = Pipeline(
+        PipelineConfig(
+            enrich_session=False,
+            classify_errors=False,
+            failure_taxonomy=False,
+            fingerprint_tools=False,
+            cost=False,
+            redaction=None,
+        )
+    )
     for f in FIXTURES_FOR_COLLECTOR:
         for s in engine.process_batch(otlp_json.load(FIXTURES / f)).spans():
             c = collected[s.span_id]
-            if s.operation == "invoke_agent":  # usage_rollup is SDK/CLI only (documented)
+            if s.operation == "invoke_agent":  # usage_rollup runs in the SDK/CLI (documented)
                 rolled = {
                     k for k in s.attributes if k.startswith("agentic_observability_aws.rollup.")
                 }

@@ -7,7 +7,13 @@ from dataclasses import dataclass, field
 
 from agentic_observability_aws.core.findings import Finding, sort_findings
 from agentic_observability_aws.core.model import TraceBatch
-from agentic_observability_aws.processors.validator import content, cross_span, omni, weaver
+from agentic_observability_aws.processors.validator import (
+    agentcore,
+    content,
+    cross_span,
+    omni,
+    weaver,
+)
 
 PROFILES = ("core", "omni")
 
@@ -15,7 +21,8 @@ PROFILES = ("core", "omni")
 @dataclass
 class ValidationOptions:
     profile: str = "core"
-    """``core``: cross-span, source-specific and content checks. ``omni`` adds ADR-0005 limits."""
+    """``core``: cross-span, source-specific, content and AgentCore checks (the AgentCore checks run
+    only on AgentCore telemetry). ``omni`` adds ADR-0005 limits."""
     conformance: bool = False
     """Also run Weaver live-check (ADR-0007)."""
     weaver: weaver.WeaverOptions = field(default_factory=weaver.WeaverOptions)
@@ -32,6 +39,7 @@ def validate(batch: TraceBatch, options: ValidationOptions | None = None) -> lis
         raise ValueError(f"unknown profile {opts.profile!r}; choose one of {', '.join(PROFILES)}")
     findings = cross_span.run(batch, repeated_tool_threshold=opts.repeated_tool_threshold)
     findings += content.run(batch)
+    findings += agentcore.run(batch)
     if opts.profile == "omni":
         findings += omni.run(batch, now_ns=opts.now_ns, env=opts.env)
     if opts.conformance:

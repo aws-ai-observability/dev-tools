@@ -1,18 +1,17 @@
 """Cross-span and source-specific checks (backlog V-04, ADR-0007).
 
-Only rules Weaver's per-signal advisors cannot express live here: they need more than one span,
+Rules that complement Weaver's per-signal advisors live here: they use more than one span,
 or knowledge of a specific source's behaviour.
 """
 
 from __future__ import annotations
 
-import hashlib
-import json
 import re
 from collections import Counter, defaultdict
 
 from agentic_observability_aws.core.findings import Finding, Severity
 from agentic_observability_aws.core.model import Span, TraceBatch
+from agentic_observability_aws.processors.enricher.fingerprint import fingerprint
 
 CHECK = "cross-span"
 USAGE_PREFIX = "gen_ai.usage."
@@ -190,26 +189,13 @@ def check_provider(trace: list[Span]) -> list[Finding]:
     return out
 
 
-def _tool_arguments(span: Span) -> str | None:
-    args = span.attributes.get("gen_ai.tool.call.arguments")
-    if args is None:
-        for e in span.events:
-            if e.name == "gen_ai.tool.message" and "content" in e.attributes:
-                args = e.attributes["content"]
-                break
-    if args is None:
-        return None
-    text = args if isinstance(args, str) else json.dumps(args, sort_keys=True, default=str)
-    return hashlib.sha256(text.encode()).hexdigest()[:16]
-
-
 def check_repeated_tool_calls(trace: list[Span], threshold: int = 3) -> list[Finding]:
     groups: defaultdict[tuple[str, str], list[Span]] = defaultdict(list)
     for s in trace:
         if s.operation != "execute_tool":
             continue
         name = s.attributes.get("gen_ai.tool.name")
-        digest = _tool_arguments(s)
+        digest = fingerprint(s)
         if isinstance(name, str) and digest is not None:
             groups[(name, digest)].append(s)
     out = []

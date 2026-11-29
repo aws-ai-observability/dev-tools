@@ -1,7 +1,7 @@
 # Phase 0 Research Report
 
 Date: 2026-11-27. Scope: what AWS, Strands and OpenTelemetry already provide for agentic-AI
-telemetry, where real gaps remain, and the decisions that follow.
+telemetry, where the toolkit adds value, and the decisions that follow.
 
 Evidence comes from three places:
 - **Fixtures**: spans captured from real Strands 1.68.0 and botocore instrumentation 0.66b2, using
@@ -16,7 +16,7 @@ Evidence comes from three places:
 
 | # | Decision | Basis |
 |---|---|---|
-| D1 | **v0.1 = GenAI telemetry reconciliation, cross-span validation and fail-closed redaction.** | §3 gaps |
+| D1 | **v0.1 = GenAI telemetry reconciliation, cross-span validation and fail-closed redaction.** | §3 |
 | D2 | Target **semantic-conventions-genai v0.1.0** on core semconv **v1.45.0**. | §2.5 |
 | D3 | **Per-span conformance is delegated to OTel Weaver `live-check`** (v0.28.0). The toolkit implements cross-span, source-specific and AWS-limit rules only. | §4 |
 | D4 | No Omni exporter. Use the CloudWatch OTLP endpoints, plus an `omni` validation profile. | §2.1, [ADR-0005](../adr/0005-omni-via-cloudwatch-otlp.md) |
@@ -141,9 +141,9 @@ Collector mode.
 - Agent-outcome SLIs (§7.1 of the original spec) therefore map directly to request-based SLOs over
   toolkit-emitted counters, so the native SLO engine covers compliance, burn rate and error budget.
 
-## 3. Gaps the toolkit fills
+## 3. What the toolkit adds
 
-| Gap | Evidence |
+| Capability | Evidence |
 |---|---|
 | Reconcile Strands and botocore output to semconv-genai v0.1.0 | §2.2, §2.3; neither source emits v0.1.0 names |
 | Cross-span rules: usage double-count, root-span `session.id`, parent integrity, loop patterns | §2.2; Weaver advisors are per-span (`missing_attribute`, `type_mismatch`) |
@@ -155,7 +155,7 @@ Collector mode.
 
 ## 4. Competitor and upstream comparison
 
-Legend: ✅ covered · ◐ partial · ✗ absent.
+Legend: ✅ covered · ◐ partial · ✗ not offered.
 
 | Capability | Strands | botocore OTel | ADOT / AgentCore | Omni | OpenInference / Phoenix | Langfuse | OpenLLMetry | Datadog LLM Obs | Dynatrace GenAI Normalizer | Weaver | **Toolkit** |
 |---|---|---|---|---|---|---|---|---|---|---|---|

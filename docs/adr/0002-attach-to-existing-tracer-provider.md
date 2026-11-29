@@ -15,4 +15,4 @@ for export configuration. `agentic-observability-aws doctor` reports which provi
 - Processing order matters. Redaction must run before any exporting processor. Because the SDK
   calls processors in registration order, the toolkit wraps exporters (or documents Collector mode)
   rather than relying on being first.
-- Some processing (tail sampling, cross-span checks) cannot happen in-process and belongs in Collector mode.
+- Tail sampling and whole-trace processing run in Collector mode.

@@ -1,0 +1,41 @@
+# Error classification v1 (backlog B-05). Data for processors/enricher/errors.py.
+#
+# A span is classified when its status is ERROR or a guardrail blocked it. Inputs, in order:
+#   1. guardrail intervention (finish reason `guardrail_intervened`, guardrail action INTERVENED)
+#   2. exception / error type names: `error.type`, `exception.type` on `exception` events,
+#      `aws.bedrock.*` RPC error codes (botocore sets `error.type` to the AWS error code)
+#   3. HTTP status (`http.response.status_code`, legacy `http.status_code`)
+# The first class whose rule matches wins; otherwise the class is `other`.
+# Result attribute: agentic_observability_aws.error.class
+schema_version: 1
+id: error-classes@1
+classes:
+  guardrail_blocked:
+    description: A Bedrock Guardrail intervened and blocked or masked the input or output.
+    finish_reasons: [guardrail_intervened, content_filtered]
+  throttling:
+    description: Request rate or quota exceeded; retry with backoff or raise the quota.
+    types: [ThrottlingException, TooManyRequestsException, ServiceQuotaExceededException,
+            RequestLimitExceeded, ProvisionedThroughputExceededException, RateLimitError]
+    http_status: [429]
+  timeout:
+    description: The call or the model did not finish in time.
+    types: [TimeoutError, ReadTimeoutError, ConnectTimeoutError, ModelTimeoutException,
+            ReadTimeout, ConnectTimeout, asyncio.TimeoutError, concurrent.futures.TimeoutError]
+    http_status: [408, 504]
+  access_denied:
+    description: Credentials, permissions or model access are missing.
+    types: [AccessDeniedException, UnrecognizedClientException, ExpiredTokenException,
+            InvalidSignatureException, NoCredentialsError]
+    http_status: [401, 403]
+  validation:
+    description: The request was rejected as invalid; retrying the same request will fail again.
+    types: [ValidationException, ParamValidationError, ResourceNotFoundException,
+            ModelNotReadyException]
+    http_status: [400, 404, 422]
+  service:
+    description: The service or model failed; usually transient.
+    types: [InternalServerException, ServiceUnavailableException, ModelErrorException,
+            ModelStreamErrorException, DependencyFailedException, BadGatewayException,
+            ServiceException]
+    http_status: [500, 502, 503]

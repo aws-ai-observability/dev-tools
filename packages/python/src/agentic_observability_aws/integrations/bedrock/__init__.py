@@ -1,5 +1,9 @@
-"""Amazon Bedrock: reuse opentelemetry-instrumentation-botocore for inference; add GenAI telemetry
-for ApplyGuardrail, Retrieve and RetrieveAndGenerate (ADR-0001).
+"""Amazon Bedrock: reuse opentelemetry-instrumentation-botocore for inference; add Guardrail and
+Knowledge Base telemetry for ApplyGuardrail, Retrieve and RetrieveAndGenerate, and guardrail
+metadata on Converse (ADR-0001).
 
-Milestone: v0.2 (backlog B-01..B-05). Source behaviour: tests/fixtures/botocore/0.66b2.
+* :mod:`.hooks`: botocore request/response hooks (backlog B-01 to B-03).
+* :mod:`.pricing`: versioned price tables and cost estimates (B-04).
+
+Source behaviour: tests/fixtures/botocore/0.66b2.
 """

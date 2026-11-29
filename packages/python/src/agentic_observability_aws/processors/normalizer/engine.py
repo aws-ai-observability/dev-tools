@@ -8,8 +8,9 @@ seen, so the same engine serves streaming (in-process exporter) and offline (CLI
 from __future__ import annotations
 
 import re
-from collections import OrderedDict
+from collections import Counter, OrderedDict
 from dataclasses import dataclass, field
+from decimal import Decimal
 from typing import Any
 
 from agentic_observability_aws.core.findings import Finding, Severity
@@ -53,6 +54,10 @@ class Change:
 class Report:
     changes: list[Change] = field(default_factory=list)
     findings: list[Finding] = field(default_factory=list)
+    diagnoses: list[Any] = field(default_factory=list)
+    """``reliability.failure.taxonomy.Diagnosis`` for each failing trace (A-02)."""
+    trace_costs: dict[str, Decimal] = field(default_factory=dict)
+    """trace ID → sum of the span cost estimates (B-04)."""
 
     def change(self, rule: str, action: str, span: Span, **detail: Any) -> None:
         self.changes.append(Change(rule, action, span.trace_id, span.span_id, span.name, detail))
@@ -60,6 +65,9 @@ class Report:
     def extend(self, other: Report) -> None:
         self.changes.extend(other.changes)
         self.findings.extend(other.findings)
+        self.diagnoses.extend(other.diagnoses)
+        for trace_id, cost in other.trace_costs.items():
+            self.trace_costs[trace_id] = self.trace_costs.get(trace_id, Decimal(0)) + cost
 
 
 @dataclass
@@ -72,6 +80,14 @@ class TraceState:
     """span ID → provider named by one of its children (``provider_fixup``)."""
     session_id: str | None = None
     session_from_agent: bool = False
+    failed: bool = False
+    """Some span failed (or the agent repeated a tool call); see ``reliability.failure``."""
+    evidence: list[Any] = field(default_factory=list)
+    error_classes: dict[str, str] = field(default_factory=dict)
+    tool_calls: Counter[tuple[str, str]] = field(default_factory=Counter)
+    loops: dict[tuple[str, str], Any] = field(default_factory=dict)
+    """(tool name, argument fingerprint) → the span where the call count reached the threshold."""
+    cost: Decimal | None = None
 
 
 class TraceStateStore:

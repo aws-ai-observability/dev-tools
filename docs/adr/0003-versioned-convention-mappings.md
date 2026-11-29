@@ -21,5 +21,4 @@ both emit pre-v0.1.0 names (see
 
 ## Consequences
 - The same behaviour holds in SDK and Collector mode, and the TypeScript SDK reuses the files.
-- Rules OTTL cannot express (`usage_rollup`, `provider_fixup`, which need parent/child context) are
-  marked SDK and CLI only.
+- Rules that use parent/child context (`usage_rollup`, `provider_fixup`) run in the SDK and CLI.
