@@ -28,5 +28,10 @@ Changing a mapping file? Regenerate the Collector config
 (`uv run agentic-observability-aws collector ottl --write ../../collector/config/cloudwatch-otlp.yaml`)
 and, if the loader models changed, `specifications/telemetry-schemas/attribute-mapping.schema.json`.
 
+Refreshing Bedrock prices? Run `uv run python ../../specifications/pricing/generate_aws_bedrock.py`
+(public AWS Price List, no credentials). It writes a new `aws-bedrock@<version>.yaml`; point
+`DEFAULT_PRICE_TABLE` in `core/specs.py` at it and keep older tables so existing estimates stay
+traceable.
+
 Use [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, …) and
 update `CHANGELOG.md` under *Unreleased*.
