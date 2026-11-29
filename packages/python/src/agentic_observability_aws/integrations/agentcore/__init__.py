@@ -1,4 +1,5 @@
-"""Amazon Bedrock AgentCore: correlation checks with ADOT-managed telemetry.
+"""Amazon Bedrock AgentCore: correlation checks with ADOT-managed telemetry (backlog A-01).
 
-Milestone: v0.2. See ROADMAP.md and docs/backlog.md.
+The checks live in :mod:`agentic_observability_aws.processors.validator.agentcore`; the
+environment checks in :func:`agentic_observability_aws.diagnostics.doctor.check_agentcore`.
 """
