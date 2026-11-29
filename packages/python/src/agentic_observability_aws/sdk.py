@@ -35,7 +35,10 @@ class ConfigureResult:
     wrapped: list[str] = field(default_factory=list)
     already_wrapped: list[str] = field(default_factory=list)
     not_wrapped: list[str] = field(default_factory=list)
-    """Processors the toolkit cannot see into: spans they export are *not* processed."""
+    """Processors with custom exporters; wrap those in ``ReconcilingSpanExporter`` explicitly."""
+    bedrock_hooks: str = "disabled"
+    """``installed``, ``already_installed``, ``botocore_not_instrumented``, ``unavailable`` or
+    ``disabled`` (see ``integrations.bedrock.hooks.instrument``)."""
 
 
 def _name(obj: object) -> str:
@@ -71,15 +74,30 @@ def configure(
     mapping: str = DEFAULT_MAPPING,
     redaction: RedactionPolicy | None = DEFAULT_POLICY,
     enrich_session: bool = True,
+    classify_errors: bool = True,
+    failure_taxonomy: bool = True,
+    cost: bool = True,
+    default_region: str | None = None,
+    bedrock_hooks: bool = True,
     exporter: SpanExporter | None = None,
     tracer_provider: TracerProvider | None = None,
 ) -> ConfigureResult:
-    """Reconcile, enrich and redact every span the current provider exports.
+    """Reconcile, enrich, classify and redact every span the current provider exports.
 
     ``redaction=None`` disables redaction; the default policy removes content (ADR-0004).
+    ``bedrock_hooks`` chains the toolkit's ApplyGuardrail / Retrieve / RetrieveAndGenerate /
+    guardrail hooks onto botocore instrumentation, if botocore is already instrumented.
     ``exporter`` adds a ``BatchSpanProcessor`` for it (and creates a provider if none exists).
     """
-    config = PipelineConfig(mapping=mapping, redaction=redaction, enrich_session=enrich_session)
+    config = PipelineConfig(
+        mapping=mapping,
+        redaction=redaction,
+        enrich_session=enrich_session,
+        classify_errors=classify_errors,
+        failure_taxonomy=failure_taxonomy,
+        cost=cost,
+        default_region=default_region,
+    )
     provider: Any = tracer_provider or trace_api.get_tracer_provider()
     created = False
     if not isinstance(provider, TracerProvider):
@@ -93,6 +111,10 @@ def configure(
         created = True
 
     result = ConfigureResult(provider=_name(provider), created_provider=created)
+    if bedrock_hooks:
+        from agentic_observability_aws.integrations.bedrock import hooks
+
+        result.bedrock_hooks = hooks.instrument().status
     for p in _processors(provider):
         outcome = _wrap(p, config)
         if outcome is None:
