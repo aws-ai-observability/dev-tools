@@ -104,6 +104,57 @@ for check in doctor.run():
     print(check.status, check.name, check.detail)
 ```
 
+## 4b. Diagnose failures and estimate cost (v0.2)
+
+```bash
+agentic-observability-aws telemetry diagnose tests/fixtures/botocore/0.66b2/converse_throttled.json tests/fixtures/strands/1.68.0/default/tool_error.json tests/fixtures/strands/1.68.0/default/tool_loop.json
+agentic-observability-aws telemetry diagnose tests/fixtures/botocore/0.66b2/converse_throttled.json --strict  # exits 1
+```
+
+Each failing trace gets one category from the
+[failure taxonomy](../specifications/reliability-models/failure-taxonomy@1.yaml) (infrastructure,
+model, agent, tool, memory, unknown), the span that failed first, the evidence and a confidence.
+Here: the throttled `Converse` call is **infrastructure** (error class `throttling`), the failing
+tool is **tool** (the agent recovered), and five identical tool calls are **agent**. Failed spans
+also get an [error class](../specifications/reliability-models/error-classes@1.yaml)
+(`agentic_observability_aws.error.class`), and the root span of a failing trace gets
+`agentic_observability_aws.failure.category`, so you can filter on them in CloudWatch.
+
+Bedrock model and guardrail spans get `agentic_observability_aws.cost.estimate_usd`, computed from a
+[price table](../specifications/pricing/README.md) generated from the public AWS Price List. The
+table's version is recorded next to every estimate:
+
+<!-- quickstart:run -->
+```python
+import agentic_observability_aws as aoa
+
+batch = aoa.load_otlp_json("tests/fixtures/botocore/0.66b2/converse_success.json")
+(span,) = batch.spans()
+span.attributes["gen_ai.request.model"] = "us.amazon.nova-pro-v1:0"  # a model in the price table
+report = aoa.Report()
+aoa.Pipeline().process_batch(batch, report)
+# 42 input tokens at $0.80/M + 7 output tokens at $3.20/M, us-east-1 list price
+assert span.attributes["agentic_observability_aws.cost.estimate_usd"] == 0.0000560
+assert span.attributes["agentic_observability_aws.cost.price_table"] == "aws-bedrock@20261129014822"
+```
+
+Estimates use on-demand list prices. `diagnose` lists the price table used and a note for any
+model priced outside it.
+
+### Bedrock Guardrails and Knowledge Bases, in-process
+
+`configure()` chains hooks onto botocore instrumentation (ADOT sets it up) so `ApplyGuardrail`,
+`Retrieve` and `RetrieveAndGenerate` spans carry the guardrail ID, version, action and policy
+units, and the knowledge-base ID, `top_k`, result count and top score. `Converse` spans get the
+guardrail ID and version. Queries, passages and generated text stay out of the telemetry.
+
+```python
+import agentic_observability_aws as aoa
+
+result = aoa.configure()
+print(result.bedrock_hooks)  # installed | already_installed | botocore_not_instrumented | unavailable
+```
+
 ## 5. Collector mode
 
 The same mapping file generates OTTL for the Collector `transform` processor. The reference
