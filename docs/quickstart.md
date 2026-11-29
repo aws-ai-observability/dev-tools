@@ -166,9 +166,22 @@ agentic-observability-aws collector ottl
 agentic-observability-aws collector ottl --check collector/config/cloudwatch-otlp.yaml
 ```
 
-OTTL sees one span at a time, so three things stay SDK/CLI-only: rolling up `invoke_agent` usage,
-deriving the provider from a child span, and copying `session.id` onto root spans. Redaction of
-events and stack traces is not generated either. Use the SDK path when you need them.
+The Collector applies the renames and removals. Rolling up `invoke_agent` usage, deriving the
+provider from a child span, copying `session.id` onto root spans, error classes, failure
+categories, tool-argument fingerprints, cost estimates and redaction of events and stack traces
+work across spans, and run in the SDK and CLI.
+
+## 5b. AgentCore (v0.2)
+
+`telemetry validate` also checks traces whose resource marks them as AgentCore telemetry
+(`cloud.platform=aws_bedrock_agentcore`, or an `/aws/bedrock-agentcore/...` log group): the
+agent's spans must continue the `AgentCore.Runtime.Invoke` trace, and spans must carry
+`session.id`. `doctor agentcore` checks the ADOT settings AgentCore Observability needs, from the
+environment only:
+
+```bash
+agentic-observability-aws doctor agentcore
+```
 
 ## 6. Per-span conformance with Weaver (optional)
 
