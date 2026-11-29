@@ -82,8 +82,9 @@ Requires Python ≥ 3.10 and [uv](https://docs.astral.sh/uv/). Node ≥ 20 is ne
 
 ```bash
 cd packages/python
-uv sync --extra dev
-uv run pytest
+uv sync --extra dev --extra conformance
+uv run pytest                          # unit + fixture tests, no network
+AOA_INTEGRATION=1 uv run pytest        # also runs real Weaver and Collector in Docker
 uv run ruff check . && uv run mypy src
 uv run agentic-observability-aws --version
 ```
