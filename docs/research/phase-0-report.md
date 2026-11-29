@@ -141,9 +141,9 @@ Collector mode.
 - Agent-outcome SLIs (§7.1 of the original spec) therefore map directly to request-based SLOs over
   toolkit-emitted counters, so the native SLO engine covers compliance, burn rate and error budget.
 
-## 3. Gaps the toolkit fills
+## 3. What the toolkit adds
 
-| Gap | Evidence |
+| Capability | Evidence |
 |---|---|
 | Reconcile Strands and botocore output to semconv-genai v0.1.0 | §2.2, §2.3; neither source emits v0.1.0 names |
 | Cross-span rules: usage double-count, root-span `session.id`, parent integrity, loop patterns | §2.2; Weaver advisors are per-span (`missing_attribute`, `type_mismatch`) |
