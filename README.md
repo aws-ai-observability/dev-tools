@@ -54,17 +54,18 @@ In an application, after ADOT or Strands has set up telemetry:
 ```python
 import agentic_observability_aws as aoa
 
-aoa.configure()  # wraps the existing provider's exporters: reconcile, enrich session.id, redact
+aoa.configure()  # wraps the existing provider's exporters: reconcile, enrich, classify, redact
 ```
 
 | Surface | What it does |
 |---|---|
-| `telemetry validate` | Cross-span, content-exposure and (`--profile omni`) CloudWatch OTLP / Omni checks; `--conformance` adds Weaver |
-| `telemetry normalize` | Applies [`otel-genai@0.1.0`](specifications/attribute-mappings/otel-genai@0.1.0.yaml), enriches root `session.id`, redacts |
+| `telemetry validate` | Cross-span, content-exposure, AgentCore and (`--profile omni`) CloudWatch OTLP / Omni checks; `--conformance` adds Weaver |
+| `telemetry normalize` | Applies [`otel-genai@0.1.0`](specifications/attribute-mappings/otel-genai@0.1.0.yaml), enriches root `session.id`, adds error classes, failure categories and cost estimates, redacts |
+| `telemetry diagnose` | Failure category, root-cause span, evidence and confidence per failing trace ([taxonomy](specifications/reliability-models/failure-taxonomy@1.yaml)); Bedrock cost estimate per trace ([price tables](specifications/pricing/README.md)) |
 | `telemetry inspect` | Span tree with GenAI attributes and model-span token totals |
 | `collector ottl` | Generates the Collector `transform` block from the same mapping file |
-| `doctor`, `doctor omni` | Read-only checks: provider, exporter endpoint and protocol, credentials, Transaction Search |
-| `configure()` / `ReconcilingSpanExporter` | The same pipeline in-process, on the export path ([benchmark](benchmarks/README.md)) |
+| `doctor`, `doctor omni`, `doctor agentcore` | Read-only checks: provider, Bedrock hooks, exporter endpoint and protocol, credentials, Transaction Search, AgentCore settings |
+| `configure()` / `ReconcilingSpanExporter` | The same pipeline in-process, on the export path ([benchmark](benchmarks/README.md)), plus Guardrail / Knowledge Base attributes on botocore spans |
 
 ## Repository layout
 
