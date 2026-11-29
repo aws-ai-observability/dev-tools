@@ -149,3 +149,56 @@ def test_omni_offline_makes_no_calls() -> None:
     )
     assert checks["Transaction Search"].status == doctor.SKIP
     assert "xray.eu-west-1.amazonaws.com" in checks["CloudWatch OTLP traces endpoint"].detail
+
+
+# --- v0.2: Bedrock hooks and AgentCore settings -------------------------------------------------
+
+
+class FakeInstrumentor:
+    def __init__(self, instrumented: bool, hook: Any = None) -> None:
+        self.is_instrumented_by_opentelemetry = instrumented
+        self.request_hook = hook
+
+
+def test_bedrock_hooks_check() -> None:
+    from agentic_observability_aws.integrations.bedrock import hooks
+
+    assert doctor.check_bedrock(FakeInstrumentor(False))[0].status == doctor.INFO
+    assert doctor.check_bedrock(FakeInstrumentor(True, lambda *_: None))[0].status == doctor.WARN
+    ours = hooks._safe(hooks.request_hook)
+    assert doctor.check_bedrock(FakeInstrumentor(True, ours))[0].status == doctor.OK
+
+
+def test_agentcore_skipped_without_settings() -> None:
+    (c,) = doctor.check_agentcore({})
+    assert c.status == doctor.SKIP
+
+
+def test_agentcore_external_agent_settings() -> None:
+    good = by_name(
+        doctor.check_agentcore(
+            {
+                "AGENT_OBSERVABILITY_ENABLED": "true",
+                "OTEL_PYTHON_DISTRO": "aws_distro",
+                "OTEL_PYTHON_CONFIGURATOR": "aws_configurator",
+                "OTEL_RESOURCE_ATTRIBUTES": "service.name=a,"
+                "aws.log.group.names=/aws/bedrock-agentcore/runtimes/a",
+            }
+        )
+    )
+    assert {c.status for c in good.values()} == {doctor.OK}
+    bad = by_name(doctor.check_agentcore({"AGENT_OBSERVABILITY_ENABLED": "true"}))
+    assert bad["AgentCore ADOT"].status == doctor.WARN
+    assert bad["AgentCore log group"].status == doctor.WARN
+    assert bad["AgentCore service.name"].status == doctor.WARN
+
+
+def test_agentcore_runtime_and_opt_out() -> None:
+    runtime = by_name(
+        doctor.check_agentcore({"OTEL_RESOURCE_ATTRIBUTES": "cloud.platform=aws_bedrock_agentcore"})
+    )
+    assert list(runtime) == ["AgentCore ADOT"] and runtime["AgentCore ADOT"].status == doctor.OK
+    off = doctor.check_agentcore(
+        {"AGENT_OBSERVABILITY_ENABLED": "1", "DISABLE_ADOT_OBSERVABILITY": "true"}
+    )
+    assert [c.status for c in off] == [doctor.INFO]
