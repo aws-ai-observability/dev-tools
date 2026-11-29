@@ -1,6 +1,7 @@
 # agentic-observability-aws
 
-> Release line 0.0.x: research, architecture, fixtures and scaffold are complete. v0.1 is the current milestone ([ROADMAP](ROADMAP.md)).
+> v0.1 (reconciliation, validation, redaction) is released as [`0.1.0` on PyPI](https://pypi.org/project/agentic-observability-aws/): `pip install agentic-observability-aws`.
+> Start with the [quickstart](docs/quickstart.md), which runs entirely on captured fixtures. See the [ROADMAP](ROADMAP.md).
 
 An open-source, AWS-first, OpenTelemetry-native toolkit for the telemetry of production AI and
 agentic AI systems built on Amazon Bedrock, Amazon Bedrock AgentCore and the Strands Agents SDK,
@@ -37,6 +38,32 @@ Topology, evaluators, dashboards and SLO tracking already exist in CloudWatch Om
 Signals, so the toolkit feeds them rather than replacing them. See the
 [Phase 0 research report](docs/research/phase-0-report.md).
 
+## Try it
+
+```bash
+cd packages/python && uv sync && cd ../..
+A=packages/python/.venv/bin/agentic-observability-aws
+$A telemetry validate tests/fixtures/strands/1.68.0/default/multi_agent_graph.json --profile omni --now 2026-11-28T10:00:00Z
+$A telemetry normalize tests/fixtures/strands/1.68.0/default/multi_agent_graph.json -o normalized.json
+```
+
+In an application, after ADOT or Strands has set up telemetry:
+
+```python
+import agentic_observability_aws as aoa
+
+aoa.configure()  # wraps the existing provider's exporters: reconcile, enrich session.id, redact
+```
+
+| Surface | What it does |
+|---|---|
+| `telemetry validate` | Cross-span, content-exposure and (`--profile omni`) CloudWatch OTLP / Omni checks; `--conformance` adds Weaver |
+| `telemetry normalize` | Applies [`otel-genai@0.1.0`](specifications/attribute-mappings/otel-genai@0.1.0.yaml), enriches root `session.id`, redacts |
+| `telemetry inspect` | Span tree with GenAI attributes and model-span token totals |
+| `collector ottl` | Generates the Collector `transform` block from the same mapping file |
+| `doctor`, `doctor omni` | Read-only checks: provider, exporter endpoint and protocol, credentials, Transaction Search |
+| `configure()` / `ReconcilingSpanExporter` | The same pipeline in-process, on the export path ([benchmark](benchmarks/README.md)) |
+
 ## Repository layout
 
 ```text
@@ -56,8 +83,9 @@ Requires Python ≥ 3.10 and [uv](https://docs.astral.sh/uv/). Node ≥ 20 is ne
 
 ```bash
 cd packages/python
-uv sync --extra dev
-uv run pytest
+uv sync --extra dev --extra conformance
+uv run pytest                          # unit + fixture tests, no network
+AOA_INTEGRATION=1 uv run pytest        # also runs real Weaver and Collector in Docker
 uv run ruff check . && uv run mypy src
 uv run agentic-observability-aws --version
 ```

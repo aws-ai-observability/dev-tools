@@ -1,0 +1,352 @@
+"""``telemetry validate | normalize | inspect`` (backlog V-08)."""
+
+from __future__ import annotations
+
+import json
+import sys
+from collections import Counter
+from datetime import datetime
+from enum import Enum
+from pathlib import Path
+from typing import Annotated, Any
+
+import typer
+
+from agentic_observability_aws.core import otlp_json
+from agentic_observability_aws.core.findings import Finding, Severity, summarize
+from agentic_observability_aws.core.model import Span, TraceBatch
+from agentic_observability_aws.core.specs import DEFAULT_MAPPING
+from agentic_observability_aws.processors.normalizer.engine import Report
+from agentic_observability_aws.processors.normalizer.mapping import MappingError
+from agentic_observability_aws.processors.pipeline import Pipeline, PipelineConfig
+from agentic_observability_aws.processors.redactor.redactor import RedactionPolicy
+from agentic_observability_aws.processors.validator.runner import ValidationOptions, validate
+from agentic_observability_aws.processors.validator.weaver import WeaverOptions, WeaverUnavailable
+
+app = typer.Typer(
+    help="Validate, normalize and inspect OTLP/JSON trace files.", no_args_is_help=True
+)
+
+EXIT_FINDINGS = 1
+EXIT_INPUT = 2
+
+
+class Profile(str, Enum):
+    core = "core"
+    omni = "omni"
+
+
+class Mode(str, Enum):
+    warn = "warn"
+    strict = "strict"
+
+
+class Format(str, Enum):
+    text = "text"
+    json = "json"
+
+
+class Content(str, Enum):
+    remove = "remove"
+    mask = "mask"
+    keep = "keep"
+
+
+def _err(msg: str) -> None:
+    typer.echo(msg, err=True)
+
+
+def _load(paths: list[Path]) -> TraceBatch:
+    batch = TraceBatch()
+    for p in paths:
+        try:
+            batch.resource_spans.extend(otlp_json.load(p).resource_spans)
+        except (OSError, otlp_json.OtlpJsonError) as e:
+            _err(f"error: {p}: {e}")
+            raise typer.Exit(EXIT_INPUT) from e
+    return batch
+
+
+def _parse_now(now: str | None) -> int | None:
+    if now is None:
+        return None
+    try:
+        dt = datetime.fromisoformat(now.replace("Z", "+00:00"))
+    except ValueError as e:
+        _err(f"error: --now: not an ISO 8601 timestamp: {now}")
+        raise typer.Exit(EXIT_INPUT) from e
+    return int(dt.timestamp() * 1_000_000_000)
+
+
+_LABEL = {Severity.ERROR: "ERROR", Severity.WARNING: "WARN ", Severity.INFO: "INFO "}
+
+
+def _render_findings(findings: list[Finding], per_code: int | None = 3) -> str:
+    lines = []
+    shown: Counter[tuple[str, str]] = Counter()
+    hidden: Counter[tuple[str, str]] = Counter()
+    for f in findings:
+        key = (f.source, f.code)
+        if per_code is not None and shown[key] >= per_code:
+            hidden[key] += 1
+            continue
+        shown[key] += 1
+        where = (
+            f" {f.span_name} ({f.span_id})"
+            if f.span_id
+            else (f" [{f.span_name}]" if f.span_name else "")
+        )
+        src = "" if f.source == "agentic-observability-aws" else f" <{f.source}>"
+        lines.append(f"{_LABEL[f.severity]} {f.code}{src}{where}: {f.message}")
+    for (source, code), n in sorted(hidden.items()):
+        src = "" if source == "agentic-observability-aws" else f" <{source}>"
+        lines.append(f"      … {n} more {code}{src} (use --all to list every finding)")
+    counts = summarize(findings)
+    by_source = Counter(f.source for f in findings)
+    lines.append(
+        f"\n{counts['error']} error(s), {counts['warning']} warning(s), {counts['info']} info"
+        + (
+            f"  [{', '.join(f'{k}: {v}' for k, v in sorted(by_source.items()))}]"
+            if findings
+            else ""
+        )
+    )
+    return "\n".join(lines)
+
+
+@app.command("validate")
+def validate_cmd(
+    files: Annotated[list[Path], typer.Argument(help="OTLP/JSON trace files ('-' for stdin).")],
+    profile: Annotated[
+        Profile, typer.Option(help="core, or omni to add CloudWatch OTLP / Omni limits.")
+    ] = Profile.core,
+    mode: Annotated[
+        Mode,
+        typer.Option(help="warn: report only (exit 0). strict: exit 1 on any error or warning."),
+    ] = Mode.warn,
+    conformance: Annotated[
+        bool,
+        typer.Option(
+            "--conformance",
+            help="Also run OTel Weaver live-check (needs Weaver or Docker, and the "
+            "[conformance] extra).",
+        ),
+    ] = False,
+    weaver_binary: Annotated[
+        str | None, typer.Option(help="Path to a weaver binary (default: PATH, then Docker).")
+    ] = None,
+    fmt: Annotated[Format, typer.Option("--format", help="Output format.")] = Format.text,
+    now: Annotated[
+        str | None, typer.Option(help="Reference time for the omni timestamp window (ISO 8601).")
+    ] = None,
+    min_severity: Annotated[
+        Severity, typer.Option(help="Hide findings below this severity.")
+    ] = Severity.INFO,
+    show_all: Annotated[
+        bool, typer.Option("--all", help="List every finding (text output shows 3 per code).")
+    ] = False,
+) -> None:
+    """Report cross-span, content-exposure and (optionally) Omni and Weaver findings."""
+    batch = _load(files)
+    opts = ValidationOptions(
+        profile=profile.value,
+        conformance=conformance,
+        weaver=WeaverOptions(binary=weaver_binary),
+        now_ns=_parse_now(now),
+    )
+    try:
+        findings = validate(batch, opts)
+    except WeaverUnavailable as e:
+        _err(f"error: --conformance: {e}")
+        raise typer.Exit(EXIT_INPUT) from e
+    except RuntimeError as e:
+        _err(f"error: Weaver live-check failed: {e}")
+        raise typer.Exit(EXIT_INPUT) from e
+    shown = [f for f in findings if f.severity.rank >= min_severity.rank]
+    if fmt is Format.json:
+        typer.echo(
+            json.dumps(
+                {
+                    "summary": summarize(findings),
+                    "spans": len(batch),
+                    "findings": [f.to_dict() for f in shown],
+                },
+                indent=2,
+            )
+        )
+    else:
+        typer.echo(
+            f"{len(batch)} span(s) in {len(batch.traces())} trace(s), profile {profile.value}"
+        )
+        typer.echo(_render_findings(shown, None if show_all else 3))
+    if mode is Mode.strict and any(f.severity is not Severity.INFO for f in findings):
+        raise typer.Exit(EXIT_FINDINGS)
+
+
+@app.command("normalize")
+def normalize_cmd(
+    file: Annotated[Path, typer.Argument(help="OTLP/JSON trace file ('-' for stdin).")],
+    output: Annotated[
+        Path | None, typer.Option("-o", "--output", help="Write here instead of stdout.")
+    ] = None,
+    mapping: Annotated[
+        str, typer.Option(help="Mapping profile name or path to a mapping file.")
+    ] = DEFAULT_MAPPING,
+    content: Annotated[
+        Content, typer.Option(help="Content attributes and events: remove (default), mask, keep.")
+    ] = Content.remove,
+    redact: Annotated[
+        bool,
+        typer.Option(
+            help="Run the redactor (ADR-0004). --no-redact also disables pattern masking."
+        ),
+    ] = True,
+    enrich: Annotated[
+        bool, typer.Option(help="Copy session.id onto root spans that lack it.")
+    ] = True,
+    report: Annotated[
+        Path | None, typer.Option(help="Write the change report (JSON) here.")
+    ] = None,
+) -> None:
+    """Rewrite spans to semantic-conventions-genai v0.1.0, enrich and redact them."""
+    batch = _load([file])
+    try:
+        pipeline = Pipeline(
+            PipelineConfig(
+                mapping=mapping,
+                enrich_session=enrich,
+                redaction=RedactionPolicy(content=content.value) if redact else None,
+            )
+        )
+    except MappingError as e:
+        _err(f"error: {e}")
+        raise typer.Exit(EXIT_INPUT) from e
+    rep = Report()
+    pipeline.process_batch(batch, rep)
+    text = otlp_json.dumps(batch)
+    if output is None:
+        sys.stdout.write(text)
+    else:
+        output.write_text(text, encoding="utf-8")
+    if report is not None:
+        report.write_text(
+            json.dumps(
+                {
+                    "mapping": pipeline.mapping.target,
+                    "changes": [c.to_dict() for c in rep.changes],
+                    "findings": [f.to_dict() for f in rep.findings],
+                },
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+    by_rule = Counter(c.rule for c in rep.changes)
+    summary = ", ".join(f"{rule} x{n}" for rule, n in sorted(by_rule.items())) or "no changes"
+    _err(f"{len(batch)} span(s): {summary}")
+    for f in rep.findings:
+        if f.severity is not Severity.INFO:
+            _err(f"{_LABEL[f.severity]} {f.code} {f.span_name} ({f.span_id}): {f.message}")
+
+
+def _duration(s: Span) -> str:
+    ns = s.end_time_unix_nano - s.start_time_unix_nano
+    if ns < 0 or not s.start_time_unix_nano:
+        return "?"
+    if ns >= 1_000_000_000:
+        return f"{ns / 1e9:.2f} s"
+    if ns >= 1_000_000:
+        return f"{ns / 1e6:.1f} ms"
+    return f"{ns / 1e3:.0f} µs"
+
+
+_KEY_ATTRS = (
+    ("gen_ai.agent.name", "agent"),
+    ("gen_ai.request.model", "model"),
+    ("gen_ai.provider.name", "provider"),
+    ("gen_ai.system", "system"),
+    ("gen_ai.tool.name", "tool"),
+    ("gen_ai.usage.input_tokens", "in"),
+    ("gen_ai.usage.output_tokens", "out"),
+    ("error.type", "error"),
+)
+
+
+def _describe(s: Span) -> str:
+    kind = s.kind.removeprefix("SPAN_KIND_")
+    bits = [f"{k}={s.attributes[a]}" for a, k in _KEY_ATTRS if a in s.attributes]
+    if s.status.code == "STATUS_CODE_ERROR":
+        bits.append("status=ERROR")
+    if s.events:
+        bits.append(f"events={len(s.events)}")
+    return f"{s.name}  {kind}  {_duration(s)}" + (f"  {' '.join(bits)}" if bits else "")
+
+
+def _tree(spans: list[Span]) -> list[str]:
+    ids = {s.span_id for s in spans}
+    children: dict[str, list[Span]] = {}
+    tops = []
+    for s in spans:
+        if s.parent_span_id and s.parent_span_id in ids:
+            children.setdefault(s.parent_span_id, []).append(s)
+        else:
+            tops.append(s)
+    lines: list[str] = []
+
+    def walk(s: Span, prefix: str, last: bool, top: bool) -> None:
+        branch = "" if top else ("└─ " if last else "├─ ")
+        lines.append(f"{prefix}{branch}{_describe(s)}")
+        kids = sorted(children.get(s.span_id, []), key=lambda c: c.start_time_unix_nano)
+        ext = "" if top else ("   " if last else "│  ")
+        for i, c in enumerate(kids):
+            walk(c, prefix + ext, i == len(kids) - 1, False)
+
+    for t in sorted(tops, key=lambda c: c.start_time_unix_nano):
+        walk(t, "  ", True, True)
+    return lines
+
+
+def _model_tokens(spans: list[Span]) -> tuple[int, int]:
+    model = [s for s in spans if s.operation in ("chat", "text_completion", "generate_content")]
+
+    def total(key: str) -> int:
+        return sum(v for s in model if isinstance(v := s.attributes.get(key), int))
+
+    return total("gen_ai.usage.input_tokens"), total("gen_ai.usage.output_tokens")
+
+
+@app.command("inspect")
+def inspect_cmd(
+    file: Annotated[Path, typer.Argument(help="OTLP/JSON trace file ('-' for stdin).")],
+    fmt: Annotated[Format, typer.Option("--format", help="Output format.")] = Format.text,
+) -> None:
+    """Show each trace as a span tree with GenAI attributes and model-span token totals."""
+    batch = _load([file])
+    traces = batch.traces()
+    summary: list[dict[str, Any]] = []
+    for trace_id, spans in traces.items():
+        sessions = sorted({str(v) for s in spans if (v := s.attributes.get("session.id"))})
+        tin, tout = _model_tokens(spans)
+        summary.append(
+            {
+                "trace_id": trace_id,
+                "spans": len(spans),
+                "sessions": sessions,
+                "model_input_tokens": tin,
+                "model_output_tokens": tout,
+                "errors": sum(s.status.code == "STATUS_CODE_ERROR" for s in spans),
+                "scopes": sorted({f"{s.scope.name} {s.scope.version}".strip() for s in spans}),
+            }
+        )
+    if fmt is Format.json:
+        typer.echo(json.dumps({"traces": summary}, indent=2))
+        return
+    for info, spans in zip(summary, traces.values(), strict=True):
+        session = ", ".join(info["sessions"]) or "none"
+        typer.echo(
+            f"trace {info['trace_id']}  {info['spans']} span(s)  session: {session}  "
+            f"model tokens: {info['model_input_tokens']} in / {info['model_output_tokens']} out"
+        )
+        typer.echo(f"  scopes: {', '.join(info['scopes'])}")
+        for line in _tree(spans):
+            typer.echo(line)
+        typer.echo("")

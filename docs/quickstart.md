@@ -1,0 +1,156 @@
+# Quickstart
+
+Everything here runs on the captured fixtures in [`tests/fixtures`](../tests/fixtures/README.md):
+no AWS account, no network, no model calls. Run the commands from the repository root after
+installing the package:
+
+```bash
+cd packages/python && uv sync && cd ../..
+alias agentic-observability-aws="packages/python/.venv/bin/agentic-observability-aws"
+```
+
+(Or `pip install agentic-observability-aws` once a v0.1 release is published.)
+
+## 1. Look at what Strands emits
+
+```bash
+agentic-observability-aws telemetry inspect tests/fixtures/strands/1.68.0/default/multi_agent_graph.json
+```
+
+A two-agent graph: `invoke_graph` at the root, one `invoke_agent` per node, model calls as `chat`.
+Two things stand out: `system=strands-agents` names the framework, not the model provider, and
+each `invoke_agent` repeats the `in=`/`out=` token counts of its `chat` spans.
+
+## 2. Validate it
+
+```bash
+agentic-observability-aws telemetry validate tests/fixtures/strands/1.68.0/default/multi_agent_graph.json --profile omni --now 2026-11-28T10:00:00Z
+```
+
+`--profile omni` adds the CloudWatch OTLP endpoint limits and Omni's session rule. `--now` pins
+the reference time for the endpoint's timestamp window (14 days back to 2 hours ahead), since the
+fixtures were captured on 2026-11-28. Expect, among others:
+
+| Finding | Why it matters |
+|---|---|
+| `SESSION-ROOT-MISSING`, `OMNI-ROOT-SESSION-MISSING` | Omni groups a session only by `session.id` on the root span; `invoke_graph` has none |
+| `GENAI-USAGE-DOUBLE-COUNT` | Summing `gen_ai.usage.*` over all spans counts every token twice |
+| `GENAI-PROVIDER-IS-FRAMEWORK` | `gen_ai.system=strands-agents` |
+| `CONTENT-EVENT-PRESENT` | Prompts and completions are recorded in span events, with no opt-in |
+
+`--mode strict` turns any warning or error into exit code 1, for CI:
+
+```bash
+agentic-observability-aws telemetry validate tests/fixtures/strands/1.68.0/default/multi_agent_graph.json --mode strict  # exits 1
+```
+
+## 3. Normalize, enrich and redact
+
+```bash
+agentic-observability-aws telemetry normalize tests/fixtures/strands/1.68.0/default/multi_agent_graph.json -o normalized.json --report changes.json
+agentic-observability-aws telemetry validate normalized.json --profile omni --now 2026-11-28T10:00:00Z --mode strict
+agentic-observability-aws telemetry inspect normalized.json
+```
+
+`normalize` applies the [`otel-genai@0.1.0`](../specifications/attribute-mappings/otel-genai@0.1.0.yaml)
+rules, copies `session.id` onto the graph root, and redacts by default: content attributes and
+events are removed, secrets are masked inside any remaining value, and stack-trace paths are cut
+to the file name. The strict validation now passes. `changes.json` lists every change by rule, with
+no content values. Use `--content mask` to keep events with masked values, or `--no-redact` to
+reconcile names only.
+
+Validate **before** normalizing when you want behavioural findings such as
+`TOOL-REPEATED-IDENTICAL-CALL`: redaction removes the tool arguments it compares.
+
+```bash
+agentic-observability-aws telemetry validate tests/fixtures/strands/1.68.0/default/tool_loop.json --min-severity warning
+```
+
+## 4. Do the same inside your application
+
+<!-- quickstart:run -->
+```python
+import agentic_observability_aws as aoa
+
+batch = aoa.load_otlp_json("tests/fixtures/strands/1.68.0/gen_ai_latest_experimental/tool_error.json")
+aoa.Pipeline().process_batch(batch)
+problems = [f for f in aoa.validate(batch) if f.severity is not aoa.Severity.INFO]
+assert problems == [], problems
+```
+
+For live telemetry, call `configure()` once, **after** your telemetry setup (ADOT
+auto-instrumentation in AgentCore Runtime, or `StrandsTelemetry().setup_otlp_exporter()`). It finds
+the TracerProvider that is already installed and wraps its exporters, so every span is reconciled,
+enriched and redacted before it leaves the process. It never installs a second provider
+([ADR-0002](adr/0002-attach-to-existing-tracer-provider.md)).
+
+```python
+import agentic_observability_aws as aoa
+
+result = aoa.configure()               # default redaction policy (ADR-0004)
+print(result.wrapped, result.not_wrapped)
+```
+
+`result.not_wrapped` lists span processors the toolkit cannot see into. Spans those processors
+export are **not** processed. Check it at start-up, or run `doctor` inside the application:
+
+```python
+from agentic_observability_aws.diagnostics import doctor
+
+for check in doctor.run():
+    print(check.status, check.name, check.detail)
+```
+
+## 5. Collector mode
+
+The same mapping file generates OTTL for the Collector `transform` processor. The reference
+[CloudWatch OTLP config](../collector/config/cloudwatch-otlp.yaml) already contains the
+generated block.
+
+```bash
+agentic-observability-aws collector ottl
+agentic-observability-aws collector ottl --check collector/config/cloudwatch-otlp.yaml
+```
+
+OTTL sees one span at a time, so three things stay SDK/CLI-only: rolling up `invoke_agent` usage,
+deriving the provider from a child span, and copying `session.id` onto root spans. Redaction of
+events and stack traces is not generated either. Use the SDK path when you need them.
+
+## 6. Per-span conformance with Weaver (optional)
+
+```bash
+pip install 'agentic-observability-aws[conformance]'
+agentic-observability-aws telemetry validate tests/fixtures/strands/1.68.0/default/single_agent_tool.json --conformance --min-severity warning
+```
+
+This replays the spans into [OTel Weaver](https://github.com/open-telemetry/weaver) `live-check`
+(a `weaver` binary on `PATH`, otherwise the `otel/weaver:v0.28.0` Docker image) against
+semantic-conventions-genai v0.1.0, and merges its findings, marked `<weaver>`. On raw Strands output
+Weaver reports `deprecated` for `gen_ai.system`, `gen_ai.usage.prompt_tokens` and
+`gen_ai.usage.completion_tokens`. On normalized output it reports none.
+
+## Finding reference
+
+| Code | Severity | Check | Meaning |
+|---|---|---|---|
+| `GENAI-USAGE-DOUBLE-COUNT` | warning | cross-span | Span and one of its descendants both carry `gen_ai.usage.*` |
+| `SESSION-ROOT-MISSING` | warning | cross-span | Descendants have `session.id`, the root does not |
+| `GENAI-PROVIDER-IS-FRAMEWORK` | warning | cross-span | Provider attribute names the agent framework |
+| `GENAI-MODEL-SPAN-NOT-CLIENT` | info | cross-span | Model-call span has kind INTERNAL |
+| `TOOL-REPEATED-IDENTICAL-CALL` | warning | cross-span | Same tool and arguments ≥ 3 times in a trace (arguments hashed, never shown) |
+| `TRACE-PARENT-MISSING` | warning | cross-span | Parent not in the batch while the trace has another root |
+| `SPAN-ID-DUPLICATE`, `TRACE-ID-INVALID`, `SPAN-ID-INVALID`, `PARENT-SPAN-ID-INVALID` | error | cross-span | Broken identifiers |
+| `TIMESTAMP-MISSING`, `TIMESTAMP-END-BEFORE-START` | error | cross-span | Broken timing |
+| `CONTENT-ATTRIBUTE-PRESENT`, `CONTENT-EVENT-PRESENT` | warning | content | Prompts, completions or tool I/O are recorded |
+| `SENSITIVE-VALUE-DETECTED` | error | content | A detector matched; the location and detector are shown, the value never is |
+| `STACKTRACE-ABSOLUTE-PATH` | info | content | Stack trace contains absolute file paths |
+| `OMNI-ROOT-SESSION-MISSING` | warning | omni | Root span without `session.id` is not grouped into an Omni session |
+| `OMNI-SPAN-TOO-LARGE`, `OMNI-REQUEST-TOO-MANY-SPANS`, `OMNI-REQUEST-TOO-LARGE`, `OMNI-RESOURCE-SCOPE-TOO-LARGE` | error | omni | CloudWatch OTLP endpoint would reject the request |
+| `OMNI-TIMESTAMP-OUT-OF-WINDOW` | error | omni | Outside 14 days past / 2 hours ahead |
+| `OMNI-PROTOCOL-NOT-HTTP` | error | omni | `OTEL_EXPORTER_OTLP_(TRACES_)PROTOCOL=grpc`; the endpoints are HTTP only |
+| `GENAI-PROVIDER-UNKNOWN` | warning | normalize | Framework-as-provider removed and the real provider could not be derived |
+| `MAPPING-VERSION-UNVERIFIED` | info | normalize | Source version differs from the one the rules were verified against |
+| Weaver advice ids (`deprecated`, `missing_attribute`, …) | by Weaver level | conformance | From `weaver registry live-check`; `not_stable` is filtered out |
+
+Exit codes for `telemetry validate`: 0 report produced (always, in `--mode warn`), 1 findings at
+warning or error in `--mode strict`, 2 unreadable input, bad options, or Weaver unavailable.

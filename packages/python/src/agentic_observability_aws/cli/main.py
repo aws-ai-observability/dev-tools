@@ -5,6 +5,7 @@ from __future__ import annotations
 import typer
 
 from agentic_observability_aws import __version__
+from agentic_observability_aws.cli import collector, doctor, telemetry
 
 app = typer.Typer(
     name="agentic-observability-aws",
@@ -12,6 +13,9 @@ app = typer.Typer(
     no_args_is_help=True,
     add_completion=False,
 )
+app.add_typer(telemetry.app, name="telemetry")
+app.add_typer(collector.app, name="collector")
+app.add_typer(doctor.app, name="doctor")
 
 
 def _version_callback(value: bool) -> None:

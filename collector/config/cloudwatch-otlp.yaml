@@ -16,10 +16,38 @@ processors:
     check_interval: 1s
     limit_percentage: 80
     spike_limit_percentage: 20
-  # Filled by the OTTL generator from specifications/attribute-mappings (backlog V-12).
+  # BEGIN generated: transform/genai
+  # From specifications/attribute-mappings/otel-genai@0.1.0.yaml by
+  # `agentic-observability-aws collector ottl --write`. Do not edit by hand.
   transform/genai:
     error_mode: ignore
-    trace_statements: []
+    trace_statements:
+      - context: span
+        statements:
+          # rename-gen-ai-system (rename)
+          - 'set(attributes["gen_ai.provider.name"], attributes["gen_ai.system"]) where attributes["gen_ai.system"] != nil and attributes["gen_ai.provider.name"] == nil and IsMatch(instrumentation_scope.name, "^(opentelemetry\\.instrumentation\\.botocore|strands\\.)")'
+          - 'delete_key(attributes, "gen_ai.system") where IsMatch(instrumentation_scope.name, "^(opentelemetry\\.instrumentation\\.botocore|strands\\.)")'
+          # drop-framework-as-provider (provider_fixup)
+          - 'delete_key(attributes, "gen_ai.provider.name") where attributes["gen_ai.provider.name"] == "strands-agents" and attributes["gen_ai.operation.name"] != "chat" and attributes["gen_ai.operation.name"] != "text_completion" and attributes["gen_ai.operation.name"] != "generate_content" and IsMatch(instrumentation_scope.name, "^(strands\\.)")'
+          # child_provider derivation needs child spans: SDK and CLI only
+          - 'set(attributes["gen_ai.provider.name"], "aws.bedrock") where attributes["gen_ai.provider.name"] == "strands-agents" and attributes["gen_ai.request.model"] != nil and IsMatch(attributes["gen_ai.request.model"], "^(arn:aws[a-z-]*:bedrock:|((us|eu|apac|global|jp|au|ca|us-gov)\\.)?(amazon|anthropic|ai21|cohere|deepseek|meta|mistral|openai|qwen|stability|twelvelabs|writer|luma|google|minimax|moonshot|moonshotai|nvidia)\\.)") and IsMatch(instrumentation_scope.name, "^(strands\\.)")'
+          - 'delete_key(attributes, "gen_ai.provider.name") where attributes["gen_ai.provider.name"] == "strands-agents" and IsMatch(instrumentation_scope.name, "^(strands\\.)")'
+          # rename-prompt-tokens (rename)
+          - 'set(attributes["gen_ai.usage.input_tokens"], attributes["gen_ai.usage.prompt_tokens"]) where attributes["gen_ai.usage.prompt_tokens"] != nil and attributes["gen_ai.usage.input_tokens"] == nil and IsMatch(instrumentation_scope.name, "^(strands\\.)")'
+          - 'delete_key(attributes, "gen_ai.usage.prompt_tokens") where IsMatch(instrumentation_scope.name, "^(strands\\.)")'
+          # rename-completion-tokens (rename)
+          - 'set(attributes["gen_ai.usage.output_tokens"], attributes["gen_ai.usage.completion_tokens"]) where attributes["gen_ai.usage.completion_tokens"] != nil and attributes["gen_ai.usage.output_tokens"] == nil and IsMatch(instrumentation_scope.name, "^(strands\\.)")'
+          - 'delete_key(attributes, "gen_ai.usage.completion_tokens") where IsMatch(instrumentation_scope.name, "^(strands\\.)")'
+          # rename-cache-creation (rename)
+          - 'set(attributes["gen_ai.usage.cache_write.input_tokens"], attributes["gen_ai.usage.cache_creation.input_tokens"]) where attributes["gen_ai.usage.cache_creation.input_tokens"] != nil and attributes["gen_ai.usage.cache_write.input_tokens"] == nil and IsMatch(instrumentation_scope.name, "^(strands\\.)")'
+          - 'delete_key(attributes, "gen_ai.usage.cache_creation.input_tokens") where IsMatch(instrumentation_scope.name, "^(strands\\.)")'
+          # drop-legacy-cache-aliases (remove)
+          - 'delete_key(attributes, "gen_ai.usage.cache_read_input_tokens") where IsMatch(instrumentation_scope.name, "^(strands\\.)")'
+          - 'delete_key(attributes, "gen_ai.usage.cache_write_input_tokens") where IsMatch(instrumentation_scope.name, "^(strands\\.)")'
+          # agent-span-usage-not-additive (usage_rollup)
+          # needs descendant spans: not expressible in OTTL; SDK and CLI only
+          # enrich-root-session-id: needs descendant spans; SDK and CLI only
+  # END generated: transform/genai
   batch:
     # Stay well under the 10,000 spans/request trace endpoint limit.
     send_batch_size: 1000

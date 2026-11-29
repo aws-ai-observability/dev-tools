@@ -1,0 +1,441 @@
+{
+  "$defs": {
+    "ChildProviderDerivation": {
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "const": "child_provider",
+          "title": "From",
+          "type": "string"
+        }
+      },
+      "required": [
+        "from"
+      ],
+      "title": "ChildProviderDerivation",
+      "type": "object"
+    },
+    "Condition": {
+      "additionalProperties": false,
+      "properties": {
+        "attribute": {
+          "pattern": "^[a-z0-9_][a-z0-9_.\\-]*$",
+          "title": "Attribute",
+          "type": "string"
+        },
+        "equals": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "boolean"
+            }
+          ],
+          "title": "Equals"
+        }
+      },
+      "required": [
+        "attribute",
+        "equals"
+      ],
+      "title": "Condition",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "fixtures": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Fixtures",
+          "type": "array"
+        },
+        "tests": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tests",
+          "type": "array"
+        }
+      },
+      "title": "Evidence",
+      "type": "object"
+    },
+    "ProviderFixupRule": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "const": "provider_fixup",
+          "title": "Action",
+          "type": "string"
+        },
+        "applies_to": {
+          "items": {
+            "pattern": "^[a-z0-9][a-z0-9_.\\-]*@[0-9A-Za-z.\\-+]+(/[a-z0-9_]+)?$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Applies To",
+          "type": "array"
+        },
+        "derive": {
+          "items": {
+            "discriminator": {
+              "mapping": {
+                "child_provider": "#/$defs/ChildProviderDerivation",
+                "request_model": "#/$defs/RequestModelDerivation"
+              },
+              "propertyName": "from"
+            },
+            "oneOf": [
+              {
+                "$ref": "#/$defs/ChildProviderDerivation"
+              },
+              {
+                "$ref": "#/$defs/RequestModelDerivation"
+              }
+            ]
+          },
+          "title": "Derive",
+          "type": "array"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "evidence": {
+          "$ref": "#/$defs/Evidence"
+        },
+        "id": {
+          "pattern": "^[a-z0-9][a-z0-9\\-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "model_operations": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Model Operations",
+          "type": "array"
+        },
+        "when": {
+          "$ref": "#/$defs/Condition"
+        }
+      },
+      "required": [
+        "id",
+        "applies_to",
+        "evidence",
+        "action",
+        "when"
+      ],
+      "title": "ProviderFixupRule",
+      "type": "object"
+    },
+    "RemoveRule": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "const": "remove",
+          "title": "Action",
+          "type": "string"
+        },
+        "applies_to": {
+          "items": {
+            "pattern": "^[a-z0-9][a-z0-9_.\\-]*@[0-9A-Za-z.\\-+]+(/[a-z0-9_]+)?$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Applies To",
+          "type": "array"
+        },
+        "attributes": {
+          "items": {
+            "pattern": "^[a-z0-9_][a-z0-9_.\\-]*$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Attributes",
+          "type": "array"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "evidence": {
+          "$ref": "#/$defs/Evidence"
+        },
+        "id": {
+          "pattern": "^[a-z0-9][a-z0-9\\-]*$",
+          "title": "Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "applies_to",
+        "evidence",
+        "action",
+        "attributes"
+      ],
+      "title": "RemoveRule",
+      "type": "object"
+    },
+    "RenameRule": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "const": "rename",
+          "title": "Action",
+          "type": "string"
+        },
+        "applies_to": {
+          "items": {
+            "pattern": "^[a-z0-9][a-z0-9_.\\-]*@[0-9A-Za-z.\\-+]+(/[a-z0-9_]+)?$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Applies To",
+          "type": "array"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "evidence": {
+          "$ref": "#/$defs/Evidence"
+        },
+        "from": {
+          "pattern": "^[a-z0-9_][a-z0-9_.\\-]*$",
+          "title": "From",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^[a-z0-9][a-z0-9\\-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "on_conflict": {
+          "default": "keep_target",
+          "enum": [
+            "keep_target",
+            "keep_source"
+          ],
+          "title": "On Conflict",
+          "type": "string"
+        },
+        "to": {
+          "pattern": "^[a-z0-9_][a-z0-9_.\\-]*$",
+          "title": "To",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "applies_to",
+        "evidence",
+        "action",
+        "from",
+        "to"
+      ],
+      "title": "RenameRule",
+      "type": "object"
+    },
+    "RequestModelDerivation": {
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "const": "request_model",
+          "title": "From",
+          "type": "string"
+        },
+        "matches": {
+          "title": "Matches",
+          "type": "string"
+        },
+        "provider": {
+          "title": "Provider",
+          "type": "string"
+        }
+      },
+      "required": [
+        "from",
+        "matches",
+        "provider"
+      ],
+      "title": "RequestModelDerivation",
+      "type": "object"
+    },
+    "SourceSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "scope_name_prefixes": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Scope Name Prefixes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "scope_name_prefixes"
+      ],
+      "title": "SourceSpec",
+      "type": "object"
+    },
+    "UsageRollupRule": {
+      "additionalProperties": false,
+      "properties": {
+        "action": {
+          "const": "usage_rollup",
+          "title": "Action",
+          "type": "string"
+        },
+        "applies_to": {
+          "items": {
+            "pattern": "^[a-z0-9][a-z0-9_.\\-]*@[0-9A-Za-z.\\-+]+(/[a-z0-9_]+)?$",
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Applies To",
+          "type": "array"
+        },
+        "descendant": {
+          "$ref": "#/$defs/Condition"
+        },
+        "description": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Description"
+        },
+        "evidence": {
+          "$ref": "#/$defs/Evidence"
+        },
+        "id": {
+          "pattern": "^[a-z0-9][a-z0-9\\-]*$",
+          "title": "Id",
+          "type": "string"
+        },
+        "rollup_prefix": {
+          "default": "agentic_observability_aws.rollup.usage.",
+          "title": "Rollup Prefix",
+          "type": "string"
+        },
+        "span": {
+          "$ref": "#/$defs/Condition"
+        },
+        "usage_prefix": {
+          "default": "gen_ai.usage.",
+          "title": "Usage Prefix",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "applies_to",
+        "evidence",
+        "action",
+        "span",
+        "descendant"
+      ],
+      "title": "UsageRollupRule",
+      "type": "object"
+    }
+  },
+  "$id": "https://github.com/aws-ai-observability/dev-tools/specifications/telemetry-schemas/attribute-mapping.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "rules": {
+      "items": {
+        "discriminator": {
+          "mapping": {
+            "provider_fixup": "#/$defs/ProviderFixupRule",
+            "remove": "#/$defs/RemoveRule",
+            "rename": "#/$defs/RenameRule",
+            "usage_rollup": "#/$defs/UsageRollupRule"
+          },
+          "propertyName": "action"
+        },
+        "oneOf": [
+          {
+            "$ref": "#/$defs/RenameRule"
+          },
+          {
+            "$ref": "#/$defs/RemoveRule"
+          },
+          {
+            "$ref": "#/$defs/ProviderFixupRule"
+          },
+          {
+            "$ref": "#/$defs/UsageRollupRule"
+          }
+        ]
+      },
+      "title": "Rules",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "sources": {
+      "additionalProperties": {
+        "$ref": "#/$defs/SourceSpec"
+      },
+      "title": "Sources",
+      "type": "object"
+    },
+    "target": {
+      "pattern": "^[a-z0-9\\-]+@[0-9A-Za-z.\\-+]+$",
+      "title": "Target",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "target",
+    "sources",
+    "rules"
+  ],
+  "title": "agentic-observability-aws attribute mapping file",
+  "type": "object"
+}

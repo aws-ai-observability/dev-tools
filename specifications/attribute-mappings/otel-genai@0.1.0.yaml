@@ -1,8 +1,22 @@
 # Reconciliation rules: source telemetry -> semantic-conventions-genai v0.1.0.
+# Schema: specifications/telemetry-schemas/attribute-mapping.schema.json (ADR-0003).
 # Every rule cites the fixture that shows the source behaviour and the contract test pinning it
 # (packages/python/tests/test_fixture_contracts.py). Rules are idempotent.
+#
+# applies_to entries are `<source>@<verified version>[/<capture mode>]`. A rule runs on every span
+# whose instrumentation scope matches the source. When the scope reports a different version, the
+# rule still runs and the engine reports MAPPING-VERSION-UNVERIFIED (info) once per source version.
+# The capture-mode suffix records where the evidence came from; rules are written to be no-ops
+# when their trigger attributes are absent, so they are safe in every mode.
 schema_version: 1
 target: otel-genai@0.1.0
+
+sources:
+  strands-agents:
+    scope_name_prefixes: ["strands."]
+  opentelemetry-instrumentation-botocore:
+    scope_name_prefixes: ["opentelemetry.instrumentation.botocore"]
+
 rules:
   - id: rename-gen-ai-system
     applies_to: [strands-agents@1.68.0/default, opentelemetry-instrumentation-botocore@0.66b2]
@@ -19,11 +33,20 @@ rules:
       Strands sets gen_ai.provider.name to the framework name ("strands-agents"). v0.1.0 does not require
       the attribute on internal invoke_agent spans, and on chat spans it must name the model provider.
       Remove it on agent, cycle and tool spans. On chat spans, replace it when the provider can be
-      derived from the configured model (for example, the Strands BedrockModel -> aws.bedrock);
-      otherwise remove it and report finding GENAI-PROVIDER-UNKNOWN.
+      derived (first matching entry in `derive`); otherwise remove it and report finding
+      GENAI-PROVIDER-UNKNOWN.
     applies_to: [strands-agents@1.68.0]
     action: provider_fixup
     when: {attribute: gen_ai.provider.name, equals: strands-agents}
+    model_operations: [chat, text_completion, generate_content]
+    derive:
+      # A child span from model-client instrumentation (for example botocore under a Strands
+      # BedrockModel call) already names the real provider.
+      - from: child_provider
+      # Bedrock model IDs, inference-profile IDs and ARNs (RE2-compatible, reused in OTTL).
+      - from: request_model
+        matches: '^(arn:aws[a-z-]*:bedrock:|((us|eu|apac|global|jp|au|ca|us-gov)\.)?(amazon|anthropic|ai21|cohere|deepseek|meta|mistral|openai|qwen|stability|twelvelabs|writer|luma|google|minimax|moonshot|moonshotai|nvidia)\.)'
+        provider: aws.bedrock
     evidence:
       fixtures: [strands/1.68.0/gen_ai_latest_experimental/single_agent_tool.json]
       tests: [test_strands_provider_attribute_by_mode]
@@ -67,4 +90,7 @@ rules:
     applies_to: [strands-agents@1.68.0]
     action: usage_rollup
     span: {attribute: gen_ai.operation.name, equals: invoke_agent}
+    descendant: {attribute: gen_ai.operation.name, equals: chat}
+    usage_prefix: gen_ai.usage.
+    rollup_prefix: agentic_observability_aws.rollup.usage.
     evidence: {tests: [test_strands_agent_span_repeats_child_model_usage]}

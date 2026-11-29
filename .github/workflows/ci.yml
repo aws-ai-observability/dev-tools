@@ -22,11 +22,27 @@ jobs:
       - uses: astral-sh/setup-uv@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - run: uv sync --extra dev
+      - run: uv sync --extra dev --extra conformance
       - run: uv run ruff format --check .
       - run: uv run ruff check .
       - run: uv run mypy src
       - run: uv run pytest --cov=agentic_observability_aws
+      - name: Generated Collector OTTL is up to date
+        run: uv run agentic-observability-aws collector ottl --check ../../collector/config/cloudwatch-otlp.yaml
+
+  python-integration:
+    # Real OTel Weaver (v0.28.0) and Collector-contrib (0.166.0) containers; no AWS.
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/python
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - run: uv sync --extra dev --extra conformance
+      - run: AOA_INTEGRATION=1 uv run pytest -m integration
 
   typescript:
     runs-on: ubuntu-latest
