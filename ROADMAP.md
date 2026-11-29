@@ -30,13 +30,15 @@ pinned. ADRs 0001–0007. Monorepo scaffold and CI.
 OTLP JSON loader. Mapping engine for `otel-genai@0.1.0`. Cross-span and `omni` validation. Weaver
 conformance bridge. `telemetry validate | normalize | inspect`. In-process `SpanProcessor`. Redactor.
 `session.id` root enrichment. OTTL generation for Collector mode. Read-only `doctor`.
-Works entirely on local fixtures. Backlog V-01–V-15, all done; follow-ups V-16–V-19.
+Works entirely on local fixtures. Backlog V-01–V-15, all done.
 Start at the [quickstart](docs/quickstart.md).
 
-### v0.2: Bedrock gaps and AgentCore
-GenAI telemetry for ApplyGuardrail, Retrieve and RetrieveAndGenerate. Converse guardrail metadata.
-Versioned cost estimates. Error classification. AgentCore correlation checks. Failure taxonomy.
-Backlog B-01–B-05, A-01–A-02.
+### v0.2: Bedrock Guardrails, Knowledge Bases and AgentCore ✅ (released as 0.2.0, 2026-11-29)
+Guardrail and Knowledge Base attributes for ApplyGuardrail, Retrieve and RetrieveAndGenerate, and
+Converse guardrail metadata, via hooks chained onto botocore instrumentation. Versioned cost
+estimates from the AWS Price List. Error classification. AgentCore correlation checks and
+`doctor agentcore`. Failure taxonomy v1 with `telemetry diagnose`. Content-free tool-argument
+fingerprints (V-16). Backlog B-01–B-05, A-01–A-02, all done.
 
 ### v0.3: Export and interoperability
 CloudWatch OTLP reference deployments (Collector and in-process). Multi-backend routing (Langfuse,
