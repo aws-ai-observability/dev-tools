@@ -47,4 +47,27 @@ def available_mappings() -> list[str]:
     return sorted(p.stem for p in (specifications_dir() / "attribute-mappings").glob("*.yaml"))
 
 
+def reliability_model_path(name: str) -> Path:
+    """``failure-taxonomy@1`` → ``.../reliability-models/failure-taxonomy@1.yaml``."""
+    p = Path(name)
+    if p.suffix in (".yaml", ".yml") and p.exists():
+        return p
+    return specifications_dir() / "reliability-models" / f"{name}.yaml"
+
+
+def pricing_path(table: str) -> Path:
+    """``aws-bedrock@20261129014822`` → ``.../pricing/aws-bedrock@20261129014822.yaml``."""
+    p = Path(table)
+    if p.suffix in (".yaml", ".yml") and p.exists():
+        return p
+    return specifications_dir() / "pricing" / f"{table}.yaml"
+
+
+def available_price_tables() -> list[str]:
+    return sorted(p.stem for p in (specifications_dir() / "pricing").glob("aws-bedrock@*.yaml"))
+
+
 DEFAULT_MAPPING = "otel-genai@0.1.0"
+DEFAULT_PRICE_TABLE = "aws-bedrock@20261129014822"
+ERROR_CLASSES = "error-classes@1"
+FAILURE_TAXONOMY = "failure-taxonomy@1"
