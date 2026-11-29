@@ -11,7 +11,13 @@ from typing import Any
 
 from hatchling.builders.hooks.plugin.interface import BuildHookInterface
 
-SUBDIRS = ("attribute-mappings", "semantic-conventions", "telemetry-schemas")
+SUBDIRS = (
+    "attribute-mappings",
+    "pricing",
+    "reliability-models",
+    "semantic-conventions",
+    "telemetry-schemas",
+)
 
 
 class SpecificationsHook(BuildHookInterface):  # type: ignore[type-arg]
