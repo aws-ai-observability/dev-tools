@@ -136,5 +136,69 @@ def test_doctor_runs_offline(monkeypatch: pytest.MonkeyPatch) -> None:
     assert checks["content capture flags"]["status"] == "warn"
     assert checks["tracer provider"]["status"] == "info"
     assert code in (0, 1)
+    monkeypatch.setenv("AWS_REGION", "us-east-1")
     code, out, _ = run("doctor", "omni", "--offline")
-    assert "endpoint reachability" in out or "botocore not installed" in out
+    assert "xray.us-east-1.amazonaws.com" in out
+    assert "Transaction Search" in out
+
+
+# --- v0.2: diagnose, cost and classification flags ------------------------------------------------
+
+THROTTLED = str(FIXTURES / "botocore/0.66b2/converse_throttled.json")
+TOOL_ERROR = str(FIXTURES / "strands/1.68.0/default/tool_error.json")
+
+
+def test_diagnose_text_and_strict() -> None:
+    code, out, _ = run("telemetry", "diagnose", THROTTLED, TOOL_ERROR)
+    assert code == 0
+    assert "FAILED: infrastructure (high confidence)" in out
+    assert "RECOVERED: tool (high confidence)" in out
+    code, _, _ = run("telemetry", "diagnose", "--strict", THROTTLED)
+    assert code == 1
+    code, _, _ = run("telemetry", "diagnose", "--strict", TOOL_ERROR)
+    assert code == 0
+
+
+def test_diagnose_json_has_cost_notes() -> None:
+    code, out, _ = run("telemetry", "diagnose", CONVERSE, "--format", "json")
+    assert code == 0
+    doc = json.loads(out)
+    assert doc["price_table"] == "aws-bedrock@20261129014822"
+    assert doc["traces"][0]["diagnosis"] is None
+    assert doc["cost_notes"][0]["code"] == "COST-NOT-ESTIMATED"
+
+
+def test_diagnose_bad_price_table() -> None:
+    code, _, err = run("telemetry", "diagnose", CONVERSE, "--price-table", "nope@1")
+    assert code == 2 and "price table not found" in err
+
+
+def test_normalize_report_includes_diagnoses(tmp_path: Path) -> None:
+    rep = tmp_path / "report.json"
+    code, _, _ = run(
+        "telemetry", "normalize", THROTTLED, "-o", str(tmp_path / "o.json"), "--report", str(rep)
+    )
+    assert code == 0
+    doc = json.loads(rep.read_text())
+    assert doc["diagnoses"][0]["category"] == "infrastructure"
+    code, _, _ = run(
+        "telemetry",
+        "normalize",
+        THROTTLED,
+        "-o",
+        str(tmp_path / "p.json"),
+        "--no-classify",
+        "--no-cost",
+        "--region",
+        "us-west-2",
+    )
+    assert code == 0
+    out = (tmp_path / "p.json").read_text()
+    assert "error.class" not in out and "failure.category" not in out
+
+
+def test_doctor_agentcore_command(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("AGENT_OBSERVABILITY_ENABLED", raising=False)
+    monkeypatch.delenv("OTEL_RESOURCE_ATTRIBUTES", raising=False)
+    code, out, _ = run("doctor", "agentcore")
+    assert code == 0 and "AgentCore" in out
