@@ -24,11 +24,12 @@ Omni, Strands, botocore/Bedrock, AgentCore, semconv and Application Signals rese
 from Strands 1.68.0 and botocore 0.66b2 with contract tests. Competitor comparison. Convention target
 pinned. ADRs 0001–0007. Monorepo scaffold and CI.
 
-### v0.1: GenAI telemetry reconciliation, validation and redaction
+### v0.1: GenAI telemetry reconciliation, validation and redaction ✅ (implemented 2026-11-28, unreleased)
 OTLP JSON loader. Mapping engine for `otel-genai@0.1.0`. Cross-span and `omni` validation. Weaver
 conformance bridge. `telemetry validate | normalize | inspect`. In-process `SpanProcessor`. Redactor.
 `session.id` root enrichment. OTTL generation for Collector mode. Read-only `doctor`.
-Works entirely on local fixtures. Backlog V-01–V-15.
+Works entirely on local fixtures. Backlog V-01–V-15, all done; follow-ups V-16–V-19.
+Start at the [quickstart](docs/quickstart.md).
 
 ### v0.2: Bedrock gaps and AgentCore
 GenAI telemetry for ApplyGuardrail, Retrieve and RetrieveAndGenerate. Converse guardrail metadata.
