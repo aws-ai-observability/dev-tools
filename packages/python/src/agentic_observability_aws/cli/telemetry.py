@@ -205,6 +205,16 @@ def normalize_cmd(
     enrich: Annotated[
         bool, typer.Option(help="Copy session.id onto root spans that lack it.")
     ] = True,
+    classify: Annotated[
+        bool, typer.Option(help="Add error classes and failure categories (B-05, A-02).")
+    ] = True,
+    cost: Annotated[
+        bool, typer.Option(help="Add cost estimates to Bedrock model and guardrail spans (B-04).")
+    ] = True,
+    region: Annotated[
+        str | None,
+        typer.Option(help="Region for cost estimates when spans carry no cloud.region."),
+    ] = None,
     report: Annotated[
         Path | None, typer.Option(help="Write the change report (JSON) here.")
     ] = None,
