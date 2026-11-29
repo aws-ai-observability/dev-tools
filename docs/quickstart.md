@@ -9,7 +9,7 @@ cd packages/python && uv sync && cd ../..
 alias agentic-observability-aws="packages/python/.venv/bin/agentic-observability-aws"
 ```
 
-(Or `pip install agentic-observability-aws` once a v0.1 release is published.)
+(Or `pip install agentic-observability-aws`. Sections 4b and 5b cover the v0.2 features.)
 
 ## 1. Look at what Strands emits
 
