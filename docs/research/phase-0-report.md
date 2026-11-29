@@ -1,7 +1,7 @@
 # Phase 0 Research Report
 
 Date: 2026-11-27. Scope: what AWS, Strands and OpenTelemetry already provide for agentic-AI
-telemetry, where real gaps remain, and the decisions that follow.
+telemetry, where the toolkit adds value, and the decisions that follow.
 
 Evidence comes from three places:
 - **Fixtures**: spans captured from real Strands 1.68.0 and botocore instrumentation 0.66b2, using
