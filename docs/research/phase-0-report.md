@@ -155,7 +155,7 @@ Collector mode.
 
 ## 4. Competitor and upstream comparison
 
-Legend: ✅ covered · ◐ partial · ✗ absent.
+Legend: ✅ covered · ◐ partial · ✗ not offered.
 
 | Capability | Strands | botocore OTel | ADOT / AgentCore | Omni | OpenInference / Phoenix | Langfuse | OpenLLMetry | Datadog LLM Obs | Dynatrace GenAI Normalizer | Weaver | **Toolkit** |
 |---|---|---|---|---|---|---|---|---|---|---|---|
