@@ -59,11 +59,13 @@ to the file name. The strict validation now passes. `changes.json` lists every c
 no content values. Use `--content mask` to keep events with masked values, or `--no-redact` to
 reconcile names only.
 
-Validate **before** normalizing when you want behavioural findings such as
-`TOOL-REPEATED-IDENTICAL-CALL`: redaction removes the tool arguments it compares.
+Behavioural findings such as `TOOL-REPEATED-IDENTICAL-CALL` still work after redaction:
+`normalize` keeps a SHA-256 prefix of each tool call's arguments
+(`agentic_observability_aws.tool.call.fingerprint`), never the arguments themselves.
 
 ```bash
-agentic-observability-aws telemetry validate tests/fixtures/strands/1.68.0/default/tool_loop.json --min-severity warning
+agentic-observability-aws telemetry normalize tests/fixtures/strands/1.68.0/default/tool_loop.json -o loop.json
+agentic-observability-aws telemetry validate loop.json --min-severity warning
 ```
 
 ## 4. Do the same inside your application
