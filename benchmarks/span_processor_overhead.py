@@ -80,8 +80,18 @@ def main() -> None:
     spans = fixture_spans()
     configs: dict[str, PipelineConfig | None] = {
         "baseline (in-memory exporter)": None,
-        "normalize only": PipelineConfig(enrich_session=False, redaction=None),
-        "normalize + enrich + redact (default)": PipelineConfig(),
+        "normalize only": PipelineConfig(
+            enrich_session=False,
+            classify_errors=False,
+            failure_taxonomy=False,
+            fingerprint_tools=False,
+            cost=False,
+            redaction=None,
+        ),
+        "v0.1 default (normalize + enrich + redact)": PipelineConfig(
+            classify_errors=False, failure_taxonomy=False, fingerprint_tools=False, cost=False
+        ),
+        "v0.2 default (+ classify, fingerprint, cost)": PipelineConfig(),
     }
     per_span_ns(spans, PipelineConfig(), 20)  # warm-up: caches, regexes, imports
 
