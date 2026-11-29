@@ -19,9 +19,14 @@ Start with [ROADMAP.md](ROADMAP.md), [docs/backlog.md](docs/backlog.md) and the
 
 ```bash
 cd packages/python
-uv sync --extra dev
+uv sync --extra dev --extra conformance
 uv run ruff format . && uv run ruff check . && uv run mypy src && uv run pytest
+AOA_INTEGRATION=1 uv run pytest -m integration   # real Weaver + Collector in Docker
 ```
+
+Changing a mapping file? Regenerate the Collector config
+(`uv run agentic-observability-aws collector ottl --write ../../collector/config/cloudwatch-otlp.yaml`)
+and, if the loader models changed, `specifications/telemetry-schemas/attribute-mapping.schema.json`.
 
 Use [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, …) and
 update `CHANGELOG.md` under *Unreleased*.
