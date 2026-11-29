@@ -46,6 +46,7 @@ cd packages/python && uv sync && cd ../..
 A=packages/python/.venv/bin/agentic-observability-aws
 $A telemetry validate tests/fixtures/strands/1.68.0/default/multi_agent_graph.json --profile omni --now 2026-11-28T10:00:00Z
 $A telemetry normalize tests/fixtures/strands/1.68.0/default/multi_agent_graph.json -o normalized.json
+$A telemetry diagnose tests/fixtures/botocore/0.66b2/converse_throttled.json tests/fixtures/strands/1.68.0/default/tool_error.json
 ```
 
 In an application, after ADOT or Strands has set up telemetry:
