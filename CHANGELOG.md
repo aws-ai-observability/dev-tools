@@ -5,6 +5,35 @@ versioning: [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-11-29
+
+### Added (v0.2: Bedrock Guardrails, Knowledge Bases and AgentCore)
+- Bedrock hooks chained onto botocore instrumentation (`configure()`, `instrument_bedrock()`):
+  guardrail ID, version, source, action and policy units on `ApplyGuardrail` (B-01); knowledge-base
+  ID, `gen_ai.retrieval.top_k`, result count, top score and citation count on `Retrieve` and
+  `RetrieveAndGenerate` (B-02); guardrail ID, version and intervention on `Converse` and
+  `InvokeModel` (B-03). No request or response content is recorded.
+- Versioned Bedrock price table generated from the public AWS Price List
+  (`specifications/pricing/aws-bedrock@20261129014822.yaml`) and the
+  `agentic_observability_aws.cost.estimate_usd` / `.cost.price_table` attributes on Bedrock model
+  and guardrail spans (B-04).
+- Error classes (`error-classes@1`): throttling, timeout, access_denied, validation, service,
+  guardrail_blocked, other, as `agentic_observability_aws.error.class` (B-05).
+- AgentCore correlation checks in `telemetry validate` and `doctor agentcore` (A-01).
+- Failure taxonomy v1 (`failure-taxonomy@1`) with root-cause span, evidence, confidence and outcome;
+  root-span attributes and `telemetry diagnose` (A-02).
+- `Report.diagnoses` and `Report.trace_costs`; `Report` and `instrument_bedrock` exported from the
+  package root.
+
+### Changed
+- Tool-call arguments are fingerprinted before redaction (`agentic_observability_aws.tool.call.fingerprint`),
+  so `TOOL-REPEATED-IDENTICAL-CALL` works on normalized telemetry (V-16).
+- `telemetry normalize` adds error classes, failure categories and cost estimates by default
+  (`--no-classify`, `--no-cost`, `--region`).
+- Wheels and sdists also ship `specifications/pricing` and `specifications/reliability-models`.
+- `[dev]` extra includes boto3 and opentelemetry-instrumentation-botocore for the Stubber-based
+  hook tests.
+
 ## [0.1.0] - 2026-11-28
 
 ### Added (v0.1: GenAI telemetry reconciliation, validation and redaction)
