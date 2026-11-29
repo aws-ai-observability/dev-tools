@@ -93,8 +93,9 @@ result = aoa.configure()               # default redaction policy (ADR-0004)
 print(result.wrapped, result.not_wrapped)
 ```
 
-`result.not_wrapped` lists span processors the toolkit cannot see into. Spans those processors
-export are **not** processed. Check it at start-up, or run `doctor` inside the application:
+`result.not_wrapped` lists span processors with custom exporters. Wrap those exporters in
+`aoa.ReconcilingSpanExporter` to process their spans too. Check it at start-up, or run `doctor`
+inside the application:
 
 ```python
 from agentic_observability_aws.diagnostics import doctor
