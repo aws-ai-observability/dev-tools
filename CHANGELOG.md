@@ -5,6 +5,8 @@ versioning: [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-11-28
+
 ### Added (v0.1: GenAI telemetry reconciliation, validation and redaction)
 - OTLP/JSON loader and writer, and the internal span model (V-01). JSON Lines input is merged.
 - Mapping-file models, loader and generated JSON Schema

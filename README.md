@@ -1,6 +1,7 @@
 # agentic-observability-aws
 
-> Release line 0.0.x: research, architecture, fixtures and scaffold are complete. v0.1 is the current milestone ([ROADMAP](ROADMAP.md)).
+> v0.1 (reconciliation, validation, redaction) is released as [`0.1.0` on PyPI](https://pypi.org/project/agentic-observability-aws/): `pip install agentic-observability-aws`.
+> Start with the [quickstart](docs/quickstart.md), which runs entirely on captured fixtures. See the [ROADMAP](ROADMAP.md).
 
 An open-source, AWS-first, OpenTelemetry-native toolkit for the telemetry of production AI and
 agentic AI systems built on Amazon Bedrock, Amazon Bedrock AgentCore and the Strands Agents SDK,
