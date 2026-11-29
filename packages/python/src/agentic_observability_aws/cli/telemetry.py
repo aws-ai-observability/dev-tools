@@ -1,4 +1,4 @@
-"""``telemetry validate | normalize | inspect`` (backlog V-08)."""
+"""``telemetry validate | normalize | inspect | diagnose`` (backlog V-08, B-04, B-05, A-02)."""
 
 from __future__ import annotations
 
@@ -226,10 +226,14 @@ def normalize_cmd(
             PipelineConfig(
                 mapping=mapping,
                 enrich_session=enrich,
+                classify_errors=classify,
+                failure_taxonomy=classify,
+                cost=cost,
+                default_region=region,
                 redaction=RedactionPolicy(content=content.value) if redact else None,
             )
         )
-    except MappingError as e:
+    except (MappingError, PricingError) as e:
         _err(f"error: {e}")
         raise typer.Exit(EXIT_INPUT) from e
     rep = Report()
@@ -363,3 +367,78 @@ def inspect_cmd(
         for line in _tree(spans):
             typer.echo(line)
         typer.echo("")
+
+
+@app.command("diagnose")
+def diagnose_cmd(
+    files: Annotated[list[Path], typer.Argument(help="OTLP/JSON trace files ('-' for stdin).")],
+    region: Annotated[
+        str | None,
+        typer.Option(help="Region for cost estimates when spans carry no cloud.region."),
+    ] = None,
+    price_table: Annotated[
+        str, typer.Option(help="Price table name or path.")
+    ] = DEFAULT_PRICE_TABLE,
+    fmt: Annotated[Format, typer.Option("--format", help="Output format.")] = Format.text,
+    strict: Annotated[
+        bool, typer.Option("--strict", help="Exit 1 if any trace failed (outcome 'failed').")
+    ] = False,
+) -> None:
+    """Classify failing traces (failure taxonomy v1) and total Bedrock cost estimates per trace."""
+    batch = _load(files)
+    try:
+        pipeline = Pipeline(
+            PipelineConfig(default_region=region, price_table=price_table, redaction=None)
+        )
+    except PricingError as e:
+        _err(f"error: {e}")
+        raise typer.Exit(EXIT_INPUT) from e
+    rep = Report()
+    pipeline.process_batch(batch, rep)
+    by_trace = {d.trace_id: d for d in rep.diagnoses}
+    rows: list[dict[str, Any]] = []
+    for trace_id, spans in batch.traces().items():
+        d = by_trace.get(trace_id)
+        cost = rep.trace_costs.get(trace_id)
+        rows.append(
+            {
+                "trace_id": trace_id,
+                "spans": len(spans),
+                "cost_estimate_usd": float(cost) if cost is not None else None,
+                "diagnosis": d.to_dict() if d else None,
+            }
+        )
+    notes = [f.to_dict() for f in rep.findings if f.code == "COST-NOT-ESTIMATED"]
+    if fmt is Format.json:
+        typer.echo(
+            json.dumps(
+                {
+                    "price_table": pipeline.costs.table.id if pipeline.costs else None,
+                    "traces": rows,
+                    "cost_notes": notes,
+                },
+                indent=2,
+            )
+        )
+    else:
+        for row in rows:
+            usd = row["cost_estimate_usd"]
+            cost_text = f"${usd:.6f} (estimate)" if usd is not None else "no cost estimate"
+            typer.echo(f"trace {row['trace_id']}  {row['spans']} span(s)  {cost_text}")
+            d = row["diagnosis"]
+            if d is None:
+                typer.echo("  no failure")
+            else:
+                ec = f", error class {d['error_class']}" if d["error_class"] else ""
+                typer.echo(
+                    f"  {d['outcome'].upper()}: {d['category']} ({d['confidence']} confidence)"
+                    f" at {d['span_name']} ({d['span_id']}){ec}"
+                )
+                for ev in d["evidence"]:
+                    mark = "" if ev["explicit"] else " (indirect)"
+                    typer.echo(f"    - {ev['category']}: {ev['signal']} [{ev['span_name']}]{mark}")
+            typer.echo("")
+        for n in notes:
+            typer.echo(f"note: {n['message']}")
+    if strict and any((r["diagnosis"] or {}).get("outcome") == "failed" for r in rows):
+        raise typer.Exit(EXIT_FINDINGS)
