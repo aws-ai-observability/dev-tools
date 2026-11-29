@@ -16,7 +16,7 @@ Evidence comes from three places:
 
 | # | Decision | Basis |
 |---|---|---|
-| D1 | **v0.1 = GenAI telemetry reconciliation, cross-span validation and fail-closed redaction.** | §3 gaps |
+| D1 | **v0.1 = GenAI telemetry reconciliation, cross-span validation and fail-closed redaction.** | §3 |
 | D2 | Target **semantic-conventions-genai v0.1.0** on core semconv **v1.45.0**. | §2.5 |
 | D3 | **Per-span conformance is delegated to OTel Weaver `live-check`** (v0.28.0). The toolkit implements cross-span, source-specific and AWS-limit rules only. | §4 |
 | D4 | No Omni exporter. Use the CloudWatch OTLP endpoints, plus an `omni` validation profile. | §2.1, [ADR-0005](../adr/0005-omni-via-cloudwatch-otlp.md) |
