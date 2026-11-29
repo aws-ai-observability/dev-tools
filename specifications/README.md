@@ -8,6 +8,7 @@ Collector OTTL (ADR-0003).
 | `semantic-conventions/` | The targeted convention versions ([target.yaml](semantic-conventions/target.yaml)) |
 | `attribute-mappings/` | `source@version-range → profile@convention-version` mapping files; each must cite a fixture |
 | `telemetry-schemas/` | JSON Schemas for mapping files and validation profiles |
-| `reliability-models/` | Failure taxonomy and SLI definitions (v0.2, v0.6) |
+| `reliability-models/` | Error classes and failure taxonomy (v0.2), SLI definitions (v0.6) |
+| `pricing/` | Versioned Bedrock price tables generated from the AWS Price List ([README](pricing/README.md)) |
 
 Every mapping rule cites a fixture in `tests/fixtures/` and the contract test that pins it.
