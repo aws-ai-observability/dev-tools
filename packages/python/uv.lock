@@ -12,7 +12,7 @@ resolution-markers = [
 
 [[package]]
 name = "agentic-observability-aws"
-version = "0.1.0"
+version = "0.2.0"
 source = { editable = "." }
 dependencies = [
     { name = "opentelemetry-api" },
@@ -43,7 +43,9 @@ conformance = [
     { name = "opentelemetry-exporter-otlp-proto-grpc" },
 ]
 dev = [
+    { name = "boto3" },
     { name = "mypy" },
+    { name = "opentelemetry-instrumentation-botocore" },
     { name = "pytest" },
     { name = "pytest-cov" },
     { name = "ruff" },
@@ -64,12 +66,14 @@ requires-dist = [
     { name = "agentic-observability-aws", extras = ["strands", "bedrock", "agentcore", "openinference", "otlp"], marker = "extra == 'all'" },
     { name = "aws-opentelemetry-distro", marker = "extra == 'agentcore'" },
     { name = "boto3", marker = "extra == 'bedrock'", specifier = ">=1.35" },
+    { name = "boto3", marker = "extra == 'dev'", specifier = ">=1.35" },
     { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.11" },
     { name = "openinference-instrumentation-strands-agents", marker = "extra == 'openinference'" },
     { name = "opentelemetry-api", specifier = ">=1.30" },
     { name = "opentelemetry-exporter-otlp-proto-grpc", marker = "extra == 'conformance'", specifier = ">=1.30" },
     { name = "opentelemetry-exporter-otlp-proto-http", marker = "extra == 'otlp'", specifier = ">=1.30" },
     { name = "opentelemetry-instrumentation-botocore", marker = "extra == 'bedrock'", specifier = ">=0.66b2" },
+    { name = "opentelemetry-instrumentation-botocore", marker = "extra == 'dev'", specifier = ">=0.66b2" },
     { name = "opentelemetry-sdk", specifier = ">=1.30" },
     { name = "pydantic", specifier = ">=2.7" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8" },
