@@ -10,7 +10,9 @@ Reference configs for Collector mode: centralized processing without the SDK in 
   `specifications/attribute-mappings/otel-genai@0.1.0.yaml`: regenerate it with
   `agentic-observability-aws collector ottl --write collector/config/cloudwatch-otlp.yaml`
   (CI fails when it is stale). Usage rollup, child-span provider derivation, root `session.id`
-  enrichment and event/stack-trace redaction need other spans or the redactor, so they run in the
-  SDK and CLI only.
+  enrichment, event/stack-trace redaction, error classes, failure categories, tool-argument
+  fingerprints and cost estimates work across spans and data files, and run in the SDK and CLI.
+  The Bedrock Guardrail / Knowledge Base attributes are added at instrumentation time, in the
+  application.
 - `builder-config.yaml`: ocb manifest with upstream components only, pinned to Collector v0.166.0.
 - `Dockerfile`: distroless image around the ocb-built binary.
