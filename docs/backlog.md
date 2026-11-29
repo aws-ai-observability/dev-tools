@@ -5,7 +5,7 @@ touching telemetry shape ships with a fixture contract test.
 
 ## v0.1: GenAI telemetry reconciliation, validation and redaction
 
-Status 2026-11-28: all items implemented (✅). Follow-ups found while building are listed below the table.
+Status 2026-11-28: all items implemented (✅). Enhancements planned while building are listed below the table.
 
 | ID | Item | Depends on |
 |---|---|---|
