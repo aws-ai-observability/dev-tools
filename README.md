@@ -101,7 +101,7 @@ npm test
 
 ## Design principles
 
-1. Don't duplicate native AWS or OpenTelemetry functionality. Verify a gap before building ([ADR-0001](docs/adr/0001-extend-not-replace.md)).
+1. Don't duplicate native AWS or OpenTelemetry functionality. Verify the need before building ([ADR-0001](docs/adr/0001-extend-not-replace.md)).
 2. Never install a competing tracer provider ([ADR-0002](docs/adr/0002-attach-to-existing-tracer-provider.md)).
 3. Mappings are versioned data backed by captured fixtures ([ADR-0003](docs/adr/0003-versioned-convention-mappings.md)).
 4. Redaction covers attributes, events and stack traces, and fails closed ([ADR-0004](docs/adr/0004-privacy-fail-closed.md)).
