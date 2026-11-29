@@ -28,7 +28,7 @@ def main(
     ctx: typer.Context,
     as_json: Annotated[bool, typer.Option("--json", help="JSON output.")] = False,
 ) -> None:
-    """Provider, exporter endpoint and protocol, content capture, credential resolution."""
+    """Provider, Bedrock hooks, exporter, content capture, credentials, AgentCore settings."""
     if ctx.invoked_subcommand is not None:
         return
     checks = doctor.run(os.environ)
@@ -46,6 +46,17 @@ def omni(
 ) -> None:
     """CloudWatch OTLP endpoint, SigV4 credentials, protocol, Transaction Search status."""
     checks = doctor.check_omni(os.environ, offline=offline)
+    _print(checks, as_json)
+    if doctor.worst(checks) == doctor.FAIL:
+        raise typer.Exit(1)
+
+
+@app.command("agentcore")
+def agentcore(
+    as_json: Annotated[bool, typer.Option("--json", help="JSON output.")] = False,
+) -> None:
+    """AgentCore Observability settings: ADOT distro, log group, service name. No AWS calls."""
+    checks = doctor.check_agentcore(os.environ)
     _print(checks, as_json)
     if doctor.worst(checks) == doctor.FAIL:
         raise typer.Exit(1)
