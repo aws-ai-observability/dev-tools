@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "agentic-observability-aws"
-version = "0.2.0"
+version = "0.3.0"
 description = "AWS-first, OpenTelemetry-native telemetry reconciliation, validation and reliability toolkit for agentic AI."
 readme = "README.md"
 license = "MIT"
