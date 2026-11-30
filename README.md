@@ -20,6 +20,10 @@ It **extends** the telemetry those services and frameworks already emit. It does
   failing closed.
 - **Bedrock Guardrails and Knowledge Bases**: guardrail and knowledge-base telemetry for ApplyGuardrail,
   Retrieve and RetrieveAndGenerate, plus cost estimates for Bedrock calls.
+- **Export and route**: send to CloudWatch in-process (SigV4 or X-Ray API key) or through generated
+  Collector configs that fan out to CloudWatch, Langfuse, Datadog, Tempo and Jaeger, with content
+  removed before every exporter.
+- **Python and TypeScript**: both SDKs run the same versioned mapping files.
 - **Agent reliability**: behavioural rules, chaos-experiment analysis, and agent-outcome SLIs that feed
   CloudWatch Application Signals SLOs.
 
@@ -65,17 +69,21 @@ aoa.configure()  # wraps the existing provider's exporters: reconcile, enrich, c
 | `telemetry diagnose` | Failure category, root-cause span, evidence and confidence per failing trace ([taxonomy](specifications/reliability-models/failure-taxonomy@1.yaml)); Bedrock cost estimate per trace ([price tables](specifications/pricing/README.md)) |
 | `telemetry inspect` | Span tree with GenAI attributes and model-span token totals |
 | `collector ottl` | Generates the Collector `transform` block from the same mapping file |
+| `collector config` | Generates complete Collector configs for `cloudwatch`, `langfuse`, `datadog`, `tempo` and `jaeger`, with content redaction ([configs](collector/config), [routing example](examples/collector-routing/README.md)) |
+| `telemetry send` | Replays OTLP/JSON files to a Collector or backend over OTLP/HTTP, normalized and redacted by default |
+| `cloudwatch_span_exporter()` | OTLP/HTTP exporter for the CloudWatch traces endpoint, SigV4 or X-Ray API key ([example](examples/cloudwatch/README.md)) |
 | `doctor`, `doctor omni`, `doctor agentcore` | Read-only checks: provider, Bedrock hooks, exporter endpoint and protocol, credentials, Transaction Search, AgentCore settings |
 | `configure()` / `ReconcilingSpanExporter` | The same pipeline in-process, on the export path ([benchmark](benchmarks/README.md)), plus Guardrail / Knowledge Base attributes on botocore spans |
+| TypeScript `configure()` / `reconcilingSpanProcessor()` | Reconciliation, session enrichment, fingerprints and redaction for OpenTelemetry JS ([README](packages/typescript/README.md)) |
 
 ## Repository layout
 
 ```text
 packages/python/       Python SDK + CLI (agentic_observability_aws)
-packages/typescript/   TypeScript SDK (v0.3 milestone)
+packages/typescript/   TypeScript SDK (npm: agentic-observability-aws)
 collector/             Reference OpenTelemetry Collector configs and builder manifest
 specifications/        Versioned convention mappings, schemas and reliability models (data, not code)
-tests/                 Captured telemetry fixtures, integration and compatibility tests
+tests/                 Captured telemetry fixtures, golden outputs shared by both SDKs
 examples/              Runnable examples (fixture-based first)
 benchmarks/            Overhead benchmarks
 docs/                  Research, ADRs, backlog, user docs
@@ -96,8 +104,9 @@ uv run agentic-observability-aws --version
 
 ```bash
 cd packages/typescript
-npm install
-npm test
+npm ci
+npm test                               # includes parity with the Python goldens
+npm run build
 ```
 
 ## Design principles
@@ -107,8 +116,9 @@ npm test
 3. Mappings are versioned data backed by captured fixtures ([ADR-0003](docs/adr/0003-versioned-convention-mappings.md)).
 4. Redaction covers attributes, events and stack traces, and fails closed ([ADR-0004](docs/adr/0004-privacy-fail-closed.md)).
 5. Feed native AWS services (Omni, Application Signals SLOs) rather than rebuilding them ([ADR-0005](docs/adr/0005-omni-via-cloudwatch-otlp.md), [ADR-0006](docs/adr/0006-slos-via-application-signals.md)).
-6. No AWS resources, costs or package publishing without explicit approval.
-7. No claims of novelty or performance without evidence.
+6. Route through generated Collector configs, and keep both SDKs on the same mapping files ([ADR-0008](docs/adr/0008-collector-routing-and-shared-mappings.md)).
+7. No AWS resources, costs or package publishing without explicit approval.
+8. No claims of novelty or performance without evidence.
 
 ## Contributing and security
 
