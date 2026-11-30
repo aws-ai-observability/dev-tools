@@ -1,4 +1,4 @@
-"""``telemetry validate | normalize | inspect | diagnose`` (backlog V-08, B-04, B-05, A-02)."""
+"""``telemetry validate | normalize | inspect | diagnose | send`` (V-08, B-04, B-05, A-02, E-05)."""
 
 from __future__ import annotations
 
@@ -16,6 +16,7 @@ from agentic_observability_aws.core import otlp_json
 from agentic_observability_aws.core.findings import Finding, Severity, summarize
 from agentic_observability_aws.core.model import Span, TraceBatch
 from agentic_observability_aws.core.specs import DEFAULT_MAPPING, DEFAULT_PRICE_TABLE
+from agentic_observability_aws.exporters import otlp_http
 from agentic_observability_aws.integrations.bedrock.pricing import PricingError
 from agentic_observability_aws.processors.normalizer.engine import Report
 from agentic_observability_aws.processors.normalizer.mapping import MappingError
@@ -25,7 +26,7 @@ from agentic_observability_aws.processors.validator.runner import ValidationOpti
 from agentic_observability_aws.processors.validator.weaver import WeaverOptions, WeaverUnavailable
 
 app = typer.Typer(
-    help="Validate, normalize and inspect OTLP/JSON trace files.", no_args_is_help=True
+    help="Validate, normalize, inspect and send OTLP/JSON trace files.", no_args_is_help=True
 )
 
 EXIT_FINDINGS = 1
@@ -442,3 +443,73 @@ def diagnose_cmd(
             typer.echo(f"note: {n['message']}")
     if strict and any((r["diagnosis"] or {}).get("outcome") == "failed" for r in rows):
         raise typer.Exit(EXIT_FINDINGS)
+
+
+@app.command("send")
+def send_cmd(
+    files: Annotated[list[Path], typer.Argument(help="OTLP/JSON trace files ('-' for stdin).")],
+    endpoint: Annotated[
+        str,
+        typer.Option(help="OTLP/HTTP endpoint; /v1/traces is appended unless present."),
+    ] = "http://localhost:4318",
+    header: Annotated[
+        list[str] | None,
+        typer.Option("--header", "-H", help="Request header as 'Name=value'; repeatable."),
+    ] = None,
+    raw: Annotated[
+        bool,
+        typer.Option(
+            "--raw", help="Send the files unchanged: no normalization, enrichment or redaction."
+        ),
+    ] = False,
+    mapping: Annotated[
+        str, typer.Option(help="Mapping profile name or path to a mapping file.")
+    ] = DEFAULT_MAPPING,
+    content: Annotated[
+        Content, typer.Option(help="Content attributes and events: remove (default), mask, keep.")
+    ] = Content.remove,
+    retime: Annotated[
+        bool,
+        typer.Option("--retime", help="Shift timestamps so the latest span in each file ends now."),
+    ] = False,
+    timeout: Annotated[float, typer.Option(help="Seconds to wait for each request.")] = 10.0,
+) -> None:
+    """Send trace files to a Collector or backend over OTLP/HTTP (JSON encoding).
+
+    By default each file goes through the same pipeline as `normalize` first, so what leaves is
+    reconciled and redacted (ADR-0004).
+    """
+    headers: dict[str, str] = {}
+    for h in header or []:
+        name, sep, value = h.partition("=")
+        if not sep or not name.strip():
+            _err(f"error: --header must be 'Name=value': {h!r}")
+            raise typer.Exit(EXIT_INPUT)
+        headers[name.strip()] = value
+    try:
+        url = otlp_http.traces_url(endpoint)
+        pipeline = (
+            None
+            if raw
+            else Pipeline(
+                PipelineConfig(mapping=mapping, redaction=RedactionPolicy(content=content.value))
+            )
+        )
+    except (otlp_http.SendError, MappingError, PricingError) as e:
+        _err(f"error: {e}")
+        raise typer.Exit(EXIT_INPUT) from e
+    total = 0
+    for f in files:
+        batch = _load([f])
+        if pipeline is not None:
+            pipeline.process_batch(batch)
+        if retime:
+            otlp_http.retime(batch)
+        try:
+            result = otlp_http.send(batch, url, headers=headers, timeout=timeout)
+        except otlp_http.SendError as e:
+            _err(f"error: {f}: {e}")
+            raise typer.Exit(EXIT_FINDINGS) from e
+        total += result.spans
+        _err(f"{f}: {result.spans} span(s) -> {result.endpoint} (HTTP {result.status})")
+    _err(f"sent {total} span(s) from {len(files)} file(s){' unchanged' if raw else ''}")
