@@ -1,0 +1,693 @@
+{
+ "changes": [
+  {
+   "action": "remove",
+   "detail": {
+    "attribute": "gen_ai.provider.name",
+    "value": "strands-agents"
+   },
+   "rule": "drop-framework-as-provider",
+   "span_id": "7e84922dfaebe91a",
+   "span_name": "chat",
+   "trace_id": "4e639ce696fe3e5a8fdaab37348ad801"
+  },
+  {
+   "action": "rename",
+   "detail": {
+    "conflict": "keep_target",
+    "from": "gen_ai.usage.prompt_tokens",
+    "to": "gen_ai.usage.input_tokens"
+   },
+   "rule": "rename-prompt-tokens",
+   "span_id": "7e84922dfaebe91a",
+   "span_name": "chat",
+   "trace_id": "4e639ce696fe3e5a8fdaab37348ad801"
+  },
+  {
+   "action": "rename",
+   "detail": {
+    "conflict": "keep_target",
+    "from": "gen_ai.usage.completion_tokens",
+    "to": "gen_ai.usage.output_tokens"
+   },
+   "rule": "rename-completion-tokens",
+   "span_id": "7e84922dfaebe91a",
+   "span_name": "chat",
+   "trace_id": "4e639ce696fe3e5a8fdaab37348ad801"
+  },
+  {
+   "action": "redact",
+   "detail": {
+    "events_removed": 3
+   },
+   "rule": "redact",
+   "span_id": "7e84922dfaebe91a",
+   "span_name": "chat",
+   "trace_id": "4e639ce696fe3e5a8fdaab37348ad801"
+  },
+  {
+   "action": "remove",
+   "detail": {
+    "attribute": "gen_ai.provider.name",
+    "value": "strands-agents"
+   },
+   "rule": "drop-framework-as-provider",
+   "span_id": "6cc02e315dc78513",
+   "span_name": "execute_tool lookup_order_status",
+   "trace_id": "4e639ce696fe3e5a8fdaab37348ad801"
+  },
+  {
+   "action": "set",
+   "detail": {
+    "attribute": "agentic_observability_aws.tool.call.fingerprint"
+   },
+   "rule": "fingerprint-tool-arguments",
+   "span_id": "6cc02e315dc78513",
+   "span_name": "execute_tool lookup_order_status",
+   "trace_id": "4e639ce696fe3e5a8fdaab37348ad801"
+  },
+  {
+   "action": "redact",
+   "detail": {
+    "attributes_removed": 2,
+    "events_removed": 2
+   },
+   "rule": "redact",
+   "span_id": "6cc02e315dc78513",
+   "span_name": "execute_tool lookup_order_status",
+   "trace_id": "4e639ce696fe3e5a8fdaab37348ad801"
+  },
+  {
+   "action": "remove",
+   "detail": {
+    "attribute": "gen_ai.provider.name",
+    "value": "strands-agents"
+   },
+   "rule": "drop-framework-as-provider",
+   "span_id": "f506dff803cd2609",
+   "span_name": "execute_event_loop_cycle",
+   "trace_id": "4e639ce696fe3e5a8fdaab37348ad801"
+  },
+  {
+   "action": "redact",
+   "detail": {
+    "events_removed": 2
+   },
+   "rule": "redact",
+   "span_id": "f506dff803cd2609",
+   "span_name": "execute_event_loop_cycle",
+   "trace_id": "4e639ce696fe3e5a8fdaab37348ad801"
+  },
+  {
+   "action": "remove",
+   "detail": {
+    "attribute": "gen_ai.provider.name",
+    "value": "strands-agents"
+   },
+   "rule": "drop-framework-as-provider",
+   "span_id": "a08bf3f755a75dd1",
+   "span_name": "chat",
+   "trace_id": "4e639ce696fe3e5a8fdaab37348ad801"
+  },
+  {
+   "action": "rename",
+   "detail": {
+    "conflict": "keep_target",
+    "from": "gen_ai.usage.prompt_tokens",
+    "to": "gen_ai.usage.input_tokens"
+   },
+   "rule": "rename-prompt-tokens",
+   "span_id": "a08bf3f755a75dd1",
+   "span_name": "chat",
+   "trace_id": "4e639ce696fe3e5a8fdaab37348ad801"
+  },
+  {
+   "action": "rename",
+   "detail": {
+    "conflict": "keep_target",
+    "from": "gen_ai.usage.completion_tokens",
+    "to": "gen_ai.usage.output_tokens"
+   },
+   "rule": "rename-completion-tokens",
+   "span_id": "a08bf3f755a75dd1",
+   "span_name": "chat",
+   "trace_id": "4e639ce696fe3e5a8fdaab37348ad801"
+  },
+  {
+   "action": "redact",
+   "detail": {
+    "events_removed": 3
+   },
+   "rule": "redact",
+   "span_id": "a08bf3f755a75dd1",
+   "span_name": "chat",
+   "trace_id": "4e639ce696fe3e5a8fdaab37348ad801"
+  },
+  {
+   "action": "remove",
+   "detail": {
+    "attribute": "gen_ai.provider.name",
+    "value": "strands-agents"
+   },
+   "rule": "drop-framework-as-provider",
+   "span_id": "d6caf5010211c974",
+   "span_name": "execute_event_loop_cycle",
+   "trace_id": "4e639ce696fe3e5a8fdaab37348ad801"
+  },
+  {
+   "action": "redact",
+   "detail": {
+    "events_removed": 1
+   },
+   "rule": "redact",
+   "span_id": "d6caf5010211c974",
+   "span_name": "execute_event_loop_cycle",
+   "trace_id": "4e639ce696fe3e5a8fdaab37348ad801"
+  },
+  {
+   "action": "remove",
+   "detail": {
+    "attribute": "gen_ai.provider.name",
+    "value": "strands-agents"
+   },
+   "rule": "drop-framework-as-provider",
+   "span_id": "ea7bea29545dc751",
+   "span_name": "invoke_agent support_agent",
+   "trace_id": "4e639ce696fe3e5a8fdaab37348ad801"
+  },
+  {
+   "action": "rename",
+   "detail": {
+    "conflict": "keep_target",
+    "from": "gen_ai.usage.prompt_tokens",
+    "to": "gen_ai.usage.input_tokens"
+   },
+   "rule": "rename-prompt-tokens",
+   "span_id": "ea7bea29545dc751",
+   "span_name": "invoke_agent support_agent",
+   "trace_id": "4e639ce696fe3e5a8fdaab37348ad801"
+  },
+  {
+   "action": "rename",
+   "detail": {
+    "conflict": "keep_target",
+    "from": "gen_ai.usage.completion_tokens",
+    "to": "gen_ai.usage.output_tokens"
+   },
+   "rule": "rename-completion-tokens",
+   "span_id": "ea7bea29545dc751",
+   "span_name": "invoke_agent support_agent",
+   "trace_id": "4e639ce696fe3e5a8fdaab37348ad801"
+  },
+  {
+   "action": "rename",
+   "detail": {
+    "from": "gen_ai.usage.cache_creation.input_tokens",
+    "to": "gen_ai.usage.cache_write.input_tokens"
+   },
+   "rule": "rename-cache-creation",
+   "span_id": "ea7bea29545dc751",
+   "span_name": "invoke_agent support_agent",
+   "trace_id": "4e639ce696fe3e5a8fdaab37348ad801"
+  },
+  {
+   "action": "usage_rollup",
+   "detail": {
+    "attributes": [
+     "gen_ai.usage.input_tokens",
+     "gen_ai.usage.output_tokens",
+     "gen_ai.usage.total_tokens",
+     "gen_ai.usage.cache_read.input_tokens",
+     "gen_ai.usage.cache_write.input_tokens"
+    ]
+   },
+   "rule": "agent-span-usage-not-additive",
+   "span_id": "ea7bea29545dc751",
+   "span_name": "invoke_agent support_agent",
+   "trace_id": "4e639ce696fe3e5a8fdaab37348ad801"
+  },
+  {
+   "action": "redact",
+   "detail": {
+    "attributes_removed": 1,
+    "events_removed": 2
+   },
+   "rule": "redact",
+   "span_id": "ea7bea29545dc751",
+   "span_name": "invoke_agent support_agent",
+   "trace_id": "4e639ce696fe3e5a8fdaab37348ad801"
+  }
+ ],
+ "config": {
+  "enrich_session": true,
+  "fingerprint_tools": true,
+  "mapping": "otel-genai@0.1.0",
+  "normalize": true,
+  "redaction": "default"
+ },
+ "fixture": "strands/1.68.0/gen_ai_latest_experimental/single_agent_tool.json",
+ "output": {
+  "resourceSpans": [
+   {
+    "resource": {
+     "attributes": [
+      {
+       "key": "telemetry.sdk.language",
+       "value": {
+        "stringValue": "python"
+       }
+      },
+      {
+       "key": "telemetry.sdk.name",
+       "value": {
+        "stringValue": "opentelemetry"
+       }
+      },
+      {
+       "key": "telemetry.sdk.version",
+       "value": {
+        "stringValue": "1.45.2"
+       }
+      },
+      {
+       "key": "service.instance.id",
+       "value": {
+        "stringValue": "3d3f4604-5547-4160-adaf-1815342a256e"
+       }
+      },
+      {
+       "key": "service.name",
+       "value": {
+        "stringValue": "fixture-agent"
+       }
+      }
+     ]
+    },
+    "scopeSpans": [
+     {
+      "scope": {
+       "name": "strands.telemetry.tracer"
+      },
+      "spans": [
+       {
+        "attributes": [
+         {
+          "key": "gen_ai.event.start_time",
+          "value": {
+           "stringValue": "2026-11-28T05:24:09.592620+00:00"
+          }
+         },
+         {
+          "key": "gen_ai.operation.name",
+          "value": {
+           "stringValue": "chat"
+          }
+         },
+         {
+          "key": "session.id",
+          "value": {
+           "stringValue": "synthetic-session-0001"
+          }
+         },
+         {
+          "key": "gen_ai.request.model",
+          "value": {
+           "stringValue": "scripted.fixture-model-v1"
+          }
+         },
+         {
+          "key": "gen_ai.event.end_time",
+          "value": {
+           "stringValue": "2026-11-28T05:24:09.592801+00:00"
+          }
+         },
+         {
+          "key": "gen_ai.usage.input_tokens",
+          "value": {
+           "intValue": "210"
+          }
+         },
+         {
+          "key": "gen_ai.usage.output_tokens",
+          "value": {
+           "intValue": "18"
+          }
+         },
+         {
+          "key": "gen_ai.usage.total_tokens",
+          "value": {
+           "intValue": "228"
+          }
+         },
+         {
+          "key": "gen_ai.server.request.duration",
+          "value": {
+           "intValue": "95"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1795843449592814929",
+        "flags": 256,
+        "kind": "SPAN_KIND_INTERNAL",
+        "name": "chat",
+        "parentSpanId": "f506dff803cd2609",
+        "spanId": "7e84922dfaebe91a",
+        "startTimeUnixNano": "1795843449592619460",
+        "status": {
+         "code": "STATUS_CODE_OK"
+        },
+        "traceId": "4e639ce696fe3e5a8fdaab37348ad801"
+       },
+       {
+        "attributes": [
+         {
+          "key": "gen_ai.event.start_time",
+          "value": {
+           "stringValue": "2026-11-28T05:24:09.593199+00:00"
+          }
+         },
+         {
+          "key": "gen_ai.operation.name",
+          "value": {
+           "stringValue": "execute_tool"
+          }
+         },
+         {
+          "key": "gen_ai.tool.name",
+          "value": {
+           "stringValue": "lookup_order_status"
+          }
+         },
+         {
+          "key": "gen_ai.tool.call.id",
+          "value": {
+           "stringValue": "tooluse_0001"
+          }
+         },
+         {
+          "key": "session.id",
+          "value": {
+           "stringValue": "synthetic-session-0001"
+          }
+         },
+         {
+          "key": "gen_ai.tool.description",
+          "value": {
+           "stringValue": "Return the shipping status for a synthetic order ID."
+          }
+         },
+         {
+          "key": "gen_ai.tool.json_schema",
+          "value": {
+           "stringValue": "{\"properties\": {\"order_id\": {\"description\": \"Parameter order_id\", \"type\": \"string\"}}, \"required\": [\"order_id\"], \"type\": \"object\"}"
+          }
+         },
+         {
+          "key": "gen_ai.event.end_time",
+          "value": {
+           "stringValue": "2026-11-28T05:24:09.593593+00:00"
+          }
+         },
+         {
+          "key": "gen_ai.tool.status",
+          "value": {
+           "stringValue": "success"
+          }
+         },
+         {
+          "key": "agentic_observability_aws.tool.call.fingerprint",
+          "value": {
+           "stringValue": "20275a60f6ccda36"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1795843449593606102",
+        "flags": 256,
+        "kind": "SPAN_KIND_INTERNAL",
+        "name": "execute_tool lookup_order_status",
+        "parentSpanId": "f506dff803cd2609",
+        "spanId": "6cc02e315dc78513",
+        "startTimeUnixNano": "1795843449593198213",
+        "status": {
+         "code": "STATUS_CODE_OK"
+        },
+        "traceId": "4e639ce696fe3e5a8fdaab37348ad801"
+       },
+       {
+        "attributes": [
+         {
+          "key": "gen_ai.event.start_time",
+          "value": {
+           "stringValue": "2026-11-28T05:24:09.592397+00:00"
+          }
+         },
+         {
+          "key": "gen_ai.operation.name",
+          "value": {
+           "stringValue": "execute_event_loop_cycle"
+          }
+         },
+         {
+          "key": "event_loop.cycle_id",
+          "value": {
+           "stringValue": "8121d737-b8a1-4aea-8001-8f3b447dd38a"
+          }
+         },
+         {
+          "key": "session.id",
+          "value": {
+           "stringValue": "synthetic-session-0001"
+          }
+         },
+         {
+          "key": "gen_ai.event.end_time",
+          "value": {
+           "stringValue": "2026-11-28T05:24:09.593896+00:00"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1795843449593902657",
+        "flags": 256,
+        "kind": "SPAN_KIND_INTERNAL",
+        "name": "execute_event_loop_cycle",
+        "parentSpanId": "ea7bea29545dc751",
+        "spanId": "f506dff803cd2609",
+        "startTimeUnixNano": "1795843449592395780",
+        "status": {
+         "code": "STATUS_CODE_OK"
+        },
+        "traceId": "4e639ce696fe3e5a8fdaab37348ad801"
+       },
+       {
+        "attributes": [
+         {
+          "key": "gen_ai.event.start_time",
+          "value": {
+           "stringValue": "2026-11-28T05:24:09.594107+00:00"
+          }
+         },
+         {
+          "key": "gen_ai.operation.name",
+          "value": {
+           "stringValue": "chat"
+          }
+         },
+         {
+          "key": "session.id",
+          "value": {
+           "stringValue": "synthetic-session-0001"
+          }
+         },
+         {
+          "key": "gen_ai.request.model",
+          "value": {
+           "stringValue": "scripted.fixture-model-v1"
+          }
+         },
+         {
+          "key": "gen_ai.event.end_time",
+          "value": {
+           "stringValue": "2026-11-28T05:24:09.594263+00:00"
+          }
+         },
+         {
+          "key": "gen_ai.usage.input_tokens",
+          "value": {
+           "intValue": "260"
+          }
+         },
+         {
+          "key": "gen_ai.usage.output_tokens",
+          "value": {
+           "intValue": "9"
+          }
+         },
+         {
+          "key": "gen_ai.usage.total_tokens",
+          "value": {
+           "intValue": "269"
+          }
+         },
+         {
+          "key": "gen_ai.server.request.duration",
+          "value": {
+           "intValue": "120"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1795843449594271504",
+        "flags": 256,
+        "kind": "SPAN_KIND_INTERNAL",
+        "name": "chat",
+        "parentSpanId": "d6caf5010211c974",
+        "spanId": "a08bf3f755a75dd1",
+        "startTimeUnixNano": "1795843449594106401",
+        "status": {
+         "code": "STATUS_CODE_OK"
+        },
+        "traceId": "4e639ce696fe3e5a8fdaab37348ad801"
+       },
+       {
+        "attributes": [
+         {
+          "key": "gen_ai.event.start_time",
+          "value": {
+           "stringValue": "2026-11-28T05:24:09.593965+00:00"
+          }
+         },
+         {
+          "key": "gen_ai.operation.name",
+          "value": {
+           "stringValue": "execute_event_loop_cycle"
+          }
+         },
+         {
+          "key": "event_loop.cycle_id",
+          "value": {
+           "stringValue": "0271ac41-4504-4266-a727-d21afb960fe5"
+          }
+         },
+         {
+          "key": "session.id",
+          "value": {
+           "stringValue": "synthetic-session-0001"
+          }
+         },
+         {
+          "key": "event_loop.parent_cycle_id",
+          "value": {
+           "stringValue": "8121d737-b8a1-4aea-8001-8f3b447dd38a"
+          }
+         },
+         {
+          "key": "gen_ai.event.end_time",
+          "value": {
+           "stringValue": "2026-11-28T05:24:09.594324+00:00"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1795843449594328569",
+        "flags": 256,
+        "kind": "SPAN_KIND_INTERNAL",
+        "name": "execute_event_loop_cycle",
+        "parentSpanId": "ea7bea29545dc751",
+        "spanId": "d6caf5010211c974",
+        "startTimeUnixNano": "1795843449593964220",
+        "status": {
+         "code": "STATUS_CODE_OK"
+        },
+        "traceId": "4e639ce696fe3e5a8fdaab37348ad801"
+       },
+       {
+        "attributes": [
+         {
+          "key": "gen_ai.event.start_time",
+          "value": {
+           "stringValue": "2026-11-28T05:24:09.592098+00:00"
+          }
+         },
+         {
+          "key": "gen_ai.operation.name",
+          "value": {
+           "stringValue": "invoke_agent"
+          }
+         },
+         {
+          "key": "gen_ai.agent.name",
+          "value": {
+           "stringValue": "support_agent"
+          }
+         },
+         {
+          "key": "gen_ai.request.model",
+          "value": {
+           "stringValue": "scripted.fixture-model-v1"
+          }
+         },
+         {
+          "key": "gen_ai.agent.tools",
+          "value": {
+           "stringValue": "[\"lookup_order_status\"]"
+          }
+         },
+         {
+          "key": "session.id",
+          "value": {
+           "stringValue": "synthetic-session-0001"
+          }
+         },
+         {
+          "key": "gen_ai.event.end_time",
+          "value": {
+           "stringValue": "2026-11-28T05:24:09.594472+00:00"
+          }
+         },
+         {
+          "key": "agentic_observability_aws.rollup.usage.input_tokens",
+          "value": {
+           "intValue": "470"
+          }
+         },
+         {
+          "key": "agentic_observability_aws.rollup.usage.output_tokens",
+          "value": {
+           "intValue": "27"
+          }
+         },
+         {
+          "key": "agentic_observability_aws.rollup.usage.total_tokens",
+          "value": {
+           "intValue": "497"
+          }
+         },
+         {
+          "key": "agentic_observability_aws.rollup.usage.cache_read.input_tokens",
+          "value": {
+           "intValue": "0"
+          }
+         },
+         {
+          "key": "agentic_observability_aws.rollup.usage.cache_write.input_tokens",
+          "value": {
+           "intValue": "0"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1795843449594480538",
+        "flags": 256,
+        "kind": "SPAN_KIND_INTERNAL",
+        "name": "invoke_agent support_agent",
+        "spanId": "ea7bea29545dc751",
+        "startTimeUnixNano": "1795843449592084378",
+        "status": {
+         "code": "STATUS_CODE_OK"
+        },
+        "traceId": "4e639ce696fe3e5a8fdaab37348ad801"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

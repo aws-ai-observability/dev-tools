@@ -1,0 +1,725 @@
+{
+ "changes": [
+  {
+   "action": "remove",
+   "detail": {
+    "attribute": "gen_ai.provider.name",
+    "value": "strands-agents"
+   },
+   "rule": "drop-framework-as-provider",
+   "span_id": "977cd0c728e7525b",
+   "span_name": "chat",
+   "trace_id": "26ec767f2f5aed8b3d1e51a7c159cde4"
+  },
+  {
+   "action": "rename",
+   "detail": {
+    "conflict": "keep_target",
+    "from": "gen_ai.usage.prompt_tokens",
+    "to": "gen_ai.usage.input_tokens"
+   },
+   "rule": "rename-prompt-tokens",
+   "span_id": "977cd0c728e7525b",
+   "span_name": "chat",
+   "trace_id": "26ec767f2f5aed8b3d1e51a7c159cde4"
+  },
+  {
+   "action": "rename",
+   "detail": {
+    "conflict": "keep_target",
+    "from": "gen_ai.usage.completion_tokens",
+    "to": "gen_ai.usage.output_tokens"
+   },
+   "rule": "rename-completion-tokens",
+   "span_id": "977cd0c728e7525b",
+   "span_name": "chat",
+   "trace_id": "26ec767f2f5aed8b3d1e51a7c159cde4"
+  },
+  {
+   "action": "redact",
+   "detail": {
+    "events_removed": 2
+   },
+   "rule": "redact",
+   "span_id": "977cd0c728e7525b",
+   "span_name": "chat",
+   "trace_id": "26ec767f2f5aed8b3d1e51a7c159cde4"
+  },
+  {
+   "action": "remove",
+   "detail": {
+    "attribute": "gen_ai.provider.name",
+    "value": "strands-agents"
+   },
+   "rule": "drop-framework-as-provider",
+   "span_id": "7f35163af259b85a",
+   "span_name": "execute_tool failing_inventory_check",
+   "trace_id": "26ec767f2f5aed8b3d1e51a7c159cde4"
+  },
+  {
+   "action": "set",
+   "detail": {
+    "attribute": "agentic_observability_aws.tool.call.fingerprint"
+   },
+   "rule": "fingerprint-tool-arguments",
+   "span_id": "7f35163af259b85a",
+   "span_name": "execute_tool failing_inventory_check",
+   "trace_id": "26ec767f2f5aed8b3d1e51a7c159cde4"
+  },
+  {
+   "action": "redact",
+   "detail": {
+    "attributes_removed": 1,
+    "events_removed": 2
+   },
+   "rule": "redact",
+   "span_id": "7f35163af259b85a",
+   "span_name": "execute_tool failing_inventory_check",
+   "trace_id": "26ec767f2f5aed8b3d1e51a7c159cde4"
+  },
+  {
+   "action": "remove",
+   "detail": {
+    "attribute": "gen_ai.provider.name",
+    "value": "strands-agents"
+   },
+   "rule": "drop-framework-as-provider",
+   "span_id": "c0d3520f91c4a8e9",
+   "span_name": "execute_event_loop_cycle",
+   "trace_id": "26ec767f2f5aed8b3d1e51a7c159cde4"
+  },
+  {
+   "action": "redact",
+   "detail": {
+    "events_removed": 2
+   },
+   "rule": "redact",
+   "span_id": "c0d3520f91c4a8e9",
+   "span_name": "execute_event_loop_cycle",
+   "trace_id": "26ec767f2f5aed8b3d1e51a7c159cde4"
+  },
+  {
+   "action": "remove",
+   "detail": {
+    "attribute": "gen_ai.provider.name",
+    "value": "strands-agents"
+   },
+   "rule": "drop-framework-as-provider",
+   "span_id": "9299c94e0e5780be",
+   "span_name": "chat",
+   "trace_id": "26ec767f2f5aed8b3d1e51a7c159cde4"
+  },
+  {
+   "action": "rename",
+   "detail": {
+    "conflict": "keep_target",
+    "from": "gen_ai.usage.prompt_tokens",
+    "to": "gen_ai.usage.input_tokens"
+   },
+   "rule": "rename-prompt-tokens",
+   "span_id": "9299c94e0e5780be",
+   "span_name": "chat",
+   "trace_id": "26ec767f2f5aed8b3d1e51a7c159cde4"
+  },
+  {
+   "action": "rename",
+   "detail": {
+    "conflict": "keep_target",
+    "from": "gen_ai.usage.completion_tokens",
+    "to": "gen_ai.usage.output_tokens"
+   },
+   "rule": "rename-completion-tokens",
+   "span_id": "9299c94e0e5780be",
+   "span_name": "chat",
+   "trace_id": "26ec767f2f5aed8b3d1e51a7c159cde4"
+  },
+  {
+   "action": "redact",
+   "detail": {
+    "events_removed": 2
+   },
+   "rule": "redact",
+   "span_id": "9299c94e0e5780be",
+   "span_name": "chat",
+   "trace_id": "26ec767f2f5aed8b3d1e51a7c159cde4"
+  },
+  {
+   "action": "remove",
+   "detail": {
+    "attribute": "gen_ai.provider.name",
+    "value": "strands-agents"
+   },
+   "rule": "drop-framework-as-provider",
+   "span_id": "5daa66181da10d7b",
+   "span_name": "execute_event_loop_cycle",
+   "trace_id": "26ec767f2f5aed8b3d1e51a7c159cde4"
+  },
+  {
+   "action": "redact",
+   "detail": {
+    "events_removed": 1
+   },
+   "rule": "redact",
+   "span_id": "5daa66181da10d7b",
+   "span_name": "execute_event_loop_cycle",
+   "trace_id": "26ec767f2f5aed8b3d1e51a7c159cde4"
+  },
+  {
+   "action": "remove",
+   "detail": {
+    "attribute": "gen_ai.provider.name",
+    "value": "strands-agents"
+   },
+   "rule": "drop-framework-as-provider",
+   "span_id": "b3b18394bf137d33",
+   "span_name": "invoke_agent inventory_agent",
+   "trace_id": "26ec767f2f5aed8b3d1e51a7c159cde4"
+  },
+  {
+   "action": "rename",
+   "detail": {
+    "conflict": "keep_target",
+    "from": "gen_ai.usage.prompt_tokens",
+    "to": "gen_ai.usage.input_tokens"
+   },
+   "rule": "rename-prompt-tokens",
+   "span_id": "b3b18394bf137d33",
+   "span_name": "invoke_agent inventory_agent",
+   "trace_id": "26ec767f2f5aed8b3d1e51a7c159cde4"
+  },
+  {
+   "action": "rename",
+   "detail": {
+    "conflict": "keep_target",
+    "from": "gen_ai.usage.completion_tokens",
+    "to": "gen_ai.usage.output_tokens"
+   },
+   "rule": "rename-completion-tokens",
+   "span_id": "b3b18394bf137d33",
+   "span_name": "invoke_agent inventory_agent",
+   "trace_id": "26ec767f2f5aed8b3d1e51a7c159cde4"
+  },
+  {
+   "action": "rename",
+   "detail": {
+    "from": "gen_ai.usage.cache_creation.input_tokens",
+    "to": "gen_ai.usage.cache_write.input_tokens"
+   },
+   "rule": "rename-cache-creation",
+   "span_id": "b3b18394bf137d33",
+   "span_name": "invoke_agent inventory_agent",
+   "trace_id": "26ec767f2f5aed8b3d1e51a7c159cde4"
+  },
+  {
+   "action": "usage_rollup",
+   "detail": {
+    "attributes": [
+     "gen_ai.usage.input_tokens",
+     "gen_ai.usage.output_tokens",
+     "gen_ai.usage.total_tokens",
+     "gen_ai.usage.cache_read.input_tokens",
+     "gen_ai.usage.cache_write.input_tokens"
+    ]
+   },
+   "rule": "agent-span-usage-not-additive",
+   "span_id": "b3b18394bf137d33",
+   "span_name": "invoke_agent inventory_agent",
+   "trace_id": "26ec767f2f5aed8b3d1e51a7c159cde4"
+  },
+  {
+   "action": "redact",
+   "detail": {
+    "events_removed": 2
+   },
+   "rule": "redact",
+   "span_id": "b3b18394bf137d33",
+   "span_name": "invoke_agent inventory_agent",
+   "trace_id": "26ec767f2f5aed8b3d1e51a7c159cde4"
+  }
+ ],
+ "config": {
+  "enrich_session": true,
+  "fingerprint_tools": true,
+  "mapping": "otel-genai@0.1.0",
+  "normalize": true,
+  "redaction": "default"
+ },
+ "fixture": "strands/1.68.0/gen_ai_latest_experimental/tool_error.json",
+ "output": {
+  "resourceSpans": [
+   {
+    "resource": {
+     "attributes": [
+      {
+       "key": "telemetry.sdk.language",
+       "value": {
+        "stringValue": "python"
+       }
+      },
+      {
+       "key": "telemetry.sdk.name",
+       "value": {
+        "stringValue": "opentelemetry"
+       }
+      },
+      {
+       "key": "telemetry.sdk.version",
+       "value": {
+        "stringValue": "1.45.2"
+       }
+      },
+      {
+       "key": "service.instance.id",
+       "value": {
+        "stringValue": "d0592277-a1bd-457c-a3c5-44b6844807ed"
+       }
+      },
+      {
+       "key": "service.name",
+       "value": {
+        "stringValue": "fixture-agent"
+       }
+      }
+     ]
+    },
+    "scopeSpans": [
+     {
+      "scope": {
+       "name": "strands.telemetry.tracer"
+      },
+      "spans": [
+       {
+        "attributes": [
+         {
+          "key": "gen_ai.event.start_time",
+          "value": {
+           "stringValue": "2026-11-28T05:24:10.633949+00:00"
+          }
+         },
+         {
+          "key": "gen_ai.operation.name",
+          "value": {
+           "stringValue": "chat"
+          }
+         },
+         {
+          "key": "session.id",
+          "value": {
+           "stringValue": "synthetic-session-0001"
+          }
+         },
+         {
+          "key": "gen_ai.request.model",
+          "value": {
+           "stringValue": "scripted.fixture-model-v1"
+          }
+         },
+         {
+          "key": "gen_ai.event.end_time",
+          "value": {
+           "stringValue": "2026-11-28T05:24:10.634264+00:00"
+          }
+         },
+         {
+          "key": "gen_ai.usage.input_tokens",
+          "value": {
+           "intValue": "200"
+          }
+         },
+         {
+          "key": "gen_ai.usage.output_tokens",
+          "value": {
+           "intValue": "15"
+          }
+         },
+         {
+          "key": "gen_ai.usage.total_tokens",
+          "value": {
+           "intValue": "215"
+          }
+         },
+         {
+          "key": "gen_ai.server.request.duration",
+          "value": {
+           "intValue": "95"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1795843450634279356",
+        "flags": 256,
+        "kind": "SPAN_KIND_INTERNAL",
+        "name": "chat",
+        "parentSpanId": "c0d3520f91c4a8e9",
+        "spanId": "977cd0c728e7525b",
+        "startTimeUnixNano": "1795843450633946956",
+        "status": {
+         "code": "STATUS_CODE_OK"
+        },
+        "traceId": "26ec767f2f5aed8b3d1e51a7c159cde4"
+       },
+       {
+        "attributes": [
+         {
+          "key": "gen_ai.event.start_time",
+          "value": {
+           "stringValue": "2026-11-28T05:24:10.634683+00:00"
+          }
+         },
+         {
+          "key": "gen_ai.operation.name",
+          "value": {
+           "stringValue": "execute_tool"
+          }
+         },
+         {
+          "key": "gen_ai.tool.name",
+          "value": {
+           "stringValue": "failing_inventory_check"
+          }
+         },
+         {
+          "key": "gen_ai.tool.call.id",
+          "value": {
+           "stringValue": "tooluse_0002"
+          }
+         },
+         {
+          "key": "session.id",
+          "value": {
+           "stringValue": "synthetic-session-0001"
+          }
+         },
+         {
+          "key": "gen_ai.tool.description",
+          "value": {
+           "stringValue": "Synthetic tool that always fails."
+          }
+         },
+         {
+          "key": "gen_ai.tool.json_schema",
+          "value": {
+           "stringValue": "{\"properties\": {\"sku\": {\"description\": \"Parameter sku\", \"type\": \"string\"}}, \"required\": [\"sku\"], \"type\": \"object\"}"
+          }
+         },
+         {
+          "key": "gen_ai.event.end_time",
+          "value": {
+           "stringValue": "2026-11-28T05:24:10.635089+00:00"
+          }
+         },
+         {
+          "key": "gen_ai.tool.status",
+          "value": {
+           "stringValue": "error"
+          }
+         },
+         {
+          "key": "agentic_observability_aws.tool.call.fingerprint",
+          "value": {
+           "stringValue": "519cbb1384c35ac3"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1795843450635880236",
+        "events": [
+         {
+          "attributes": [
+           {
+            "key": "exception.type",
+            "value": {
+             "stringValue": "RuntimeError"
+            }
+           },
+           {
+            "key": "exception.message",
+            "value": {
+             "stringValue": "synthetic dependency unavailable"
+            }
+           },
+           {
+            "key": "exception.stacktrace",
+            "value": {
+             "stringValue": "Traceback (most recent call last):\n  File \"decorator.py\", line 654, in stream\n    result = await asyncio.to_thread(self._tool_func, **validated_input)  # type: ignore\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"threads.py\", line 26, in to_thread\n    return await loop.run_in_executor(None, func_call)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"thread.py\", line 86, in run\n    result = ctx.run(self.task)\n  File \"thread.py\", line 73, in run\n    return fn(*args, **kwargs)\n  File \"__init__.py\", line 162, in wrapped_func\n    return original_func(*func_args, **func_kwargs)\n  File \"capture_strands.py\", line 83, in failing_inventory_check\n    raise RuntimeError(\"synthetic dependency unavailable\")\nRuntimeError: synthetic dependency unavailable\n"
+            }
+           },
+           {
+            "key": "exception.escaped",
+            "value": {
+             "stringValue": "False"
+            }
+           }
+          ],
+          "name": "exception",
+          "timeUnixNano": "1795843450635877230"
+         }
+        ],
+        "flags": 256,
+        "kind": "SPAN_KIND_INTERNAL",
+        "name": "execute_tool failing_inventory_check",
+        "parentSpanId": "c0d3520f91c4a8e9",
+        "spanId": "7f35163af259b85a",
+        "startTimeUnixNano": "1795843450634682046",
+        "status": {
+         "code": "STATUS_CODE_ERROR",
+         "message": "synthetic dependency unavailable"
+        },
+        "traceId": "26ec767f2f5aed8b3d1e51a7c159cde4"
+       },
+       {
+        "attributes": [
+         {
+          "key": "gen_ai.event.start_time",
+          "value": {
+           "stringValue": "2026-11-28T05:24:10.633612+00:00"
+          }
+         },
+         {
+          "key": "gen_ai.operation.name",
+          "value": {
+           "stringValue": "execute_event_loop_cycle"
+          }
+         },
+         {
+          "key": "event_loop.cycle_id",
+          "value": {
+           "stringValue": "8a346220-b357-4070-88d4-62cccfc25c56"
+          }
+         },
+         {
+          "key": "session.id",
+          "value": {
+           "stringValue": "synthetic-session-0001"
+          }
+         },
+         {
+          "key": "gen_ai.event.end_time",
+          "value": {
+           "stringValue": "2026-11-28T05:24:10.636191+00:00"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1795843450636199622",
+        "flags": 256,
+        "kind": "SPAN_KIND_INTERNAL",
+        "name": "execute_event_loop_cycle",
+        "parentSpanId": "b3b18394bf137d33",
+        "spanId": "c0d3520f91c4a8e9",
+        "startTimeUnixNano": "1795843450633606922",
+        "status": {
+         "code": "STATUS_CODE_OK"
+        },
+        "traceId": "26ec767f2f5aed8b3d1e51a7c159cde4"
+       },
+       {
+        "attributes": [
+         {
+          "key": "gen_ai.event.start_time",
+          "value": {
+           "stringValue": "2026-11-28T05:24:10.636429+00:00"
+          }
+         },
+         {
+          "key": "gen_ai.operation.name",
+          "value": {
+           "stringValue": "chat"
+          }
+         },
+         {
+          "key": "session.id",
+          "value": {
+           "stringValue": "synthetic-session-0001"
+          }
+         },
+         {
+          "key": "gen_ai.request.model",
+          "value": {
+           "stringValue": "scripted.fixture-model-v1"
+          }
+         },
+         {
+          "key": "gen_ai.event.end_time",
+          "value": {
+           "stringValue": "2026-11-28T05:24:10.636598+00:00"
+          }
+         },
+         {
+          "key": "gen_ai.usage.input_tokens",
+          "value": {
+           "intValue": "240"
+          }
+         },
+         {
+          "key": "gen_ai.usage.output_tokens",
+          "value": {
+           "intValue": "8"
+          }
+         },
+         {
+          "key": "gen_ai.usage.total_tokens",
+          "value": {
+           "intValue": "248"
+          }
+         },
+         {
+          "key": "gen_ai.server.request.duration",
+          "value": {
+           "intValue": "120"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1795843450636607291",
+        "flags": 256,
+        "kind": "SPAN_KIND_INTERNAL",
+        "name": "chat",
+        "parentSpanId": "5daa66181da10d7b",
+        "spanId": "9299c94e0e5780be",
+        "startTimeUnixNano": "1795843450636428262",
+        "status": {
+         "code": "STATUS_CODE_OK"
+        },
+        "traceId": "26ec767f2f5aed8b3d1e51a7c159cde4"
+       },
+       {
+        "attributes": [
+         {
+          "key": "gen_ai.event.start_time",
+          "value": {
+           "stringValue": "2026-11-28T05:24:10.636269+00:00"
+          }
+         },
+         {
+          "key": "gen_ai.operation.name",
+          "value": {
+           "stringValue": "execute_event_loop_cycle"
+          }
+         },
+         {
+          "key": "event_loop.cycle_id",
+          "value": {
+           "stringValue": "592d1d10-3460-44e7-ad97-26f002ff8695"
+          }
+         },
+         {
+          "key": "session.id",
+          "value": {
+           "stringValue": "synthetic-session-0001"
+          }
+         },
+         {
+          "key": "event_loop.parent_cycle_id",
+          "value": {
+           "stringValue": "8a346220-b357-4070-88d4-62cccfc25c56"
+          }
+         },
+         {
+          "key": "gen_ai.event.end_time",
+          "value": {
+           "stringValue": "2026-11-28T05:24:10.636671+00:00"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1795843450636676238",
+        "flags": 256,
+        "kind": "SPAN_KIND_INTERNAL",
+        "name": "execute_event_loop_cycle",
+        "parentSpanId": "b3b18394bf137d33",
+        "spanId": "5daa66181da10d7b",
+        "startTimeUnixNano": "1795843450636268198",
+        "status": {
+         "code": "STATUS_CODE_OK"
+        },
+        "traceId": "26ec767f2f5aed8b3d1e51a7c159cde4"
+       },
+       {
+        "attributes": [
+         {
+          "key": "gen_ai.event.start_time",
+          "value": {
+           "stringValue": "2026-11-28T05:24:10.633150+00:00"
+          }
+         },
+         {
+          "key": "gen_ai.operation.name",
+          "value": {
+           "stringValue": "invoke_agent"
+          }
+         },
+         {
+          "key": "gen_ai.agent.name",
+          "value": {
+           "stringValue": "inventory_agent"
+          }
+         },
+         {
+          "key": "gen_ai.request.model",
+          "value": {
+           "stringValue": "scripted.fixture-model-v1"
+          }
+         },
+         {
+          "key": "gen_ai.agent.tools",
+          "value": {
+           "stringValue": "[\"failing_inventory_check\"]"
+          }
+         },
+         {
+          "key": "session.id",
+          "value": {
+           "stringValue": "synthetic-session-0001"
+          }
+         },
+         {
+          "key": "gen_ai.event.end_time",
+          "value": {
+           "stringValue": "2026-11-28T05:24:10.636823+00:00"
+          }
+         },
+         {
+          "key": "agentic_observability_aws.rollup.usage.input_tokens",
+          "value": {
+           "intValue": "440"
+          }
+         },
+         {
+          "key": "agentic_observability_aws.rollup.usage.output_tokens",
+          "value": {
+           "intValue": "23"
+          }
+         },
+         {
+          "key": "agentic_observability_aws.rollup.usage.total_tokens",
+          "value": {
+           "intValue": "463"
+          }
+         },
+         {
+          "key": "agentic_observability_aws.rollup.usage.cache_read.input_tokens",
+          "value": {
+           "intValue": "0"
+          }
+         },
+         {
+          "key": "agentic_observability_aws.rollup.usage.cache_write.input_tokens",
+          "value": {
+           "intValue": "0"
+          }
+         }
+        ],
+        "endTimeUnixNano": "1795843450636832264",
+        "flags": 256,
+        "kind": "SPAN_KIND_INTERNAL",
+        "name": "invoke_agent inventory_agent",
+        "spanId": "b3b18394bf137d33",
+        "startTimeUnixNano": "1795843450633142890",
+        "status": {
+         "code": "STATUS_CODE_OK"
+        },
+        "traceId": "26ec767f2f5aed8b3d1e51a7c159cde4"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
