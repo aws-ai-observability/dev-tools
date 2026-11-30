@@ -32,7 +32,7 @@ Planned enhancements:
 | V-16 ✅ | Content-free fingerprint of tool arguments through redaction | Done in v0.2: `agentic_observability_aws.tool.call.fingerprint` |
 | V-17 | Faster detector pass (one combined regex, or skip known-safe attributes) | Lower default-policy cost ([benchmark](../benchmarks/README.md)) |
 | V-18 | Fixture of Strands `BedrockModel` + botocore in one trace | A captured trace for `child_provider` derivation |
-| V-19 | Collector-mode content redaction (OTTL for content attributes; event removal) | Redaction in Collector mode as well as in the SDK and CLI |
+| V-19 ✅ | Collector-mode content redaction (OTTL for content attributes; event removal) | Done in v0.3 as E-03 |
 
 ## v0.2: Bedrock Guardrails, Knowledge Bases and AgentCore
 
@@ -58,7 +58,36 @@ Planned enhancements:
 | V-22 | Bedrock hooks for aiobotocore | Guardrail and Knowledge Base attributes for async clients |
 | V-23 | Response attributes for `ConverseStream` and `RetrieveAndGenerateStream` | Guardrail action and result counts on streamed calls |
 
-## v0.3 onwards
+## v0.3: Export and interoperability
 
-See [ROADMAP.md](../ROADMAP.md): export and routing (v0.3), behavioural rules (v0.4), chaos
-observability (v0.5), SLI counters and Application Signals SLO generation (v0.6, ADR-0006).
+Status 2026-11-29: all items implemented (✅).
+
+| ID | Item | Notes |
+|---|---|---|
+| E-01 ✅ | In-process CloudWatch OTLP exporter: SigV4 (botocore credential chain, per request) or X-Ray API key | `integrations/cloudwatch`; `[cloudwatch]` extra; signs `Content-Type` and `Host` only, as ADOT does |
+| E-02 ✅ | `collector config`: generated Collector configs for `cloudwatch`, `langfuse`, `datadog`, `tempo`, `jaeger`, fanned out from one traces pipeline | `# generated-with:` header, `--check` in CI; reference configs in `collector/config`, validated by Collector-contrib 0.166.0 |
+| E-03 ✅ | Collector-mode content redaction generated from the default `RedactionPolicy` | `filter/content_events` + `transform/redact`; integration test matches the SDK redactor span for span (was V-19) |
+| E-04 ✅ | Builder manifest: Datadog exporter and connector, distribution version 0.3.0 | Upstream components only |
+| E-05 ✅ | `telemetry send`: replay OTLP/JSON files to an OTLP/HTTP endpoint, normalized and redacted by default | `--raw`, `--retime`, `-H`; standard library only |
+| E-06 ✅ | Reference deployments: `examples/cloudwatch` (in-process and Collector), `examples/collector-routing` (Collector → Tempo + Jaeger) | Integration test: generated Jaeger config → Jaeger 2.23, read back over its API |
+| T-01 ✅ | TypeScript span model and OTLP/JSON codec | 64-bit integers beyond `Number.MAX_SAFE_INTEGER` decode to `bigint` |
+| T-02 ✅ | Mapping loader validated against the shared JSON Schema (ajv) plus the cross-field checks | Same YAML files, shipped in the npm package |
+| T-03 ✅ | Rule engine (`rename`, `remove`, `provider_fixup`, `usage_rollup`), streaming trace state, root `session.id` enrichment | Port of the Python engine |
+| T-04 ✅ | Redactor and detectors, tool-argument fingerprints | Fingerprints match the Python SDK byte for byte |
+| T-05 ✅ | `ReconcilingSpanExporter`, `reconcilingSpanProcessor()`, `configure()` for OpenTelemetry JS v2 | Wraps the installed provider's exporters; fails closed |
+| T-06 ✅ | Golden outputs of the Python pipeline for every fixture (`tests/golden`), reproduced by the TypeScript tests | CI fails when the goldens are stale |
+| T-07 ✅ | npm package `agentic-observability-aws` 0.3.0 and `release-typescript.yml` (trusted publishing, provenance) | Tag `ts-v0.3.0` |
+
+Planned enhancements:
+
+| ID | Item | Benefit |
+|---|---|---|
+| E-07 | `cloudwatch` backend variant with the `bearertokenauth` extension (X-Ray API key) | Collector export from outside AWS without SigV4 credentials |
+| E-08 | `telemetry send --aws-sigv4` | Replay fixtures straight into CloudWatch for smoke tests |
+| T-08 | Error classes, failure taxonomy and cost estimates in the TypeScript pipeline | The full Python enrichment in Node.js services |
+| T-09 | Strands Agents TypeScript SDK fixtures | Mapping evidence captured from the TypeScript framework |
+
+## v0.4 onwards
+
+See [ROADMAP.md](../ROADMAP.md): behavioural rules (v0.4), chaos observability (v0.5), SLI counters
+and Application Signals SLO generation (v0.6, ADR-0006).
