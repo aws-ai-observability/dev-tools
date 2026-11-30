@@ -29,6 +29,10 @@ jobs:
       - run: uv run pytest --cov=agentic_observability_aws
       - name: Generated Collector OTTL is up to date
         run: uv run agentic-observability-aws collector ottl --check ../../collector/config/cloudwatch-otlp.yaml
+      - name: Golden files for the TypeScript SDK are up to date
+        run: uv run python ../../tests/golden/generate.py --check
+      - name: Generated Collector configs are up to date
+        run: uv run agentic-observability-aws collector config --check ../../collector/config/*.yaml ../../examples/collector-routing/tempo-jaeger.yaml
 
   python-integration:
     # Real OTel Weaver (v0.28.0) and Collector-contrib (0.166.0) containers; no AWS.
@@ -54,6 +58,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install
+      - run: npm ci
       - run: npm run typecheck
       - run: npm test
+      - run: npm run build
+      - name: Package installs and runs from its bundled specifications
+        run: |
+          npm pack --pack-destination "$RUNNER_TEMP"
+          mkdir "$RUNNER_TEMP/smoke" && cd "$RUNNER_TEMP/smoke"
+          npm init -y > /dev/null
+          npm install "$RUNNER_TEMP"/agentic-observability-aws-*.tgz @opentelemetry/api@1.9 @opentelemetry/sdk-trace-base@2
+          node --input-type=module -e "import { Pipeline } from 'agentic-observability-aws'; new Pipeline(); console.log('ok')"

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "agentic-observability-aws"
-version = "0.2.0"
+version = "0.3.0"
 description = "AWS-first, OpenTelemetry-native telemetry reconciliation, validation and reliability toolkit for agentic AI."
 readme = "README.md"
 license = "MIT"
@@ -38,7 +38,9 @@ bedrock = ["boto3>=1.35", "opentelemetry-instrumentation-botocore>=0.66b2"]
 agentcore = ["aws-opentelemetry-distro"]
 openinference = ["openinference-instrumentation-strands-agents"]
 otlp = ["opentelemetry-exporter-otlp-proto-http>=1.30"]
-all = ["agentic-observability-aws[strands,bedrock,agentcore,openinference,otlp]"]
+# In-process export to the CloudWatch OTLP endpoints (SigV4 or API key), without a Collector.
+cloudwatch = ["botocore>=1.35", "opentelemetry-exporter-otlp-proto-http>=1.30"]
+all = ["agentic-observability-aws[strands,bedrock,agentcore,openinference,otlp,cloudwatch]"]
 dev = [
     "pytest>=8",
     "pytest-cov>=5",
@@ -48,6 +50,8 @@ dev = [
     # Bedrock hook tests run real botocore instrumentation against botocore Stubber (no network).
     "boto3>=1.35",
     "opentelemetry-instrumentation-botocore>=0.66b2",
+    # CloudWatch exporter tests sign real requests (no network).
+    "opentelemetry-exporter-otlp-proto-http>=1.30",
 ]
 conformance = [
     "opentelemetry-exporter-otlp-proto-grpc>=1.30",

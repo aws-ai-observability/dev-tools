@@ -40,6 +40,8 @@ def test_quickstart_commands(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) ->
     for command in COMMANDS:
         if "--conformance" in command:
             continue  # needs Weaver; covered by the integration test in test_weaver.py
+        if "needs a Collector" in command:
+            continue  # covered by the integration tests in test_collector_config.py
         expected = 0
         m = re.search(r"#\s*exits (\d+)", command)
         if m:

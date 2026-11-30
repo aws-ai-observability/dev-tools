@@ -11,3 +11,4 @@ Format: context, decision, consequences.
 | [0005](0005-omni-via-cloudwatch-otlp.md) | Reach CloudWatch Omni via standard CloudWatch OTLP endpoints | Accepted |
 | [0006](0006-slos-via-application-signals.md) | Agent SLOs run on CloudWatch Application Signals | Accepted |
 | [0007](0007-weaver-for-per-span-conformance.md) | Per-span conformance via OTel Weaver; toolkit owns cross-span rules | Accepted |
+| [0008](0008-collector-routing-and-shared-mappings.md) | Route to backends through generated Collector configs; share mappings across SDKs | Accepted |

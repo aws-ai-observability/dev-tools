@@ -35,3 +35,22 @@ traceable.
 
 Use [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, …) and
 update `CHANGELOG.md` under *Unreleased*.
+
+## Changing a mapping, the redaction policy or a Collector backend
+
+Mapping files and the default redaction policy drive the Python SDK, the TypeScript SDK and the
+Collector configs. After changing one, regenerate and commit the outputs, then run both test
+suites:
+
+```bash
+packages/python/.venv/bin/python tests/golden/generate.py           # goldens the TypeScript tests reproduce
+A=packages/python/.venv/bin/agentic-observability-aws
+for f in collector/config/*.yaml examples/collector-routing/tempo-jaeger.yaml; do
+  $A collector config --write "$f" $(sed -n 's/^# generated-with: //p' "$f")
+done
+(cd packages/python && uv run pytest) && (cd packages/typescript && npm test)
+```
+
+CI fails when the goldens or any generated config are out of date. `AOA_INTEGRATION=1` also runs
+every reference config through the Collector-contrib binary and checks Collector redaction against
+the SDK redactor.

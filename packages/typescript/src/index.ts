@@ -1,5 +1,50 @@
 /**
- * agentic-observability-aws TypeScript SDK. Milestone: v0.3 (see ROADMAP.md).
- * It shares the versioned mapping files in /specifications with the Python SDK (ADR-0003).
+ * agentic-observability-aws TypeScript SDK.
+ *
+ * Reconciles agent telemetry to semantic-conventions-genai v0.1.0, enriches it and redacts it,
+ * driven by the same versioned mapping files as the Python SDK (ADR-0003).
  */
-export const VERSION = "0.0.1-dev.0";
+
+export const VERSION = "0.3.0";
+
+export * from "./model.js";
+export * as otlpJson from "./otlpJson.js";
+export { OtlpJsonError } from "./otlpJson.js";
+export {
+  type MappingFile,
+  type Rule,
+  MappingError,
+  loadMapping,
+  loadMappingFile,
+  parseMapping,
+} from "./mapping.js";
+export {
+  type Change,
+  type Finding,
+  type Severity,
+  Report,
+  RuleEngine,
+  TraceState,
+  TraceStateStore,
+} from "./engine.js";
+export { fingerprint, TOOL_CALL_FINGERPRINT } from "./enrich.js";
+export {
+  type Detector,
+  type RedactionPolicy,
+  BUILTIN_DETECTORS,
+  DEFAULT_CONTENT_ATTRIBUTES,
+  DEFAULT_CONTENT_EVENTS,
+  DEFAULT_CONTENT_EVENT_KEYS,
+  DEFAULT_POLICY,
+  Redactor,
+  mask,
+} from "./redactor.js";
+export { Pipeline, type PipelineConfig } from "./pipeline.js";
+export {
+  type ConfigureResult,
+  ConfigurationError,
+  ReconcilingSpanExporter,
+  configure,
+  reconcilingSpanProcessor,
+} from "./exporter.js";
+export { DEFAULT_MAPPING, ENV_VAR as SPECIFICATIONS_ENV_VAR, specificationsDir } from "./specs.js";

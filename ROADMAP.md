@@ -15,6 +15,7 @@ original project specification (section numbers below refer to it) and the evide
 | §4.2 Bedrock instrumentation | Reuse botocore for Converse and InvokeModel. Build ApplyGuardrail, Retrieve, RetrieveAndGenerate and Converse guardrail metadata | botocore 0.66b2 has no GenAI telemetry for those operations |
 | B-02: Knowledge Base calls as `gen_ai.retrieval` spans | Keep the botocore RPC span; add `aws.bedrock.knowledge_base.id`, `gen_ai.data_source.id`, `gen_ai.retrieval.top_k` and toolkit counts | semantic-conventions-genai v0.1.0 deprecates `gen_ai.retrieval.client`: hosted retrieval calls follow RPC/database conventions |
 | §7 cost tracking from a hand-kept price list | Price tables generated from the public AWS Price List, versioned by offer version | A generated table can be refreshed and audited, and every estimate names the table it used |
+| §5.4 redaction in Collector mode | Generated from the same `RedactionPolicy` as `filter` + `transform` processors; pattern detectors run in the SDK and CLI | Name-based removal is exact in OTTL; the integration test matches the SDK redactor span for span ([ADR-0008](docs/adr/0008-collector-routing-and-shared-mappings.md)) |
 | §6.3 multi-agent topology | Machine-readable dependency export only | Omni discovers topology and RED metrics |
 | §7.2 SLO engine computes compliance | Toolkit emits good/total counters and generates **Application Signals request-based SLO** definitions | Application Signals supports SLOs on any CloudWatch metric, with burn rates and error budgets ([ADR-0006](docs/adr/0006-slos-via-application-signals.md)) |
 | Toolkit installs its own provider | Attach to the existing TracerProvider | ADOT owns it in AgentCore ([ADR-0002](docs/adr/0002-attach-to-existing-tracer-provider.md)) |
@@ -40,9 +41,13 @@ estimates from the AWS Price List. Error classification. AgentCore correlation c
 `doctor agentcore`. Failure taxonomy v1 with `telemetry diagnose`. Content-free tool-argument
 fingerprints (V-16). Backlog B-01–B-05, A-01–A-02, all done.
 
-### v0.3: Export and interoperability
-CloudWatch OTLP reference deployments (Collector and in-process). Multi-backend routing (Langfuse,
-Datadog, Tempo, Jaeger) via Collector. TypeScript SDK reusing the mapping files.
+### v0.3: Export and interoperability ✅ (released as 0.3.0, 2026-11-30)
+CloudWatch OTLP reference deployments: in-process (`cloudwatch_span_exporter()`, SigV4 or X-Ray API
+key) and Collector. Multi-backend routing (CloudWatch, Langfuse, Datadog, Tempo, Jaeger) through
+generated Collector configs with content redaction before every exporter. `telemetry send`.
+TypeScript SDK on npm, driven by the same mapping files and tested against golden outputs of the
+Python pipeline ([ADR-0008](docs/adr/0008-collector-routing-and-shared-mappings.md)). Backlog
+E-01–E-06, T-01–T-07, all done.
 
 ### v0.4: Agentic behavioural observability
 Deterministic rules over completed traces: loops (the `tool_loop` fixture), retry amplification,

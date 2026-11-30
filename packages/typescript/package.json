@@ -1,9 +1,8 @@
 {
   "name": "agentic-observability-aws",
-  "version": "0.0.1-dev.0",
-  "description": "AWS-first, OpenTelemetry-native telemetry toolkit for agentic AI.",
+  "version": "0.3.0",
+  "description": "AWS-first, OpenTelemetry-native telemetry reconciliation and redaction for agentic AI (TypeScript SDK).",
   "license": "MIT",
-  "private": true,
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -14,23 +13,53 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "specifications"
   ],
   "engines": {
     "node": ">=20"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run"
+    "specifications": "node scripts/copy-specifications.mjs",
+    "build": "tsc -p tsconfig.json && npm run specifications",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "test": "vitest run",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "ajv": "^8.17.0",
+    "yaml": "^2.6.0"
+  },
+  "peerDependencies": {
+    "@opentelemetry/api": "^1.3.0",
+    "@opentelemetry/sdk-trace-base": "^2.0.0"
   },
   "devDependencies": {
-    "typescript": "^5.6.0",
-    "vitest": "^2.1.0"
+    "@opentelemetry/api": "~1.9.0",
+    "@opentelemetry/sdk-trace-base": "^2.12.0",
+    "@types/node": "^22.10.0",
+    "typescript": "~5.9.0",
+    "vitest": "^5.1.2"
   },
+  "keywords": [
+    "opentelemetry",
+    "genai",
+    "agents",
+    "aws",
+    "bedrock",
+    "strands",
+    "cloudwatch",
+    "observability"
+  ],
+  "homepage": "https://github.com/aws-ai-observability/dev-tools/tree/main/packages/typescript",
+  "bugs": "https://github.com/aws-ai-observability/dev-tools/issues",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/aws-ai-observability/dev-tools.git",
     "directory": "packages/typescript"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

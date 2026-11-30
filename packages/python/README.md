@@ -6,7 +6,9 @@ OTLP backend.
 
 It reconciles Strands and Bedrock spans to OpenTelemetry semantic-conventions-genai v0.1.0, validates
 telemetry across spans, redacts sensitive content before export, and adds agent reliability signals:
-error classes, a failure category per failing trace, and Bedrock cost estimates.
+error classes, a failure category per failing trace, and Bedrock cost estimates. It exports to
+CloudWatch in-process and generates Collector configs that route to CloudWatch, Langfuse, Datadog,
+Tempo and Jaeger.
 
 ```bash
 pip install agentic-observability-aws
@@ -22,7 +24,23 @@ aoa.configure()  # after ADOT / Strands telemetry setup: reconcile, enrich, clas
 # also adds Guardrail / Knowledge Base attributes to botocore spans
 ```
 
-Extras: `[bedrock]` for botocore instrumentation (Bedrock hooks), `[conformance]` for OTel Weaver
-live-check replay (`telemetry validate --conformance`).
+Send to CloudWatch without a Collector, or generate a Collector config that routes to several
+backends:
+
+```python
+from agentic_observability_aws.integrations.cloudwatch import cloudwatch_span_exporter
+
+aoa.configure(exporter=cloudwatch_span_exporter())  # SigV4; api_key=... for an X-Ray API key
+```
+
+```bash
+agentic-observability-aws collector config -b cloudwatch -b langfuse -b tempo > collector.yaml
+agentic-observability-aws telemetry send traces.json --endpoint http://localhost:4318
+```
+
+Extras: `[bedrock]` for botocore instrumentation (Bedrock hooks), `[cloudwatch]` for the
+CloudWatch OTLP exporter, `[conformance]` for OTel Weaver live-check replay
+(`telemetry validate --conformance`). A TypeScript SDK on the same mapping files is on npm:
+`agentic-observability-aws`.
 Documentation: [quickstart](https://github.com/aws-ai-observability/dev-tools/blob/main/docs/quickstart.md).
 License: MIT.

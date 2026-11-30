@@ -12,7 +12,7 @@ resolution-markers = [
 
 [[package]]
 name = "agentic-observability-aws"
-version = "0.2.0"
+version = "0.3.0"
 source = { editable = "." }
 dependencies = [
     { name = "opentelemetry-api" },
@@ -30,6 +30,7 @@ agentcore = [
 all = [
     { name = "aws-opentelemetry-distro" },
     { name = "boto3" },
+    { name = "botocore" },
     { name = "openinference-instrumentation-strands-agents" },
     { name = "opentelemetry-exporter-otlp-proto-http" },
     { name = "opentelemetry-instrumentation-botocore" },
@@ -39,12 +40,17 @@ bedrock = [
     { name = "boto3" },
     { name = "opentelemetry-instrumentation-botocore" },
 ]
+cloudwatch = [
+    { name = "botocore" },
+    { name = "opentelemetry-exporter-otlp-proto-http" },
+]
 conformance = [
     { name = "opentelemetry-exporter-otlp-proto-grpc" },
 ]
 dev = [
     { name = "boto3" },
     { name = "mypy" },
+    { name = "opentelemetry-exporter-otlp-proto-http" },
     { name = "opentelemetry-instrumentation-botocore" },
     { name = "pytest" },
     { name = "pytest-cov" },
@@ -63,14 +69,17 @@ strands = [
 
 [package.metadata]
 requires-dist = [
-    { name = "agentic-observability-aws", extras = ["strands", "bedrock", "agentcore", "openinference", "otlp"], marker = "extra == 'all'" },
+    { name = "agentic-observability-aws", extras = ["strands", "bedrock", "agentcore", "openinference", "otlp", "cloudwatch"], marker = "extra == 'all'" },
     { name = "aws-opentelemetry-distro", marker = "extra == 'agentcore'" },
     { name = "boto3", marker = "extra == 'bedrock'", specifier = ">=1.35" },
     { name = "boto3", marker = "extra == 'dev'", specifier = ">=1.35" },
+    { name = "botocore", marker = "extra == 'cloudwatch'", specifier = ">=1.35" },
     { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.11" },
     { name = "openinference-instrumentation-strands-agents", marker = "extra == 'openinference'" },
     { name = "opentelemetry-api", specifier = ">=1.30" },
     { name = "opentelemetry-exporter-otlp-proto-grpc", marker = "extra == 'conformance'", specifier = ">=1.30" },
+    { name = "opentelemetry-exporter-otlp-proto-http", marker = "extra == 'cloudwatch'", specifier = ">=1.30" },
+    { name = "opentelemetry-exporter-otlp-proto-http", marker = "extra == 'dev'", specifier = ">=1.30" },
     { name = "opentelemetry-exporter-otlp-proto-http", marker = "extra == 'otlp'", specifier = ">=1.30" },
     { name = "opentelemetry-instrumentation-botocore", marker = "extra == 'bedrock'", specifier = ">=0.66b2" },
     { name = "opentelemetry-instrumentation-botocore", marker = "extra == 'dev'", specifier = ">=0.66b2" },
@@ -84,7 +93,7 @@ requires-dist = [
     { name = "typer", specifier = ">=0.12" },
     { name = "types-pyyaml", marker = "extra == 'dev'" },
 ]
-provides-extras = ["strands", "bedrock", "agentcore", "openinference", "otlp", "all", "dev", "conformance"]
+provides-extras = ["strands", "bedrock", "agentcore", "openinference", "otlp", "cloudwatch", "all", "dev", "conformance"]
 
 [[package]]
 name = "annotated-doc"

@@ -1,0 +1,34 @@
+# Local multi-backend routing demo (backlog E-06): no AWS, no keys.
+#   docker compose -f examples/collector-routing/docker-compose.yaml up -d
+#   agentic-observability-aws telemetry send --retime tests/fixtures/strands/1.68.0/default/multi_agent_graph.json
+#   open http://localhost:16686 (Jaeger) and http://localhost:3200 (Tempo API)
+# The Collector runs the generated config for Tempo and Jaeger; see README.md to add CloudWatch,
+# Langfuse or Datadog.
+services:
+  collector:
+    image: otel/opentelemetry-collector-contrib:0.166.0
+    command: ["--config=/etc/otelcol/config.yaml"]
+    volumes:
+      - ./tempo-jaeger.yaml:/etc/otelcol/config.yaml:ro
+    environment:
+      TEMPO_OTLP_ENDPOINT: tempo:4317
+      TEMPO_INSECURE: "true"
+      JAEGER_OTLP_ENDPOINT: jaeger:4317
+      JAEGER_INSECURE: "true"
+    ports:
+      - "4317:4317"
+      - "4318:4318"
+    depends_on: [tempo, jaeger]
+
+  jaeger:
+    image: cr.jaegertracing.io/jaegertracing/jaeger:2.23.0
+    ports:
+      - "16686:16686"
+
+  tempo:
+    image: grafana/tempo:2.10.0
+    command: ["-config.file=/etc/tempo.yaml"]
+    volumes:
+      - ./tempo.yaml:/etc/tempo.yaml:ro
+    ports:
+      - "3200:3200"
