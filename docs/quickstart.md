@@ -9,7 +9,8 @@ cd packages/python && uv sync && cd ../..
 alias agentic-observability-aws="packages/python/.venv/bin/agentic-observability-aws"
 ```
 
-(Or `pip install agentic-observability-aws`. Sections 4b and 5b cover the v0.2 features.)
+(Or `pip install agentic-observability-aws`. Sections 4b and 5b cover the v0.2 features; 5, 5a and 7
+cover v0.3.)
 
 ## 1. Look at what Strands emits
 
@@ -157,19 +158,46 @@ print(result.bedrock_hooks)  # installed | already_installed | botocore_not_inst
 
 ## 5. Collector mode
 
-The same mapping file generates OTTL for the Collector `transform` processor. The reference
-[CloudWatch OTLP config](../collector/config/cloudwatch-otlp.yaml) already contains the
-generated block.
+The same mapping file generates OTTL for the Collector `transform` processor, and the default
+redaction policy generates the Collector's content redaction. `collector config` puts both in
+front of the backends you choose (v0.3):
 
 ```bash
 agentic-observability-aws collector ottl
-agentic-observability-aws collector ottl --check collector/config/cloudwatch-otlp.yaml
+agentic-observability-aws collector config --backend cloudwatch --backend langfuse
+agentic-observability-aws collector config --check collector/config/cloudwatch-otlp.yaml collector/config/multi-backend.yaml
 ```
 
-The Collector applies the renames and removals. Rolling up `invoke_agent` usage, deriving the
-provider from a child span, copying `session.id` onto root spans, error classes, failure
-categories, tool-argument fingerprints, cost estimates and redaction of events and stack traces
-work across spans, and run in the SDK and CLI.
+Backends: `cloudwatch` (X-Ray and CloudWatch Logs OTLP endpoints with SigV4), `langfuse`,
+`datadog`, `tempo` and `jaeger`. One traces pipeline fans out to all of them, after
+`transform/genai`, `filter/content_events` and `transform/redact`. Ready-made configs are in
+[`collector/config`](../collector/config); each lists the environment variables it reads.
+
+The Collector applies the renames and removals, and removes content attributes and events.
+Rolling up `invoke_agent` usage, deriving the provider from a child span, copying `session.id`
+onto root spans, error classes, failure categories, tool-argument fingerprints, cost estimates,
+pattern detectors and stack-trace trimming work across spans or values, and run in the SDK and CLI.
+
+## 5a. Send fixtures to a Collector or backend (v0.3)
+
+`telemetry send` posts OTLP/JSON over HTTP, normalized and redacted first unless `--raw` is given.
+`--retime` moves the timestamps to now, for backends that search recent time windows. With the
+local demo in [`examples/collector-routing`](../examples/collector-routing/README.md) running:
+
+```bash
+agentic-observability-aws telemetry send --retime tests/fixtures/strands/1.68.0/default/multi_agent_graph.json  # needs a Collector on localhost:4318
+```
+
+For services that export without a Collector, `cloudwatch_span_exporter()` sends straight to the
+CloudWatch traces endpoint with SigV4 or an X-Ray API key
+([`examples/cloudwatch`](../examples/cloudwatch/README.md)):
+
+```python
+import agentic_observability_aws as aoa
+from agentic_observability_aws.integrations.cloudwatch import cloudwatch_span_exporter
+
+aoa.configure(exporter=cloudwatch_span_exporter())  # pip install 'agentic-observability-aws[cloudwatch]'
+```
 
 ## 5b. AgentCore (v0.2)
 
@@ -195,6 +223,20 @@ This replays the spans into [OTel Weaver](https://github.com/open-telemetry/weav
 semantic-conventions-genai v0.1.0, and merges its findings, marked `<weaver>`. On raw Strands output
 Weaver reports `deprecated` for `gen_ai.system`, `gen_ai.usage.prompt_tokens` and
 `gen_ai.usage.completion_tokens`. On normalized output it reports none.
+
+## 7. TypeScript (v0.3)
+
+The npm package runs the same mapping files in Node.js services
+([README](../packages/typescript/README.md)):
+
+```ts
+import { configure } from "agentic-observability-aws";
+
+configure(); // after NodeSDK.start(): reconcile, enrich and redact on the export path
+```
+
+Its tests reproduce the Python pipeline's output for every fixture
+([`tests/golden`](../tests/golden/generate.py)).
 
 ## Finding reference
 
