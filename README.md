@@ -1,7 +1,8 @@
 # agentic-observability-aws
 
-> [`0.2.0` on PyPI](https://pypi.org/project/agentic-observability-aws/): `pip install agentic-observability-aws`.
-> Reconciliation, validation and redaction (v0.1), plus Bedrock Guardrail and Knowledge Base telemetry, cost estimates, error classes, failure taxonomy and AgentCore checks (v0.2).
+> [`0.3.0` on PyPI](https://pypi.org/project/agentic-observability-aws/): `pip install agentic-observability-aws`.
+> [`0.3.0` on npm](https://www.npmjs.com/package/agentic-observability-aws): `npm install agentic-observability-aws`.
+> Reconciliation, validation and redaction (v0.1); Bedrock Guardrail and Knowledge Base telemetry, cost estimates, error classes, failure taxonomy and AgentCore checks (v0.2); CloudWatch export, multi-backend Collector routing and the TypeScript SDK (v0.3).
 > Start with the [quickstart](docs/quickstart.md), which runs entirely on captured fixtures. See the [ROADMAP](ROADMAP.md).
 
 An open-source, AWS-first, OpenTelemetry-native toolkit for the telemetry of production AI and
