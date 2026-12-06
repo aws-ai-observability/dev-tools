@@ -5,7 +5,7 @@
  * driven by the same versioned mapping files as the Python SDK (ADR-0003).
  */
 
-export const VERSION = "0.3.0";
+export const VERSION = "0.4.0";
 
 export * from "./model.js";
 export * as otlpJson from "./otlpJson.js";

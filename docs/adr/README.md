@@ -12,5 +12,4 @@ Format: context, decision, consequences.
 | [0006](0006-slos-via-application-signals.md) | Agent SLOs run on CloudWatch Application Signals | Accepted |
 | [0007](0007-weaver-for-per-span-conformance.md) | Per-span conformance via OTel Weaver; toolkit owns cross-span rules | Accepted |
 | [0008](0008-collector-routing-and-shared-mappings.md) | Route to backends through generated Collector configs; share mappings across SDKs | Accepted |
-
-- [0009: Completed-trace behavioral analysis](0009-completed-trace-behavior.md)
+| [0009](0009-completed-trace-behavior.md) | Completed-trace behavioral analysis and upstream tail sampling | Accepted |
