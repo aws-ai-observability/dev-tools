@@ -62,6 +62,13 @@ def config_cmd(
         ),
     ] = False,
     mapping: Annotated[str, typer.Option(help="Mapping profile name.")] = DEFAULT_MAPPING,
+    tail_sampling: Annotated[
+        bool,
+        typer.Option(
+            "--tail-sampling",
+            help="Keep errors, slow, anomalous and costly AI traces plus a 10% baseline.",
+        ),
+    ] = False,
     write: Annotated[Path | None, typer.Option(help="Write the config to this file.")] = None,
     check: Annotated[
         bool,
@@ -91,7 +98,10 @@ def config_cmd(
                 raise typer.Exit(1)
             return
         spec = collector_config.ConfigSpec(
-            tuple(backend or ()), redact_content=not keep_content, mapping=mapping
+            tuple(backend or ()),
+            redact_content=not keep_content,
+            mapping=mapping,
+            tail_sampling=tail_sampling,
         )
     except collector_config.ConfigError as e:
         typer.echo(f"error: {e}", err=True)
