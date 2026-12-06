@@ -18,7 +18,11 @@ from agentic_observability_aws.core.model import Span, TraceBatch
 from agentic_observability_aws.core.specs import DEFAULT_MAPPING, DEFAULT_PRICE_TABLE
 from agentic_observability_aws.exporters import otlp_http
 from agentic_observability_aws.integrations.bedrock.pricing import PricingError
-from agentic_observability_aws.observability.behavior import BehaviorOptions, analyze_behavior
+from agentic_observability_aws.observability.behavior import (
+    BehaviorOptions,
+    analyze_behavior,
+    annotate_behavior,
+)
 from agentic_observability_aws.processors.normalizer.engine import Report
 from agentic_observability_aws.processors.normalizer.mapping import MappingError
 from agentic_observability_aws.processors.pipeline import Pipeline, PipelineConfig
@@ -523,6 +527,12 @@ def analyze_cmd(
     strict: Annotated[
         bool, typer.Option("--strict", help="Exit 1 on findings or invalid traces.")
     ] = False,
+    annotated_output: Annotated[
+        Path | None,
+        typer.Option(
+            help="Write normalized, redacted OTLP/JSON with root anomaly flags for sampling."
+        ),
+    ] = None,
     repeat_threshold: Annotated[int, typer.Option(min=2)] = 3,
     retry_threshold: Annotated[int, typer.Option(min=2)] = 3,
     tool_call_threshold: Annotated[int, typer.Option(min=2)] = 10,
@@ -543,7 +553,16 @@ def analyze_cmd(
     except ValueError as e:
         _err(f"error: {e}")
         raise typer.Exit(EXIT_INPUT) from e
-    report = analyze_behavior(_load(files), options)
+    batch = _load(files)
+    report = analyze_behavior(batch, options)
+    if annotated_output is not None:
+        Pipeline().process_batch(batch)
+        annotate_behavior(batch, options)
+        try:
+            annotated_output.write_text(otlp_json.dumps(batch), encoding="utf-8")
+        except OSError as e:
+            _err(f"error: annotated output: {e}")
+            raise typer.Exit(EXIT_INPUT) from e
     if fmt is Format.json:
         typer.echo(json.dumps(report, indent=2))
     else:

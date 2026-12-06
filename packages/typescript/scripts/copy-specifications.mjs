@@ -8,7 +8,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const pkg = join(here, "..");
 const source = join(pkg, "..", "..", "specifications");
 const target = join(pkg, "specifications");
-const SUBDIRS = ["attribute-mappings", "telemetry-schemas"];
+const SUBDIRS = ["attribute-mappings", "telemetry-schemas", "reliability-models"];
 
 if (!existsSync(join(source, "attribute-mappings"))) {
   throw new Error(`specifications/ not found at ${source}`);

@@ -47,4 +47,17 @@ export {
   configure,
   reconcilingSpanProcessor,
 } from "./exporter.js";
-export { DEFAULT_MAPPING, ENV_VAR as SPECIFICATIONS_ENV_VAR, specificationsDir } from "./specs.js";
+export {
+  DEFAULT_MAPPING,
+  ENV_VAR as SPECIFICATIONS_ENV_VAR,
+  specificationsDir,
+} from "./specs.js";
+export {
+  type BehaviorOptions,
+  DEFAULT_BEHAVIOR_OPTIONS,
+  BEHAVIOR_FLAG,
+  analyzeBehavior,
+  annotateBehavior,
+  profileTrace,
+  reconstructTrace,
+} from "./behavior.js";

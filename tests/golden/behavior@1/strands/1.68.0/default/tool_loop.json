@@ -1,0 +1,252 @@
+{
+ "options": {
+  "fan_out_threshold": 8,
+  "repeat_threshold": 3,
+  "retry_threshold": 3,
+  "slow_span_ms": 30000,
+  "tool_call_threshold": 10,
+  "tools_per_model_threshold": 5.0
+ },
+ "schema_version": "1.0",
+ "traces": [
+  {
+   "findings": [
+    {
+     "check": "behavior",
+     "code": "BEHAVIOR-STAGNATION",
+     "context": {
+      "evidence": "unchanged_tool_arguments",
+      "repeated_calls": 5
+     },
+     "message": "Observed pattern exceeded the configured threshold; review the completed trace.",
+     "severity": "warning",
+     "source": "agentic-observability-aws",
+     "span_id": "62b864494c9549a9",
+     "trace_id": "4808b42ba109fe310750685da67963d3"
+    },
+    {
+     "check": "behavior",
+     "code": "BEHAVIOR-TOOL-LOOP",
+     "context": {
+      "period": 1,
+      "repetitions": 5,
+      "span_ids": [
+       "62b864494c9549a9",
+       "b07c534307eb9f61",
+       "f3900c03f52589ce",
+       "3661f397beba1ebd",
+       "fb8c3d94d8d9d2ad"
+      ]
+     },
+     "message": "Observed pattern exceeded the configured threshold; review the completed trace.",
+     "severity": "warning",
+     "source": "agentic-observability-aws",
+     "span_id": "62b864494c9549a9",
+     "trace_id": "4808b42ba109fe310750685da67963d3"
+    }
+   ],
+   "graph": {
+    "cycles": [],
+    "duplicate_span_ids": [],
+    "links": [],
+    "missing_parent_span_ids": [],
+    "outside_parent_span_ids": [],
+    "parent_edges": [
+     [
+      "3cefcf6d62e01681",
+      "c6363b137ded57c4"
+     ],
+     [
+      "3cefcf6d62e01681",
+      "f3900c03f52589ce"
+     ],
+     [
+      "415af2f42b6dfe70",
+      "217d32b5cf077ea5"
+     ],
+     [
+      "415af2f42b6dfe70",
+      "fb8c3d94d8d9d2ad"
+     ],
+     [
+      "4fcae3d70490ef38",
+      "4a48c2f357921d60"
+     ],
+     [
+      "4fcae3d70490ef38",
+      "62b864494c9549a9"
+     ],
+     [
+      "6f6a55ab0fe846f7",
+      "629bdbcb0a2fc49a"
+     ],
+     [
+      "6f6a55ab0fe846f7",
+      "b07c534307eb9f61"
+     ],
+     [
+      "887dee70a9c9f586",
+      "3661f397beba1ebd"
+     ],
+     [
+      "887dee70a9c9f586",
+      "59374a1f9811b88a"
+     ],
+     [
+      "c3302046588807a0",
+      "3cefcf6d62e01681"
+     ],
+     [
+      "c3302046588807a0",
+      "415af2f42b6dfe70"
+     ],
+     [
+      "c3302046588807a0",
+      "4fcae3d70490ef38"
+     ],
+     [
+      "c3302046588807a0",
+      "6f6a55ab0fe846f7"
+     ],
+     [
+      "c3302046588807a0",
+      "887dee70a9c9f586"
+     ],
+     [
+      "c3302046588807a0",
+      "e5fbeeb3686497cc"
+     ],
+     [
+      "e5fbeeb3686497cc",
+      "b09f42b3fe02aa44"
+     ]
+    ],
+    "roots": [
+     "c3302046588807a0"
+    ],
+    "span_count": 18,
+    "structure_valid": true
+   },
+   "profile": {
+    "active_ns": 2581931,
+    "invalid_time_span_ids": [],
+    "peak_concurrency": 1,
+    "timeline": [
+     {
+      "duration_ns": 6738623,
+      "self_ns": 761577,
+      "span_id": "c3302046588807a0",
+      "start_offset_ns": 0
+     },
+     {
+      "duration_ns": 1678172,
+      "self_ns": 989027,
+      "span_id": "4fcae3d70490ef38",
+      "start_offset_ns": 292997
+     },
+     {
+      "duration_ns": 216568,
+      "self_ns": 216568,
+      "span_id": "4a48c2f357921d60",
+      "start_offset_ns": 523921
+     },
+     {
+      "duration_ns": 472577,
+      "self_ns": 472577,
+      "span_id": "62b864494c9549a9",
+      "start_offset_ns": 1197699
+     },
+     {
+      "duration_ns": 1036022,
+      "self_ns": 591976,
+      "span_id": "6f6a55ab0fe846f7",
+      "start_offset_ns": 2050625
+     },
+     {
+      "duration_ns": 217800,
+      "self_ns": 217800,
+      "span_id": "629bdbcb0a2fc49a",
+      "start_offset_ns": 2201672
+     },
+     {
+      "duration_ns": 226246,
+      "self_ns": 226246,
+      "span_id": "b07c534307eb9f61",
+      "start_offset_ns": 2656487
+     },
+     {
+      "duration_ns": 878333,
+      "self_ns": 510238,
+      "span_id": "3cefcf6d62e01681",
+      "start_offset_ns": 3139905
+     },
+     {
+      "duration_ns": 175291,
+      "self_ns": 175291,
+      "span_id": "c6363b137ded57c4",
+      "start_offset_ns": 3283900
+     },
+     {
+      "duration_ns": 192804,
+      "self_ns": 192804,
+      "span_id": "f3900c03f52589ce",
+      "start_offset_ns": 3656504
+     },
+     {
+      "duration_ns": 882651,
+      "self_ns": 501621,
+      "span_id": "887dee70a9c9f586",
+      "start_offset_ns": 4083658
+     },
+     {
+      "duration_ns": 196992,
+      "self_ns": 196992,
+      "span_id": "59374a1f9811b88a",
+      "start_offset_ns": 4246517
+     },
+     {
+      "duration_ns": 184038,
+      "self_ns": 184038,
+      "span_id": "3661f397beba1ebd",
+      "start_offset_ns": 4614473
+     },
+     {
+      "duration_ns": 984338,
+      "self_ns": 542527,
+      "span_id": "415af2f42b6dfe70",
+      "start_offset_ns": 5015609
+     },
+     {
+      "duration_ns": 221547,
+      "self_ns": 221547,
+      "span_id": "217d32b5cf077ea5",
+      "start_offset_ns": 5202973
+     },
+     {
+      "duration_ns": 220264,
+      "self_ns": 220264,
+      "span_id": "fb8c3d94d8d9d2ad",
+      "start_offset_ns": 5592599
+     },
+     {
+      "duration_ns": 517530,
+      "self_ns": 259726,
+      "span_id": "e5fbeeb3686497cc",
+      "start_offset_ns": 6059506
+     },
+     {
+      "duration_ns": 257804,
+      "self_ns": 257804,
+      "span_id": "b09f42b3fe02aa44",
+      "start_offset_ns": 6263831
+     }
+    ],
+    "uncovered_ns": 4156692,
+    "wall_ns": 6738623,
+    "work_ns": 2581931
+   },
+   "rules_evaluated": true,
+   "trace_id": "4808b42ba109fe310750685da67963d3"
+  }
+ ]
+}

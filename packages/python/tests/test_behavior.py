@@ -213,3 +213,31 @@ def test_explicit_annotation_and_cli() -> None:
     assert (
         runner.invoke(app, ["telemetry", "analyze", path, "--repeat-threshold", "1"]).exit_code == 2
     )
+
+
+def test_cli_writes_redacted_sampling_annotation(tmp_path) -> None:
+    from conftest import FIXTURES
+
+    from agentic_observability_aws import load_otlp_json
+
+    path = str(FIXTURES / "strands/1.68.0/default/tool_loop.json")
+    out = tmp_path / "annotated.json"
+    result = CliRunner().invoke(app, ["telemetry", "analyze", path, "--annotated-output", str(out)])
+    assert result.exit_code == 0, result.output
+    annotated = load_otlp_json(out)
+    assert next(s for s in annotated.spans() if s.is_root).attributes[BEHAVIOR_FLAG]
+    assert all("gen_ai.tool.call.arguments" not in s.attributes for s in annotated.spans())
+    assert not any(e.name == "gen_ai.tool.message" for s in annotated.spans() for e in s.events)
+
+
+def test_parallel_prefix_does_not_hide_a_sequential_loop() -> None:
+    calls = [span(1, 1, 100), span(2, 2, 3)] + [span(i, i * 10, i * 10 + 5) for i in range(3, 6)]
+    assert "BEHAVIOR-TOOL-LOOP" in codes(row(*calls))
+
+
+def test_large_parallel_group_and_deep_reconstruction() -> None:
+    calls = [span(i) for i in range(1, 3001)]
+    assert codes(row(*calls)) == {"BEHAVIOR-FAN-OUT"}
+    for i, s in enumerate(calls[1:], 1):
+        s.parent_span_id = calls[i - 1].span_id
+    assert reconstruct_trace(calls)["structure_valid"]

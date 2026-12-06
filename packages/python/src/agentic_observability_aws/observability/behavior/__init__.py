@@ -9,7 +9,6 @@ from __future__ import annotations
 import math
 from collections import defaultdict
 from dataclasses import asdict, dataclass
-from itertools import pairwise
 from typing import Any
 
 from agentic_observability_aws.core.findings import Finding, Severity, sort_findings
@@ -48,7 +47,12 @@ class BehaviorOptions:
                 raise ValueError(f"{key} must be an integer >= 2")
         for key in ("tools_per_model_threshold", "slow_span_ms"):
             value = getattr(self, key)
-            if isinstance(value, bool) or not math.isfinite(value) or value <= 0:
+            if (
+                isinstance(value, bool)
+                or not isinstance(value, int | float)
+                or not math.isfinite(value)
+                or value <= 0
+            ):
                 raise ValueError(f"{key} must be finite and > 0")
 
 
@@ -99,20 +103,24 @@ def _rules(spans: list[Span], opts: BehaviorOptions) -> list[Finding]:
         signatures = [
             (s.attributes.get("gen_ai.tool.name"), fingerprint(s) or s.span_id) for s in tools
         ]
-        # Repeated contiguous sequences (period 1..4); emit once per sibling group.
+        # Suffix lengths keep loop detection linear for fixed periods, including parallel work.
+        sequential = [1] * len(tools)
+        for i in range(len(tools) - 2, -1, -1):
+            if tools[i].end_time_unix_nano <= tools[i + 1].start_time_unix_nano:
+                sequential[i] = sequential[i + 1] + 1
         found = False
         for period in range(1, 5):
+            repeats = [1] * (len(tools) + period)
+            for i in range(len(tools) - 2 * period, -1, -1):
+                if signatures[i : i + period] == signatures[i + period : i + 2 * period]:
+                    repeats[i] = repeats[i + period] + 1
             for start in range(len(tools) - period * opts.repeat_threshold + 1):
                 pattern = signatures[start : start + period]
                 if any(not isinstance(name, str) or not name for name, _ in pattern):
                     continue
-                n = 1
-                while signatures[start + n * period : start + (n + 1) * period] == pattern:
-                    n += 1
+                n = min(repeats[start], sequential[start] // period)
                 if n >= opts.repeat_threshold:
                     run = tools[start : start + n * period]
-                    if any(a.end_time_unix_nano > b.start_time_unix_nano for a, b in pairwise(run)):
-                        continue  # parallel identical work is not a sequential loop
                     out.append(
                         _finding(
                             "BEHAVIOR-TOOL-LOOP",

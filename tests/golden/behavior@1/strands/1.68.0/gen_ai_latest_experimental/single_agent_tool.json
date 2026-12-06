@@ -1,0 +1,98 @@
+{
+ "options": {
+  "fan_out_threshold": 8,
+  "repeat_threshold": 3,
+  "retry_threshold": 3,
+  "slow_span_ms": 30000,
+  "tool_call_threshold": 10,
+  "tools_per_model_threshold": 5.0
+ },
+ "schema_version": "1.0",
+ "traces": [
+  {
+   "findings": [],
+   "graph": {
+    "cycles": [],
+    "duplicate_span_ids": [],
+    "links": [],
+    "missing_parent_span_ids": [],
+    "outside_parent_span_ids": [],
+    "parent_edges": [
+     [
+      "d6caf5010211c974",
+      "a08bf3f755a75dd1"
+     ],
+     [
+      "ea7bea29545dc751",
+      "d6caf5010211c974"
+     ],
+     [
+      "ea7bea29545dc751",
+      "f506dff803cd2609"
+     ],
+     [
+      "f506dff803cd2609",
+      "6cc02e315dc78513"
+     ],
+     [
+      "f506dff803cd2609",
+      "7e84922dfaebe91a"
+     ]
+    ],
+    "roots": [
+     "ea7bea29545dc751"
+    ],
+    "span_count": 6,
+    "structure_valid": true
+   },
+   "profile": {
+    "active_ns": 768461,
+    "invalid_time_span_ids": [],
+    "peak_concurrency": 1,
+    "timeline": [
+     {
+      "duration_ns": 2396160,
+      "self_ns": 524934,
+      "span_id": "ea7bea29545dc751",
+      "start_offset_ns": 0
+     },
+     {
+      "duration_ns": 1506877,
+      "self_ns": 903519,
+      "span_id": "f506dff803cd2609",
+      "start_offset_ns": 311402
+     },
+     {
+      "duration_ns": 195469,
+      "self_ns": 195469,
+      "span_id": "7e84922dfaebe91a",
+      "start_offset_ns": 535082
+     },
+     {
+      "duration_ns": 407889,
+      "self_ns": 407889,
+      "span_id": "6cc02e315dc78513",
+      "start_offset_ns": 1113835
+     },
+     {
+      "duration_ns": 364349,
+      "self_ns": 199246,
+      "span_id": "d6caf5010211c974",
+      "start_offset_ns": 1879842
+     },
+     {
+      "duration_ns": 165103,
+      "self_ns": 165103,
+      "span_id": "a08bf3f755a75dd1",
+      "start_offset_ns": 2022023
+     }
+    ],
+    "uncovered_ns": 1627699,
+    "wall_ns": 2396160,
+    "work_ns": 768461
+   },
+   "rules_evaluated": true,
+   "trace_id": "4e639ce696fe3e5a8fdaab37348ad801"
+  }
+ ]
+}
