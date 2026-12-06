@@ -120,3 +120,66 @@ it.each([
 ])("rejects invalid thresholds %j", (opts) => {
   expect(() => analyzeBehavior({ resourceSpans: [] }, opts)).toThrow();
 });
+
+it("detects retries, alternating loops, tool amplification and slow spans", () => {
+  const retries = [tool(1), tool(2), tool(3)];
+  retries[0]!.status.code = retries[1]!.status.code = "STATUS_CODE_ERROR";
+  expect(
+    analyzeBehavior(batch(retries)).traces[0]!.findings.map((f) => f.code),
+  ).toContain("BEHAVIOR-RETRY-AMPLIFICATION");
+  retries[0]!.status.code = "STATUS_CODE_OK";
+  expect(
+    analyzeBehavior(batch(retries)).traces[0]!.findings.map((f) => f.code),
+  ).not.toContain("BEHAVIOR-RETRY-AMPLIFICATION");
+  const alternating = Array.from({ length: 6 }, (_, i) => tool(i + 1));
+  alternating.forEach(
+    (s, i) => (s.attributes["gen_ai.tool.name"] = String(i % 2)),
+  );
+  expect(
+    analyzeBehavior(batch(alternating)).traces[0]!.findings[0]!.context.period,
+  ).toBe(2);
+  const amplified = Array.from({ length: 10 }, (_, i) => tool(i + 1));
+  amplified.forEach((s, i) => (s.attributes["gen_ai.tool.name"] = String(i)));
+  const model = tool(11);
+  model.attributes["gen_ai.operation.name"] = "chat";
+  model.attributes["gen_ai.request.model"] = "model";
+  expect(
+    analyzeBehavior(batch([...amplified, model])).traces[0]!.findings.map(
+      (f) => f.code,
+    ),
+  ).toContain("BEHAVIOR-TOOL-AMPLIFICATION");
+  expect(
+    analyzeBehavior(batch([tool(1, 1n, 30_000_000_001n)])).traces[0]!
+      .findings[0]!.code,
+  ).toBe("BEHAVIOR-SLOW-SPAN");
+});
+
+it("profiles clipped child unions, remote parents and cross-trace links", () => {
+  const parent = tool(1, 10n, 110n),
+    a = tool(2, 20n, 80n),
+    b = tool(3, 50n, 100n);
+  a.parentSpanId = b.parentSpanId = parent.spanId;
+  const result = profileTrace([parent, a, b]);
+  expect(result).toMatchObject({
+    wall_ns: 100,
+    work_ns: 110,
+    active_ns: 80,
+    uncovered_ns: 20,
+  });
+  expect(result.timeline[0]!.self_ns).toBe(20);
+  a.parentSpanId = "f".repeat(16);
+  a.links = [
+    {
+      traceId: "b".repeat(32),
+      spanId: "c".repeat(16),
+      traceState: "",
+      attributes: {},
+      droppedAttributesCount: 0,
+    },
+  ];
+  expect(reconstructTrace([a])).toMatchObject({
+    missing_parent_span_ids: [a.spanId],
+    structure_valid: true,
+    links: [[a.spanId, "b".repeat(32), "c".repeat(16)]],
+  });
+});
