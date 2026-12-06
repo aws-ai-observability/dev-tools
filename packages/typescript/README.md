@@ -70,3 +70,17 @@ reads the output of this SDK: `agentic-observability-aws telemetry diagnose trac
 
 `AGENTIC_OBSERVABILITY_AWS_SPECIFICATIONS` points the SDK at another `specifications/` directory.
 Requires Node.js 20 or later. License: MIT.
+
+## Behavioral observability (0.4)
+
+Analyze completed traces, reconstruct dependencies and profile overlapping work with the
+[behavioral guide](../../docs/behavior.md). Analysis does not mutate input or buffer streaming
+export batches. Rules report evidence without names, payloads or exception messages.
+
+```typescript
+import { analyzeBehavior, annotateBehavior, profileTrace, reconstructTrace } from "agentic-observability-aws";
+// batch is a completed OTLP/JSON TraceBatch, loaded with otlpJson.parse().
+const report = analyzeBehavior(batch, { repeat_threshold: 3 });
+// Explicit opt-in after trace assembly, before the existing redaction/export path:
+annotateBehavior(batch);
+```

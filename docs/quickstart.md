@@ -269,3 +269,16 @@ Its tests reproduce the Python pipeline's output for every fixture
 Exit codes for `telemetry validate`: 0 report produced (always, in `--mode warn`), 1 findings at
 warning or error in `--mode strict`, 2 unreadable input, bad options, or Weaver unavailable.
 `telemetry diagnose`: 0, or 1 with `--strict` when a trace's outcome is `failed`; 2 for bad input.
+
+## 8. Analyze completed agent behavior (v0.4)
+
+```bash
+$A telemetry analyze tests/fixtures/strands/1.68.0/default/tool_loop.json
+$A telemetry analyze tests/fixtures/strands/1.68.0/default/tool_loop.json --format json
+```
+
+The captured loop produces loop/stagnation warnings without printing content. Add `--strict`
+for a failing check, or `--annotated-output annotated.json` to write normalized/redacted spans
+with root anomaly flags for downstream sampling. The same analysis is available in Python and
+TypeScript. See [the behavioral guide](behavior.md) for thresholds, concurrency profiles,
+reconstruction and `collector config --tail-sampling`.

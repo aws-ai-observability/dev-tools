@@ -174,6 +174,7 @@ class ConfigSpec:
     backends: tuple[str, ...]
     redact_content: bool = True
     mapping: str = DEFAULT_MAPPING
+    tail_sampling: bool = False
 
     def __post_init__(self) -> None:
         if not self.backends:
@@ -192,6 +193,8 @@ class ConfigSpec:
             out += ["--backend", b]
         if not self.redact_content:
             out.append("--keep-content")
+        if self.tail_sampling:
+            out.append("--tail-sampling")
         if self.mapping != DEFAULT_MAPPING:
             out += ["--mapping", self.mapping]
         return out
@@ -201,17 +204,20 @@ class ConfigSpec:
         backends: list[str] = []
         redact = True
         mapping = DEFAULT_MAPPING
+        tail_sampling = False
         it = iter(args)
         for a in it:
             if a == "--backend":
                 backends.append(next(it, ""))
             elif a == "--keep-content":
                 redact = False
+            elif a == "--tail-sampling":
+                tail_sampling = True
             elif a == "--mapping":
                 mapping = next(it, DEFAULT_MAPPING)
             else:
                 raise ConfigError(f"unrecognised argument in header: {a!r}")
-        return cls(tuple(backends), redact, mapping)
+        return cls(tuple(backends), redact, mapping, tail_sampling)
 
 
 def _dump(section: dict[str, Any], indent: int = 2) -> list[str]:
@@ -269,6 +275,10 @@ def render(spec: ConfigSpec) -> str:
     lines += ottl.render_for(spec.mapping).rstrip("\n").split("\n")
     if spec.redact_content:
         lines += redaction.render().rstrip("\n").split("\n")
+    if spec.tail_sampling:
+        from agentic_observability_aws.integrations.collector.sampling import processor
+
+        lines += _dump(processor())
     lines += [
         "  batch:",
         "    # Stay well under the CloudWatch limit of 10,000 spans per request.",
@@ -291,6 +301,8 @@ def render(spec: ConfigSpec) -> str:
     trace_processors = ["memory_limiter", ottl.PROCESSOR]
     if spec.redact_content:
         trace_processors += [redaction.FILTER, redaction.TRANSFORM]
+    if spec.tail_sampling:
+        trace_processors.append("tail_sampling/ai")
     trace_processors.append("batch")
     lines += ["", "service:"]
     if extensions:

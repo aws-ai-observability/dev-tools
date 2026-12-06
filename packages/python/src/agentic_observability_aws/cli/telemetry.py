@@ -18,6 +18,11 @@ from agentic_observability_aws.core.model import Span, TraceBatch
 from agentic_observability_aws.core.specs import DEFAULT_MAPPING, DEFAULT_PRICE_TABLE
 from agentic_observability_aws.exporters import otlp_http
 from agentic_observability_aws.integrations.bedrock.pricing import PricingError
+from agentic_observability_aws.observability.behavior import (
+    BehaviorOptions,
+    analyze_behavior,
+    annotate_behavior,
+)
 from agentic_observability_aws.processors.normalizer.engine import Report
 from agentic_observability_aws.processors.normalizer.mapping import MappingError
 from agentic_observability_aws.processors.pipeline import Pipeline, PipelineConfig
@@ -513,3 +518,67 @@ def send_cmd(
         total += result.spans
         _err(f"{f}: {result.spans} span(s) -> {result.endpoint} (HTTP {result.status})")
     _err(f"sent {total} span(s) from {len(files)} file(s){' unchanged' if raw else ''}")
+
+
+@app.command("analyze")
+def analyze_cmd(
+    files: Annotated[list[Path], typer.Argument(help="Completed OTLP/JSON trace files.")],
+    fmt: Annotated[Format, typer.Option("--format")] = Format.text,
+    strict: Annotated[
+        bool, typer.Option("--strict", help="Exit 1 on findings or invalid traces.")
+    ] = False,
+    annotated_output: Annotated[
+        Path | None,
+        typer.Option(
+            help="Write normalized, redacted OTLP/JSON with root anomaly flags for sampling."
+        ),
+    ] = None,
+    repeat_threshold: Annotated[int, typer.Option(min=2)] = 3,
+    retry_threshold: Annotated[int, typer.Option(min=2)] = 3,
+    tool_call_threshold: Annotated[int, typer.Option(min=2)] = 10,
+    tools_per_model_threshold: Annotated[float, typer.Option(min=0.001)] = 5.0,
+    fan_out_threshold: Annotated[int, typer.Option(min=2)] = 8,
+    slow_span_ms: Annotated[float, typer.Option(min=0.001)] = 30_000,
+) -> None:
+    """Analyze behavior, reconstruct dependencies and profile concurrent work without content."""
+    try:
+        options = BehaviorOptions(
+            repeat_threshold=repeat_threshold,
+            retry_threshold=retry_threshold,
+            tool_call_threshold=tool_call_threshold,
+            tools_per_model_threshold=tools_per_model_threshold,
+            fan_out_threshold=fan_out_threshold,
+            slow_span_ms=slow_span_ms,
+        )
+    except ValueError as e:
+        _err(f"error: {e}")
+        raise typer.Exit(EXIT_INPUT) from e
+    batch = _load(files)
+    report = analyze_behavior(batch, options)
+    if annotated_output is not None:
+        Pipeline().process_batch(batch)
+        annotate_behavior(batch, options)
+        try:
+            annotated_output.write_text(otlp_json.dumps(batch), encoding="utf-8")
+        except OSError as e:
+            _err(f"error: annotated output: {e}")
+            raise typer.Exit(EXIT_INPUT) from e
+    if fmt is Format.json:
+        typer.echo(json.dumps(report, indent=2))
+    else:
+        for row in report["traces"]:
+            p = row["profile"]
+            typer.echo(
+                f"trace {row['trace_id']}  {row['graph']['span_count']} span(s)  "
+                f"wall {p['wall_ns'] / 1e6:.2f} ms  "
+                f"active {p['active_ns'] / 1e6:.2f} ms  "
+                f"peak concurrency {p['peak_concurrency']}"
+            )
+            if not row["rules_evaluated"]:
+                typer.echo("  invalid structure/timestamps: behavioral rules skipped")
+            if row["graph"]["missing_parent_span_ids"]:
+                typer.echo("  missing parents: trace may be partial or have remote parents")
+            for finding in row["findings"]:
+                typer.echo(f"  {finding['code']} ({finding['span_id']})")
+    if strict and any(r["findings"] or not r["rules_evaluated"] for r in report["traces"]):
+        raise typer.Exit(EXIT_FINDINGS)

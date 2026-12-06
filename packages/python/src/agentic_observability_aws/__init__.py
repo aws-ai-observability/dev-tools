@@ -18,6 +18,13 @@ from agentic_observability_aws.core.otlp_json import dumps as dump_otlp_json
 from agentic_observability_aws.core.otlp_json import load as load_otlp_json
 from agentic_observability_aws.exporters.reconciling import ReconcilingSpanExporter
 from agentic_observability_aws.integrations.bedrock.hooks import instrument as instrument_bedrock
+from agentic_observability_aws.observability.behavior import (
+    BehaviorOptions,
+    analyze_behavior,
+    annotate_behavior,
+)
+from agentic_observability_aws.observability.profiling import profile_trace
+from agentic_observability_aws.observability.topology import reconstruct_trace
 from agentic_observability_aws.processors.normalizer.engine import Report
 from agentic_observability_aws.processors.pipeline import Pipeline, PipelineConfig
 from agentic_observability_aws.processors.redactor.redactor import RedactionPolicy
@@ -30,6 +37,7 @@ except PackageNotFoundError:  # pragma: no cover - running from a source tree wi
     __version__ = "0.0.0"
 
 __all__ = [
+    "BehaviorOptions",
     "ConfigurationError",
     "ConfigureResult",
     "Finding",
@@ -41,9 +49,13 @@ __all__ = [
     "Severity",
     "ValidationOptions",
     "__version__",
+    "analyze_behavior",
+    "annotate_behavior",
     "configure",
     "dump_otlp_json",
     "instrument_bedrock",
     "load_otlp_json",
+    "profile_trace",
+    "reconstruct_trace",
     "validate",
 ]

@@ -1,0 +1,98 @@
+{
+ "options": {
+  "fan_out_threshold": 8,
+  "repeat_threshold": 3,
+  "retry_threshold": 3,
+  "slow_span_ms": 30000,
+  "tool_call_threshold": 10,
+  "tools_per_model_threshold": 5.0
+ },
+ "schema_version": "1.0",
+ "traces": [
+  {
+   "findings": [],
+   "graph": {
+    "cycles": [],
+    "duplicate_span_ids": [],
+    "links": [],
+    "missing_parent_span_ids": [],
+    "outside_parent_span_ids": [],
+    "parent_edges": [
+     [
+      "1d8222b731557349",
+      "ac203c23d2bb3266"
+     ],
+     [
+      "1d8222b731557349",
+      "d0614b5cdbc70c72"
+     ],
+     [
+      "ac203c23d2bb3266",
+      "68ad3e4eab3f710c"
+     ],
+     [
+      "ac203c23d2bb3266",
+      "bbcc1541fde4d49e"
+     ],
+     [
+      "d0614b5cdbc70c72",
+      "fc72ff420ecf2a40"
+     ]
+    ],
+    "roots": [
+     "1d8222b731557349"
+    ],
+    "span_count": 6,
+    "structure_valid": true
+   },
+   "profile": {
+    "active_ns": 2338986,
+    "invalid_time_span_ids": [],
+    "peak_concurrency": 1,
+    "timeline": [
+     {
+      "duration_ns": 4217675,
+      "self_ns": 509666,
+      "span_id": "1d8222b731557349",
+      "start_offset_ns": 0
+     },
+     {
+      "duration_ns": 3273401,
+      "self_ns": 1119716,
+      "span_id": "ac203c23d2bb3266",
+      "start_offset_ns": 264506
+     },
+     {
+      "duration_ns": 228700,
+      "self_ns": 228700,
+      "span_id": "68ad3e4eab3f710c",
+      "start_offset_ns": 471286
+     },
+     {
+      "duration_ns": 1924985,
+      "self_ns": 1924985,
+      "span_id": "bbcc1541fde4d49e",
+      "start_offset_ns": 1149581
+     },
+     {
+      "duration_ns": 434608,
+      "self_ns": 249307,
+      "span_id": "d0614b5cdbc70c72",
+      "start_offset_ns": 3621130
+     },
+     {
+      "duration_ns": 185301,
+      "self_ns": 185301,
+      "span_id": "fc72ff420ecf2a40",
+      "start_offset_ns": 3801200
+     }
+    ],
+    "uncovered_ns": 1878689,
+    "wall_ns": 4217675,
+    "work_ns": 2338986
+   },
+   "rules_evaluated": true,
+   "trace_id": "331501249f7abeb4f32e82edafee3539"
+  }
+ ]
+}

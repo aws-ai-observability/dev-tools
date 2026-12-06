@@ -1,0 +1,98 @@
+{
+ "options": {
+  "fan_out_threshold": 8,
+  "repeat_threshold": 3,
+  "retry_threshold": 3,
+  "slow_span_ms": 30000,
+  "tool_call_threshold": 10,
+  "tools_per_model_threshold": 5.0
+ },
+ "schema_version": "1.0",
+ "traces": [
+  {
+   "findings": [],
+   "graph": {
+    "cycles": [],
+    "duplicate_span_ids": [],
+    "links": [],
+    "missing_parent_span_ids": [],
+    "outside_parent_span_ids": [],
+    "parent_edges": [
+     [
+      "16f2b966565b3531",
+      "a025a075c0eb125e"
+     ],
+     [
+      "6c250be9c2ba0601",
+      "192408954797e20e"
+     ],
+     [
+      "6c250be9c2ba0601",
+      "847ae01085e3bbd3"
+     ],
+     [
+      "97586d40d9c2a6d4",
+      "16f2b966565b3531"
+     ],
+     [
+      "97586d40d9c2a6d4",
+      "6c250be9c2ba0601"
+     ]
+    ],
+    "roots": [
+     "97586d40d9c2a6d4"
+    ],
+    "span_count": 6,
+    "structure_valid": true
+   },
+   "profile": {
+    "active_ns": 1261946,
+    "invalid_time_span_ids": [],
+    "peak_concurrency": 1,
+    "timeline": [
+     {
+      "duration_ns": 3200236,
+      "self_ns": 733417,
+      "span_id": "97586d40d9c2a6d4",
+      "start_offset_ns": 0
+     },
+     {
+      "duration_ns": 2077885,
+      "self_ns": 988275,
+      "span_id": "6c250be9c2ba0601",
+      "start_offset_ns": 530374
+     },
+     {
+      "duration_ns": 180671,
+      "self_ns": 180671,
+      "span_id": "192408954797e20e",
+      "start_offset_ns": 789079
+     },
+     {
+      "duration_ns": 908939,
+      "self_ns": 908939,
+      "span_id": "847ae01085e3bbd3",
+      "start_offset_ns": 1395442
+     },
+     {
+      "duration_ns": 388934,
+      "self_ns": 216598,
+      "span_id": "16f2b966565b3531",
+      "start_offset_ns": 2669562
+     },
+     {
+      "duration_ns": 172336,
+      "self_ns": 172336,
+      "span_id": "a025a075c0eb125e",
+      "start_offset_ns": 2820609
+     }
+    ],
+    "uncovered_ns": 1938290,
+    "wall_ns": 3200236,
+    "work_ns": 1261946
+   },
+   "rules_evaluated": true,
+   "trace_id": "d472ae3c802af3d753417de59c66cdc4"
+  }
+ ]
+}

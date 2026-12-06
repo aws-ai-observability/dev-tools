@@ -44,3 +44,9 @@ CloudWatch OTLP exporter, `[conformance]` for OTel Weaver live-check replay
 `agentic-observability-aws`.
 Documentation: [quickstart](https://github.com/aws-ai-observability/dev-tools/blob/main/docs/quickstart.md).
 License: MIT.
+
+## Behavioral observability (0.4)
+
+Analyze completed traces, reconstruct dependencies and profile overlapping work with the
+[behavioral guide](../../docs/behavior.md). Analysis does not mutate input or buffer streaming
+export batches. Rules report evidence without names, payloads or exception messages.

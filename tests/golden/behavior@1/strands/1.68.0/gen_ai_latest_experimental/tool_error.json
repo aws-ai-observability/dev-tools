@@ -1,0 +1,98 @@
+{
+ "options": {
+  "fan_out_threshold": 8,
+  "repeat_threshold": 3,
+  "retry_threshold": 3,
+  "slow_span_ms": 30000,
+  "tool_call_threshold": 10,
+  "tools_per_model_threshold": 5.0
+ },
+ "schema_version": "1.0",
+ "traces": [
+  {
+   "findings": [],
+   "graph": {
+    "cycles": [],
+    "duplicate_span_ids": [],
+    "links": [],
+    "missing_parent_span_ids": [],
+    "outside_parent_span_ids": [],
+    "parent_edges": [
+     [
+      "5daa66181da10d7b",
+      "9299c94e0e5780be"
+     ],
+     [
+      "b3b18394bf137d33",
+      "5daa66181da10d7b"
+     ],
+     [
+      "b3b18394bf137d33",
+      "c0d3520f91c4a8e9"
+     ],
+     [
+      "c0d3520f91c4a8e9",
+      "7f35163af259b85a"
+     ],
+     [
+      "c0d3520f91c4a8e9",
+      "977cd0c728e7525b"
+     ]
+    ],
+    "roots": [
+     "b3b18394bf137d33"
+    ],
+    "span_count": 6,
+    "structure_valid": true
+   },
+   "profile": {
+    "active_ns": 1709619,
+    "invalid_time_span_ids": [],
+    "peak_concurrency": 1,
+    "timeline": [
+     {
+      "duration_ns": 3689374,
+      "self_ns": 688634,
+      "span_id": "b3b18394bf137d33",
+      "start_offset_ns": 0
+     },
+     {
+      "duration_ns": 2592700,
+      "self_ns": 1062110,
+      "span_id": "c0d3520f91c4a8e9",
+      "start_offset_ns": 464032
+     },
+     {
+      "duration_ns": 332400,
+      "self_ns": 332400,
+      "span_id": "977cd0c728e7525b",
+      "start_offset_ns": 804066
+     },
+     {
+      "duration_ns": 1198190,
+      "self_ns": 1198190,
+      "span_id": "7f35163af259b85a",
+      "start_offset_ns": 1539156
+     },
+     {
+      "duration_ns": 408040,
+      "self_ns": 229011,
+      "span_id": "5daa66181da10d7b",
+      "start_offset_ns": 3125308
+     },
+     {
+      "duration_ns": 179029,
+      "self_ns": 179029,
+      "span_id": "9299c94e0e5780be",
+      "start_offset_ns": 3285372
+     }
+    ],
+    "uncovered_ns": 1979755,
+    "wall_ns": 3689374,
+    "work_ns": 1709619
+   },
+   "rules_evaluated": true,
+   "trace_id": "26ec767f2f5aed8b3d1e51a7c159cde4"
+  }
+ ]
+}

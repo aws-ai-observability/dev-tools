@@ -1,8 +1,8 @@
 # agentic-observability-aws
 
-> [`0.3.0` on PyPI](https://pypi.org/project/agentic-observability-aws/): `pip install agentic-observability-aws`.
-> [`0.3.0` on npm](https://www.npmjs.com/package/agentic-observability-aws): `npm install agentic-observability-aws`.
-> Reconciliation, validation and redaction (v0.1); Bedrock Guardrail and Knowledge Base telemetry, cost estimates, error classes, failure taxonomy and AgentCore checks (v0.2); CloudWatch export, multi-backend Collector routing and the TypeScript SDK (v0.3).
+> [`0.4.0` on PyPI](https://pypi.org/project/agentic-observability-aws/): `pip install agentic-observability-aws`.
+> [`0.4.0` on npm](https://www.npmjs.com/package/agentic-observability-aws): `npm install agentic-observability-aws`.
+> Reconciliation, validation and redaction (v0.1); Bedrock Guardrail and Knowledge Base telemetry, cost estimates, error classes, failure taxonomy and AgentCore checks (v0.2); CloudWatch export, multi-backend Collector routing and the TypeScript SDK (v0.3); completed-trace behavioural analysis, concurrency profiling and AI-aware tail sampling (v0.4).
 > Start with the [quickstart](docs/quickstart.md), which runs entirely on captured fixtures. See the [ROADMAP](ROADMAP.md).
 
 An open-source, AWS-first, OpenTelemetry-native toolkit for the telemetry of production AI and
@@ -25,6 +25,9 @@ It **extends** the telemetry those services and frameworks already emit. It does
   Collector configs that fan out to CloudWatch, Langfuse, Datadog, Tempo and Jaeger, with content
   removed before every exporter.
 - **Python and TypeScript**: both SDKs run the same versioned mapping files.
+- **Behavioural observability**: completed-trace loop, retry, amplification, fan-out, stagnation,
+  timeout and latency rules; concurrency-aware profiles and dependency reconstruction in both SDKs
+  ([guide](docs/behavior.md)). Opt-in Collector tail sampling keeps anomalies and costly calls.
 - **Agent reliability**: behavioural rules, chaos-experiment analysis, and agent-outcome SLIs that feed
   CloudWatch Application Signals SLOs.
 
@@ -67,10 +70,11 @@ aoa.configure()  # wraps the existing provider's exporters: reconcile, enrich, c
 |---|---|
 | `telemetry validate` | Cross-span, content-exposure, AgentCore and (`--profile omni`) CloudWatch OTLP / Omni checks; `--conformance` adds Weaver |
 | `telemetry normalize` | Applies [`otel-genai@0.1.0`](specifications/attribute-mappings/otel-genai@0.1.0.yaml), enriches root `session.id`, adds error classes, failure categories and cost estimates, redacts |
+| `telemetry analyze` | Completed-trace behavioral rules, dependency graph and concurrency profile; `--strict` and `--annotated-output` for sampling ([guide](docs/behavior.md)) |
 | `telemetry diagnose` | Failure category, root-cause span, evidence and confidence per failing trace ([taxonomy](specifications/reliability-models/failure-taxonomy@1.yaml)); Bedrock cost estimate per trace ([price tables](specifications/pricing/README.md)) |
 | `telemetry inspect` | Span tree with GenAI attributes and model-span token totals |
 | `collector ottl` | Generates the Collector `transform` block from the same mapping file |
-| `collector config` | Generates complete Collector configs for `cloudwatch`, `langfuse`, `datadog`, `tempo` and `jaeger`, with content redaction ([configs](collector/config), [routing example](examples/collector-routing/README.md)) |
+| `collector config` | Generates complete Collector configs for `cloudwatch`, `langfuse`, `datadog`, `tempo` and `jaeger`, with content redaction; `--tail-sampling` adds AI-aware sampling ([configs](collector/config), [routing example](examples/collector-routing/README.md)) |
 | `telemetry send` | Replays OTLP/JSON files to a Collector or backend over OTLP/HTTP, normalized and redacted by default |
 | `cloudwatch_span_exporter()` | OTLP/HTTP exporter for the CloudWatch traces endpoint, SigV4 or X-Ray API key ([example](examples/cloudwatch/README.md)) |
 | `doctor`, `doctor omni`, `doctor agentcore` | Read-only checks: provider, Bedrock hooks, exporter endpoint and protocol, credentials, Transaction Search, AgentCore settings |

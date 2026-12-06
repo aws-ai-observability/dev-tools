@@ -1,0 +1,108 @@
+{
+ "options": {
+  "fan_out_threshold": 8,
+  "repeat_threshold": 3,
+  "retry_threshold": 3,
+  "slow_span_ms": 30000,
+  "tool_call_threshold": 10,
+  "tools_per_model_threshold": 5.0
+ },
+ "schema_version": "1.0",
+ "traces": [
+  {
+   "findings": [],
+   "graph": {
+    "cycles": [],
+    "duplicate_span_ids": [],
+    "links": [],
+    "missing_parent_span_ids": [],
+    "outside_parent_span_ids": [],
+    "parent_edges": [
+     [
+      "330438ae5c232cae",
+      "6caa949b6b5e03a1"
+     ],
+     [
+      "6caa949b6b5e03a1",
+      "44aaf01940dd2a54"
+     ],
+     [
+      "92ab0eb80eb633f9",
+      "b52ebddce6e0def5"
+     ],
+     [
+      "c3734e46f77d1447",
+      "330438ae5c232cae"
+     ],
+     [
+      "c3734e46f77d1447",
+      "ed424633bac7efea"
+     ],
+     [
+      "ed424633bac7efea",
+      "92ab0eb80eb633f9"
+     ]
+    ],
+    "roots": [
+     "c3734e46f77d1447"
+    ],
+    "span_count": 7,
+    "structure_valid": true
+   },
+   "profile": {
+    "active_ns": 356153,
+    "invalid_time_span_ids": [],
+    "peak_concurrency": 1,
+    "timeline": [
+     {
+      "duration_ns": 2321783,
+      "self_ns": 706938,
+      "span_id": "c3734e46f77d1447",
+      "start_offset_ns": 0
+     },
+     {
+      "duration_ns": 899382,
+      "self_ns": 446560,
+      "span_id": "ed424633bac7efea",
+      "start_offset_ns": 346526
+     },
+     {
+      "duration_ns": 452822,
+      "self_ns": 259157,
+      "span_id": "92ab0eb80eb633f9",
+      "start_offset_ns": 557764
+     },
+     {
+      "duration_ns": 193665,
+      "self_ns": 193665,
+      "span_id": "b52ebddce6e0def5",
+      "start_offset_ns": 705055
+     },
+     {
+      "duration_ns": 715463,
+      "self_ns": 344501,
+      "span_id": "330438ae5c232cae",
+      "start_offset_ns": 1487592
+     },
+     {
+      "duration_ns": 370962,
+      "self_ns": 208474,
+      "span_id": "6caa949b6b5e03a1",
+      "start_offset_ns": 1664987
+     },
+     {
+      "duration_ns": 162488,
+      "self_ns": 162488,
+      "span_id": "44aaf01940dd2a54",
+      "start_offset_ns": 1799605
+     }
+    ],
+    "uncovered_ns": 1965630,
+    "wall_ns": 2321783,
+    "work_ns": 356153
+   },
+   "rules_evaluated": true,
+   "trace_id": "e1ba86cfecf693f406bee088c09206b7"
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "options": {
+  "fan_out_threshold": 8,
+  "repeat_threshold": 3,
+  "retry_threshold": 3,
+  "slow_span_ms": 30000,
+  "tool_call_threshold": 10,
+  "tools_per_model_threshold": 5.0
+ },
+ "schema_version": "1.0",
+ "traces": [
+  {
+   "findings": [],
+   "graph": {
+    "cycles": [],
+    "duplicate_span_ids": [],
+    "links": [],
+    "missing_parent_span_ids": [],
+    "outside_parent_span_ids": [],
+    "parent_edges": [],
+    "roots": [
+     "00c96215bfae2d72"
+    ],
+    "span_count": 1,
+    "structure_valid": true
+   },
+   "profile": {
+    "active_ns": 1389281,
+    "invalid_time_span_ids": [],
+    "peak_concurrency": 1,
+    "timeline": [
+     {
+      "duration_ns": 1389281,
+      "self_ns": 1389281,
+      "span_id": "00c96215bfae2d72",
+      "start_offset_ns": 0
+     }
+    ],
+    "uncovered_ns": 0,
+    "wall_ns": 1389281,
+    "work_ns": 1389281
+   },
+   "rules_evaluated": true,
+   "trace_id": "7125be401d29c20ee56c6fa98cf09009"
+  }
+ ]
+}
