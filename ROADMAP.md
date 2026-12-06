@@ -49,10 +49,14 @@ TypeScript SDK on npm, driven by the same mapping files and tested against golde
 Python pipeline ([ADR-0008](docs/adr/0008-collector-routing-and-shared-mappings.md)). Backlog
 E-01–E-06, T-01–T-07, all done.
 
-### v0.4: Agentic behavioural observability
+### v0.4: Agentic behavioural observability ✅ (released as 0.4.0, 2026-12-06)
 Deterministic rules over completed traces: loops (the `tool_loop` fixture), retry amplification,
 tool-call amplification, fan-out, stagnation, timeouts. Concurrency-aware execution profiling. Trace
-reconstruction. AI-aware tail-sampling policies for the Collector.
+reconstruction. AI-aware tail-sampling policies for the Collector. Python and TypeScript completed-trace
+APIs share content-free report goldens. `telemetry analyze` supports strict checks and redacted
+sampling annotations; `collector config --tail-sampling` adds opt-in policies. See the
+[behavioral guide](docs/behavior.md) and [ADR-0009](docs/adr/0009-completed-trace-behavior.md).
+Backlog O-01–O-07, all done. Streaming export-path analysis remains out of scope for this release.
 
 ### v0.5: Chaos engineering observability
 Experiment attribute schema, baseline vs experiment comparison, and recovery and degradation metrics,

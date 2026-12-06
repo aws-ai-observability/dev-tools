@@ -5,6 +5,38 @@ versioning: [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-06
+
+### Added (v0.4: Agentic behavioural observability)
+- Python `analyze_behavior()` and TypeScript `analyzeBehavior()`: deterministic completed-trace
+  rules for sequential tool loops (periods 1–4), unchanged-argument stagnation, retry-like
+  amplification, tool-call amplification, concurrent fan-out, timeouts and slow spans.
+  Configurable thresholds; agent scoping crosses Strands event-loop cycles and separates nested agents.
+- `profile_trace()` / `profileTrace()`: wall time, summed leaf work, active interval union,
+  uncovered time, peak concurrency and per-span self time with clipped child intervals.
+- `reconstruct_trace()` / `reconstructTrace()`: parent edges, span links, roots, missing parents,
+  cycles, duplicate IDs and children outside parent intervals. Ambiguous structure/timestamps
+  suppress behavioral rules, with no recursion limit on reconstruction.
+- `telemetry analyze`: text or JSON reports, `--strict`, threshold options and
+  `--annotated-output` for normalized/redacted OTLP with root anomaly flags.
+- Explicit `annotate_behavior()` / `annotateBehavior()` for completed-trace sampling metadata.
+- `collector config --tail-sampling`: opt-in errors, latency, boolean anomaly, fractional per-span
+  estimated cost and 10% baseline policies, after redaction and before batching. Generated Tempo
+  reference, real Collector config/decision tests and a decimal OTTL cost comparison.
+- Content-free analysis goldens for all 14 captured fixtures, reproduced by both SDKs before and
+  after redaction; CI enforces freshness and smoke-tests the packed npm analysis API.
+- Behavioral guide, runnable offline example, backlog O-01–O-07 and ADR-0009.
+
+### Changed
+- Python, TypeScript and Collector distribution versions are 0.4.0.
+- npm packages include the shared reliability-model specifications used for timeout classification.
+
+### Limitations
+- Findings are observed-pattern heuristics, not task correctness or actual CPU utilization.
+  Completed-trace APIs do not buffer streaming spans; normal `configure()` behavior is unchanged.
+- Collector anomaly sampling requires explicit root annotations. Decision wait, capacity and
+  routing every trace to one sampler require workload-specific configuration.
+
 ## [0.3.0] - 2026-11-30
 
 ### Added (v0.3: Export and interoperability)

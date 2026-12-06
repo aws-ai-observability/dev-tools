@@ -87,7 +87,29 @@ Planned enhancements:
 | T-08 | Error classes, failure taxonomy and cost estimates in the TypeScript pipeline | The full Python enrichment in Node.js services |
 | T-09 | Strands Agents TypeScript SDK fixtures | Mapping evidence captured from the TypeScript framework |
 
-## v0.4 onwards
+## v0.4: Agentic behavioural observability
 
-See [ROADMAP.md](../ROADMAP.md): behavioural rules (v0.4), chaos observability (v0.5), SLI counters
-and Application Signals SLO generation (v0.6, ADR-0006).
+Status 2026-12-06: all items implemented (✅). Analysis is explicitly over completed traces;
+no streaming buffer or model invocation is installed. See [the guide](behavior.md).
+
+| ID | Item | Notes |
+|---|---|---|
+| O-01 ✅ | Loop and stagnation heuristics | Repeated sequential tool signatures, periods 1–4; agent scopes cross event-loop wrappers; captured `tool_loop` contract |
+| O-02 ✅ | Retry, tool amplification, fan-out, timeout and slow-span rules | Configurable thresholds, failed sequential retry evidence, concurrent work is not a loop |
+| O-03 ✅ | Concurrency-aware execution profile | Leaf work vs interval union, uncovered time, peak concurrency, child-clipped self time |
+| O-04 ✅ | Trace reconstruction and dependency export | Parent edges, span links, missing parents, cycles, duplicate IDs, invalid time boundaries; iterative traversal |
+| O-05 ✅ | CLI and Python public API | `telemetry analyze`, strict exits, redacted annotated output; explicit root anomaly annotation |
+| O-06 ✅ | TypeScript completed-trace API | Same report schema and options; captured fixture goldens checked in CI before/after redaction |
+| O-07 ✅ | Collector AI-aware tail sampling | Opt-in `--tail-sampling`, redaction first, errors/slow/anomaly/cost/baseline; real Collector decision test |
+
+Planned enhancements:
+
+| ID | Item | Benefit |
+|---|---|---|
+| O-08 | Bounded streaming trace assembly with eviction/late-span/shutdown contracts | Evaluate complete traces in-process without assuming export batches are traces |
+| O-09 | Explicit task-progress and retry-attempt telemetry | Stronger evidence than argument repetition and target/error heuristics |
+
+## v0.5 onwards
+
+See [ROADMAP.md](../ROADMAP.md): chaos observability (v0.5), SLI counters and Application Signals
+SLO generation (v0.6, ADR-0006).

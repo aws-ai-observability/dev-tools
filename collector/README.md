@@ -43,3 +43,10 @@ Guardrail / Knowledge Base attributes are added at instrumentation time, in the 
 
 See [`examples/collector-routing`](../examples/collector-routing/README.md) for a local demo and
 [ADR-0008](../docs/adr/0008-collector-routing-and-shared-mappings.md) for the design.
+
+## AI-aware tail sampling (0.4)
+
+Generate with `collector config --backend tempo --tail-sampling`. See
+[the behavioral guide](../docs/behavior.md#tail-sampling) for annotation, policy semantics,
+trace routing and capacity requirements. `config/ai-tail-sampling.yaml` is a generated reference.
+Sampling is opt-in and runs after content redaction.
