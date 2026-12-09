@@ -1,7 +1,7 @@
 # agentic-observability-aws
 
 > [`0.5.0` on PyPI](https://pypi.org/project/agentic-observability-aws/): `pip install agentic-observability-aws`.
-> [`0.5.0` on npm](https://www.npmjs.com/package/agentic-observability-aws): `npm install agentic-observability-aws`.
+> [TypeScript `0.5.0` release tarball](https://github.com/aws-ai-observability/dev-tools/releases/download/v0.5.0/agentic-observability-aws-0.5.0.tgz): `npm install https://github.com/aws-ai-observability/dev-tools/releases/download/v0.5.0/agentic-observability-aws-0.5.0.tgz`.
 > Reconciliation, validation and redaction (v0.1); Bedrock Guardrail and Knowledge Base telemetry, cost estimates, error classes, failure taxonomy and AgentCore checks (v0.2); CloudWatch export, multi-backend Collector routing and the TypeScript SDK (v0.3); completed-trace behavioural analysis, concurrency profiling and AI-aware tail sampling (v0.4); offline chaos-experiment comparison and sampled recovery metrics (v0.5).
 > Start with the [quickstart](docs/quickstart.md), which runs entirely on captured fixtures. See the [ROADMAP](ROADMAP.md).
 
