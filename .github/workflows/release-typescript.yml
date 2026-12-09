@@ -2,11 +2,18 @@ name: release-typescript
 
 # Publishes packages/typescript to npm with Trusted Publishing (OIDC, no tokens) and provenance.
 #   Tag  ts-v0.3.0           -> npm (behind the `npm` GitHub environment)
-#   Manual run (workflow_dispatch) -> build, test and pack only, nothing is published
+#   Manual run without release_tag -> build, test and pack only
+#   Manual run with release_tag -> retry publishing an existing ts-v* tag
 on:
   push:
     tags: ["ts-v*"]
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Existing ts-v* tag to publish (empty means build/test only)'
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: read
@@ -19,14 +26,18 @@ jobs:
         working-directory: packages/typescript
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.release_tag && format('refs/tags/{0}', inputs.release_tag) || github.ref }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Check tag matches package version
-        if: startsWith(github.ref, 'refs/tags/ts-v')
+        if: startsWith(github.ref, 'refs/tags/ts-v') || inputs.release_tag != ''
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
         run: |
           version=$(node -p "require('./package.json').version")
-          test "ts-v${version}" = "${GITHUB_REF_NAME}" || { echo "tag ${GITHUB_REF_NAME} != ts-v${version}"; exit 1; }
+          test "ts-v${version}" = "${RELEASE_TAG}" || { echo "tag ${RELEASE_TAG} != ts-v${version}"; exit 1; }
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
@@ -38,7 +49,7 @@ jobs:
 
   npm:
     needs: build
-    if: startsWith(github.ref, 'refs/tags/ts-v')
+    if: startsWith(github.ref, 'refs/tags/ts-v') || (github.event_name == 'workflow_dispatch' && inputs.release_tag != '')
     runs-on: ubuntu-latest
     environment:
       name: npm
@@ -49,7 +60,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          registry-url: https://registry.npmjs.org
+          # No registry-url: setup-node would inject a dummy NODE_AUTH_TOKEN/.npmrc.
+          # Leave authentication to npm's GitHub OIDC trusted publisher.
       # Trusted publishing needs npm 11.5.1 or later.
       - run: npm install -g npm@latest
       - uses: actions/download-artifact@v4
@@ -57,8 +69,10 @@ jobs:
           name: package
       - name: Skip a version that is already on npm
         id: published
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
         run: |
-          version="${GITHUB_REF_NAME#ts-v}"
+          version="${RELEASE_TAG#ts-v}"
           if npm view "agentic-observability-aws@${version}" version >/dev/null 2>&1; then
             echo "agentic-observability-aws@${version} is already on npm; nothing to publish"
             echo "exists=true" >> "$GITHUB_OUTPUT"

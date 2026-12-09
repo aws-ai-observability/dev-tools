@@ -5,6 +5,11 @@ versioning: [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+- npm publishing leaves authentication to OIDC instead of injecting setup-node's dummy token.
+  A manual `release_tag` input can retry an existing version-checked tag without retagging;
+  the default manual workflow still only builds and tests.
+
 ## [0.5.0] - 2026-12-08
 
 ### Added (v0.5: Chaos engineering observability)
