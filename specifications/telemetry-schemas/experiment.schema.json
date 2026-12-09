@@ -1,0 +1,90 @@
+{
+  "$defs": {
+    "Window": {
+      "additionalProperties": false,
+      "description": "Half-open request-start window, with requests fully contained before its end.",
+      "properties": {
+        "start_unix_nano": {
+          "pattern": "^[1-9][0-9]{0,19}$",
+          "title": "Start Unix Nano",
+          "type": "string"
+        },
+        "end_unix_nano": {
+          "pattern": "^[1-9][0-9]{0,19}$",
+          "title": "End Unix Nano",
+          "type": "string"
+        }
+      },
+      "required": [
+        "start_unix_nano",
+        "end_unix_nano"
+      ],
+      "title": "Window",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "Toolkit-owned metadata; never a FIS or OTel semantic-convention claim.",
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}$",
+      "title": "Id",
+      "type": "string"
+    },
+    "tool": {
+      "enum": [
+        "mock",
+        "aws-fis",
+        "chaos-toolkit",
+        "other"
+      ],
+      "title": "Tool",
+      "type": "string"
+    },
+    "fault": {
+      "enum": [
+        "latency",
+        "timeout",
+        "throttling",
+        "tool_error",
+        "unavailable",
+        "retrieval_empty",
+        "guardrail_blocked",
+        "other"
+      ],
+      "title": "Fault",
+      "type": "string"
+    },
+    "service_name": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}$",
+      "title": "Service Name",
+      "type": "string"
+    },
+    "baseline": {
+      "$ref": "#/$defs/Window"
+    },
+    "experiment": {
+      "$ref": "#/$defs/Window"
+    },
+    "recovery": {
+      "$ref": "#/$defs/Window"
+    }
+  },
+  "required": [
+    "schema_version",
+    "id",
+    "tool",
+    "fault",
+    "service_name",
+    "baseline",
+    "experiment",
+    "recovery"
+  ],
+  "title": "Experiment",
+  "type": "object"
+}

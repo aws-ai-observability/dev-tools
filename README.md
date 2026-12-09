@@ -1,8 +1,8 @@
 # agentic-observability-aws
 
-> [`0.4.0` on PyPI](https://pypi.org/project/agentic-observability-aws/): `pip install agentic-observability-aws`.
-> [`0.4.0` on npm](https://www.npmjs.com/package/agentic-observability-aws): `npm install agentic-observability-aws`.
-> Reconciliation, validation and redaction (v0.1); Bedrock Guardrail and Knowledge Base telemetry, cost estimates, error classes, failure taxonomy and AgentCore checks (v0.2); CloudWatch export, multi-backend Collector routing and the TypeScript SDK (v0.3); completed-trace behavioural analysis, concurrency profiling and AI-aware tail sampling (v0.4).
+> [`0.5.0` on PyPI](https://pypi.org/project/agentic-observability-aws/): `pip install agentic-observability-aws`.
+> [TypeScript `0.5.0` release tarball](https://github.com/aws-ai-observability/dev-tools/releases/download/v0.5.0/agentic-observability-aws-0.5.0.tgz): `npm install https://github.com/aws-ai-observability/dev-tools/releases/download/v0.5.0/agentic-observability-aws-0.5.0.tgz`.
+> Reconciliation, validation and redaction (v0.1); Bedrock Guardrail and Knowledge Base telemetry, cost estimates, error classes, failure taxonomy and AgentCore checks (v0.2); CloudWatch export, multi-backend Collector routing and the TypeScript SDK (v0.3); completed-trace behavioural analysis, concurrency profiling and AI-aware tail sampling (v0.4); offline chaos-experiment comparison and sampled recovery metrics (v0.5).
 > Start with the [quickstart](docs/quickstart.md), which runs entirely on captured fixtures. See the [ROADMAP](ROADMAP.md).
 
 An open-source, AWS-first, OpenTelemetry-native toolkit for the telemetry of production AI and
@@ -28,8 +28,9 @@ It **extends** the telemetry those services and frameworks already emit. It does
 - **Behavioural observability**: completed-trace loop, retry, amplification, fan-out, stagnation,
   timeout and latency rules; concurrency-aware profiles and dependency reconstruction in both SDKs
   ([guide](docs/behavior.md)). Opt-in Collector tail sampling keeps anomalies and costly calls.
-- **Agent reliability**: behavioural rules, chaos-experiment analysis, and agent-outcome SLIs that feed
-  CloudWatch Application Signals SLOs.
+- **Chaos observability**: compare baseline/fault request latency and failure rates, correlate
+  experiment metadata, and measure sampled recovery in both SDKs ([guide](docs/chaos.md)).
+- **Planned for v0.6**: agent-outcome SLIs that feed CloudWatch Application Signals SLOs.
 
 It is deliberately **not** a backend, dashboard, agent framework or chaos platform.
 
@@ -71,6 +72,7 @@ aoa.configure()  # wraps the existing provider's exporters: reconcile, enrich, c
 | `telemetry validate` | Cross-span, content-exposure, AgentCore and (`--profile omni`) CloudWatch OTLP / Omni checks; `--conformance` adds Weaver |
 | `telemetry normalize` | Applies [`otel-genai@0.1.0`](specifications/attribute-mappings/otel-genai@0.1.0.yaml), enriches root `session.id`, adds error classes, failure categories and cost estimates, redacts |
 | `telemetry analyze` | Completed-trace behavioral rules, dependency graph and concurrency profile; `--strict` and `--annotated-output` for sampling ([guide](docs/behavior.md)) |
+| `telemetry compare` | Offline experiment correlation, baseline/fault degradation and sampled recovery; `--experiment`, `--strict` and redacted annotated OTLP ([guide](docs/chaos.md)) |
 | `telemetry diagnose` | Failure category, root-cause span, evidence and confidence per failing trace ([taxonomy](specifications/reliability-models/failure-taxonomy@1.yaml)); Bedrock cost estimate per trace ([price tables](specifications/pricing/README.md)) |
 | `telemetry inspect` | Span tree with GenAI attributes and model-span token totals |
 | `collector ottl` | Generates the Collector `transform` block from the same mapping file |

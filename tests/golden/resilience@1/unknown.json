@@ -1,0 +1,55 @@
+{
+  "comparison": {
+    "degraded": null,
+    "failure_rate_change_pp": null,
+    "latency_p95_change_pct": null,
+    "status": "insufficient_data"
+  },
+  "excluded_traces": {},
+  "experiment": {
+    "fault": "timeout",
+    "id": "mock-tool-timeout-001",
+    "tool": "mock"
+  },
+  "options": {
+    "failure_tolerance_pp": 0.0,
+    "latency_tolerance_pct": 20.0,
+    "min_samples": 3,
+    "recovery_consecutive": 3
+  },
+  "phases": {
+    "baseline": {
+      "failed": 0,
+      "failure_rate": 0.0,
+      "latency_p50_ms": 100.0,
+      "latency_p95_ms": 100.0,
+      "requests": 3,
+      "succeeded": 2,
+      "unknown": 1
+    },
+    "experiment": {
+      "failed": 0,
+      "failure_rate": 0.0,
+      "latency_p50_ms": 500.0,
+      "latency_p95_ms": 500.0,
+      "requests": 3,
+      "succeeded": 3,
+      "unknown": 0
+    },
+    "recovery": {
+      "failed": 0,
+      "failure_rate": 0.0,
+      "latency_p50_ms": 100.0,
+      "latency_p95_ms": 100.0,
+      "requests": 3,
+      "succeeded": 3,
+      "unknown": 0
+    }
+  },
+  "recovery": {
+    "stable_samples": 0,
+    "status": "insufficient_data",
+    "time_to_recovery_ms": null
+  },
+  "schema_version": "1.0"
+}

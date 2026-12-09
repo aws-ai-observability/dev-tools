@@ -6,6 +6,8 @@ Public API:
   failure diagnosis, cost estimates and fail-closed redaction to the TracerProvider that is
   already installed (ADOT, Strands, or your own), and adds the Bedrock hooks to botocore
   instrumentation (:func:`instrument_bedrock`).
+* :func:`compare_experiment` compares completed request traces across explicit chaos windows;
+  :func:`annotate_experiment` adds experiment metadata only when called explicitly.
 * :class:`ReconcilingSpanExporter` wraps one exporter explicitly.
 * :class:`Pipeline` and :func:`validate` work on OTLP/JSON loaded with :func:`load_otlp_json`;
   pass a :class:`Report` to collect changes, diagnoses and per-trace cost totals.
@@ -29,6 +31,13 @@ from agentic_observability_aws.processors.normalizer.engine import Report
 from agentic_observability_aws.processors.pipeline import Pipeline, PipelineConfig
 from agentic_observability_aws.processors.redactor.redactor import RedactionPolicy
 from agentic_observability_aws.processors.validator.runner import ValidationOptions, validate
+from agentic_observability_aws.reliability.resilience import (
+    Experiment,
+    ResilienceOptions,
+    Window,
+    annotate_experiment,
+    compare_experiment,
+)
 from agentic_observability_aws.sdk import ConfigurationError, ConfigureResult, configure
 
 try:
@@ -40,17 +49,22 @@ __all__ = [
     "BehaviorOptions",
     "ConfigurationError",
     "ConfigureResult",
+    "Experiment",
     "Finding",
     "Pipeline",
     "PipelineConfig",
     "ReconcilingSpanExporter",
     "RedactionPolicy",
     "Report",
+    "ResilienceOptions",
     "Severity",
     "ValidationOptions",
+    "Window",
     "__version__",
     "analyze_behavior",
     "annotate_behavior",
+    "annotate_experiment",
+    "compare_experiment",
     "configure",
     "dump_otlp_json",
     "instrument_bedrock",

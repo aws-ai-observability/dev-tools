@@ -582,3 +582,76 @@ def analyze_cmd(
                 typer.echo(f"  {finding['code']} ({finding['span_id']})")
     if strict and any(r["findings"] or not r["rules_evaluated"] for r in report["traces"]):
         raise typer.Exit(EXIT_FINDINGS)
+
+
+@app.command("compare")
+def compare_cmd(
+    files: Annotated[list[Path], typer.Argument(help="Completed OTLP/JSON request traces.")],
+    experiment: Annotated[Path, typer.Option(help="Experiment metadata JSON (experiment@1).")],
+    fmt: Annotated[Format, typer.Option("--format")] = Format.text,
+    strict: Annotated[
+        bool, typer.Option("--strict", help="Exit 1 on degradation or missing evidence.")
+    ] = False,
+    min_samples: Annotated[int, typer.Option(min=1, max=1_000_000)] = 3,
+    recovery_consecutive: Annotated[int, typer.Option(min=1, max=1_000_000)] = 3,
+    latency_tolerance_pct: Annotated[float, typer.Option(min=0, max=100)] = 20.0,
+    failure_tolerance_pp: Annotated[float, typer.Option(min=0, max=100)] = 0.0,
+    annotated_output: Annotated[
+        Path | None,
+        typer.Option(help="Write normalized, redacted OTLP with experiment attributes."),
+    ] = None,
+) -> None:
+    """Compare baseline and fault windows and report sampled recovery; never execute faults."""
+    from pydantic import ValidationError
+
+    from agentic_observability_aws.reliability.resilience import (
+        Experiment,
+        ResilienceOptions,
+        annotate_experiment,
+        compare_experiment,
+    )
+
+    try:
+        metadata = Experiment.model_validate_json(experiment.read_text(encoding="utf-8"))
+        options = ResilienceOptions(
+            min_samples, recovery_consecutive, latency_tolerance_pct, failure_tolerance_pp
+        )
+    except (OSError, ValueError, ValidationError) as e:
+        # ValidationError can include raw metadata values; do not echo arbitrary input.
+        _err("error: invalid experiment metadata or comparison options")
+        raise typer.Exit(EXIT_INPUT) from e
+    batch = _load(files)
+    report = compare_experiment(batch, metadata, options)
+    if annotated_output is not None:
+        annotate_experiment(batch, metadata)
+        Pipeline().process_batch(batch)
+        try:
+            annotated_output.write_text(otlp_json.dumps(batch), encoding="utf-8")
+        except OSError as e:
+            _err("error: cannot write annotated output")
+            raise typer.Exit(EXIT_INPUT) from e
+    if fmt is Format.json:
+        typer.echo(json.dumps(report, indent=2, allow_nan=False))
+    else:
+        typer.echo(f"experiment {metadata.id} ({metadata.tool}, {metadata.fault})")
+        for phase, summary in report["phases"].items():
+            typer.echo(
+                f"  {phase}: {summary['requests']} requests, "
+                f"{summary['failed']} failed, {summary['unknown']} unknown, "
+                f"p95 {summary['latency_p95_ms']} ms"
+            )
+        typer.echo(
+            f"  comparison: {report['comparison']['status']}; "
+            f"degraded: {report['comparison']['degraded']}"
+        )
+        typer.echo(
+            f"  recovery: {report['recovery']['status']}; "
+            f"time: {report['recovery']['time_to_recovery_ms']} ms"
+        )
+        typer.echo(f"  excluded traces: {sum(report['excluded_traces'].values())}")
+    if strict and (
+        report["comparison"]["status"] != "compared"
+        or report["comparison"]["degraded"]
+        or report["excluded_traces"]
+    ):
+        raise typer.Exit(EXIT_FINDINGS)

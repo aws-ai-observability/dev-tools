@@ -84,3 +84,10 @@ const report = analyzeBehavior(batch, { repeat_threshold: 3 });
 // Explicit opt-in after trace assembly, before the existing redaction/export path:
 annotateBehavior(batch);
 ```
+
+## Chaos observability (0.5)
+
+TypeScript `parseExperiment()`, `compareExperiment()` and `annotateExperiment()`
+correlate complete request traces with explicit experiment windows, compare baseline/fault latency
+and failure rates, and report sampled recovery. Run the [offline example](../../examples/chaos/README.md)
+and see the [chaos guide](../../docs/chaos.md) for schemas, thresholds and measurement limits.

@@ -1,0 +1,880 @@
+{
+  "experiment": {
+    "schema_version": "1.0",
+    "id": "mock-tool-timeout-001",
+    "tool": "mock",
+    "fault": "timeout",
+    "service_name": "checkout-agent",
+    "baseline": {
+      "start_unix_nano": "1796688000000000000",
+      "end_unix_nano": "1796688010000000000"
+    },
+    "experiment": {
+      "start_unix_nano": "1796688010000000000",
+      "end_unix_nano": "1796688020000000000"
+    },
+    "recovery": {
+      "start_unix_nano": "1796688020000000000",
+      "end_unix_nano": "1796688030000000000"
+    }
+  },
+  "otlp": {
+    "resourceSpans": [
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "checkout-agent"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "synthetic-chaos"
+            },
+            "spans": [
+              {
+                "attributes": [
+                  {
+                    "key": "gen_ai.operation.name",
+                    "value": {
+                      "stringValue": "invoke_agent"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.input.messages",
+                    "value": {
+                      "stringValue": "SYNTHETIC PRIVATE CONTENT"
+                    }
+                  }
+                ],
+                "endTimeUnixNano": "1796688000100000000",
+                "kind": "SPAN_KIND_INTERNAL",
+                "name": "synthetic request",
+                "spanId": "0000000000000001",
+                "startTimeUnixNano": "1796688000000000000",
+                "status": {
+                  "code": "STATUS_CODE_OK"
+                },
+                "traceId": "00000000000000000000000000000001"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "checkout-agent"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "synthetic-chaos"
+            },
+            "spans": [
+              {
+                "attributes": [
+                  {
+                    "key": "gen_ai.operation.name",
+                    "value": {
+                      "stringValue": "execute_tool"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.tool.name",
+                    "value": {
+                      "stringValue": "mock_lookup"
+                    }
+                  }
+                ],
+                "endTimeUnixNano": "1796688000100000000",
+                "kind": "SPAN_KIND_INTERNAL",
+                "name": "synthetic tool",
+                "parentSpanId": "0000000000000001",
+                "spanId": "0000000000000065",
+                "startTimeUnixNano": "1796688000000000000",
+                "status": {
+                  "code": "STATUS_CODE_OK"
+                },
+                "traceId": "00000000000000000000000000000001"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "checkout-agent"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "synthetic-chaos"
+            },
+            "spans": [
+              {
+                "attributes": [
+                  {
+                    "key": "gen_ai.operation.name",
+                    "value": {
+                      "stringValue": "invoke_agent"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.input.messages",
+                    "value": {
+                      "stringValue": "SYNTHETIC PRIVATE CONTENT"
+                    }
+                  }
+                ],
+                "endTimeUnixNano": "1796688002100000000",
+                "kind": "SPAN_KIND_INTERNAL",
+                "name": "synthetic request",
+                "spanId": "0000000000000002",
+                "startTimeUnixNano": "1796688002000000000",
+                "status": {
+                  "code": "STATUS_CODE_OK"
+                },
+                "traceId": "00000000000000000000000000000002"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "checkout-agent"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "synthetic-chaos"
+            },
+            "spans": [
+              {
+                "attributes": [
+                  {
+                    "key": "gen_ai.operation.name",
+                    "value": {
+                      "stringValue": "execute_tool"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.tool.name",
+                    "value": {
+                      "stringValue": "mock_lookup"
+                    }
+                  }
+                ],
+                "endTimeUnixNano": "1796688002100000000",
+                "kind": "SPAN_KIND_INTERNAL",
+                "name": "synthetic tool",
+                "parentSpanId": "0000000000000002",
+                "spanId": "0000000000000066",
+                "startTimeUnixNano": "1796688002000000000",
+                "status": {
+                  "code": "STATUS_CODE_OK"
+                },
+                "traceId": "00000000000000000000000000000002"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "checkout-agent"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "synthetic-chaos"
+            },
+            "spans": [
+              {
+                "attributes": [
+                  {
+                    "key": "gen_ai.operation.name",
+                    "value": {
+                      "stringValue": "invoke_agent"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.input.messages",
+                    "value": {
+                      "stringValue": "SYNTHETIC PRIVATE CONTENT"
+                    }
+                  }
+                ],
+                "endTimeUnixNano": "1796688004100000000",
+                "kind": "SPAN_KIND_INTERNAL",
+                "name": "synthetic request",
+                "spanId": "0000000000000003",
+                "startTimeUnixNano": "1796688004000000000",
+                "status": {
+                  "code": "STATUS_CODE_OK"
+                },
+                "traceId": "00000000000000000000000000000003"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "checkout-agent"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "synthetic-chaos"
+            },
+            "spans": [
+              {
+                "attributes": [
+                  {
+                    "key": "gen_ai.operation.name",
+                    "value": {
+                      "stringValue": "execute_tool"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.tool.name",
+                    "value": {
+                      "stringValue": "mock_lookup"
+                    }
+                  }
+                ],
+                "endTimeUnixNano": "1796688004100000000",
+                "kind": "SPAN_KIND_INTERNAL",
+                "name": "synthetic tool",
+                "parentSpanId": "0000000000000003",
+                "spanId": "0000000000000067",
+                "startTimeUnixNano": "1796688004000000000",
+                "status": {
+                  "code": "STATUS_CODE_OK"
+                },
+                "traceId": "00000000000000000000000000000003"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "checkout-agent"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "synthetic-chaos"
+            },
+            "spans": [
+              {
+                "attributes": [
+                  {
+                    "key": "gen_ai.operation.name",
+                    "value": {
+                      "stringValue": "invoke_agent"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.input.messages",
+                    "value": {
+                      "stringValue": "SYNTHETIC PRIVATE CONTENT"
+                    }
+                  }
+                ],
+                "endTimeUnixNano": "1796688010500000000",
+                "kind": "SPAN_KIND_INTERNAL",
+                "name": "synthetic request",
+                "spanId": "000000000000000b",
+                "startTimeUnixNano": "1796688010000000000",
+                "status": {
+                  "code": "STATUS_CODE_ERROR"
+                },
+                "traceId": "0000000000000000000000000000000b"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "checkout-agent"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "synthetic-chaos"
+            },
+            "spans": [
+              {
+                "attributes": [
+                  {
+                    "key": "gen_ai.operation.name",
+                    "value": {
+                      "stringValue": "execute_tool"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.tool.name",
+                    "value": {
+                      "stringValue": "mock_lookup"
+                    }
+                  },
+                  {
+                    "key": "error.type",
+                    "value": {
+                      "stringValue": "TimeoutError"
+                    }
+                  }
+                ],
+                "endTimeUnixNano": "1796688010500000000",
+                "kind": "SPAN_KIND_INTERNAL",
+                "name": "synthetic tool",
+                "parentSpanId": "000000000000000b",
+                "spanId": "000000000000006f",
+                "startTimeUnixNano": "1796688010000000000",
+                "status": {
+                  "code": "STATUS_CODE_ERROR"
+                },
+                "traceId": "0000000000000000000000000000000b"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "checkout-agent"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "synthetic-chaos"
+            },
+            "spans": [
+              {
+                "attributes": [
+                  {
+                    "key": "gen_ai.operation.name",
+                    "value": {
+                      "stringValue": "invoke_agent"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.input.messages",
+                    "value": {
+                      "stringValue": "SYNTHETIC PRIVATE CONTENT"
+                    }
+                  }
+                ],
+                "endTimeUnixNano": "1796688012500000000",
+                "kind": "SPAN_KIND_INTERNAL",
+                "name": "synthetic request",
+                "spanId": "000000000000000c",
+                "startTimeUnixNano": "1796688012000000000",
+                "status": {
+                  "code": "STATUS_CODE_ERROR"
+                },
+                "traceId": "0000000000000000000000000000000c"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "checkout-agent"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "synthetic-chaos"
+            },
+            "spans": [
+              {
+                "attributes": [
+                  {
+                    "key": "gen_ai.operation.name",
+                    "value": {
+                      "stringValue": "execute_tool"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.tool.name",
+                    "value": {
+                      "stringValue": "mock_lookup"
+                    }
+                  },
+                  {
+                    "key": "error.type",
+                    "value": {
+                      "stringValue": "TimeoutError"
+                    }
+                  }
+                ],
+                "endTimeUnixNano": "1796688012500000000",
+                "kind": "SPAN_KIND_INTERNAL",
+                "name": "synthetic tool",
+                "parentSpanId": "000000000000000c",
+                "spanId": "0000000000000070",
+                "startTimeUnixNano": "1796688012000000000",
+                "status": {
+                  "code": "STATUS_CODE_ERROR"
+                },
+                "traceId": "0000000000000000000000000000000c"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "checkout-agent"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "synthetic-chaos"
+            },
+            "spans": [
+              {
+                "attributes": [
+                  {
+                    "key": "gen_ai.operation.name",
+                    "value": {
+                      "stringValue": "invoke_agent"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.input.messages",
+                    "value": {
+                      "stringValue": "SYNTHETIC PRIVATE CONTENT"
+                    }
+                  }
+                ],
+                "endTimeUnixNano": "1796688014500000000",
+                "kind": "SPAN_KIND_INTERNAL",
+                "name": "synthetic request",
+                "spanId": "000000000000000d",
+                "startTimeUnixNano": "1796688014000000000",
+                "status": {
+                  "code": "STATUS_CODE_ERROR"
+                },
+                "traceId": "0000000000000000000000000000000d"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "checkout-agent"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "synthetic-chaos"
+            },
+            "spans": [
+              {
+                "attributes": [
+                  {
+                    "key": "gen_ai.operation.name",
+                    "value": {
+                      "stringValue": "execute_tool"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.tool.name",
+                    "value": {
+                      "stringValue": "mock_lookup"
+                    }
+                  },
+                  {
+                    "key": "error.type",
+                    "value": {
+                      "stringValue": "TimeoutError"
+                    }
+                  }
+                ],
+                "endTimeUnixNano": "1796688014500000000",
+                "kind": "SPAN_KIND_INTERNAL",
+                "name": "synthetic tool",
+                "parentSpanId": "000000000000000d",
+                "spanId": "0000000000000071",
+                "startTimeUnixNano": "1796688014000000000",
+                "status": {
+                  "code": "STATUS_CODE_ERROR"
+                },
+                "traceId": "0000000000000000000000000000000d"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "checkout-agent"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "synthetic-chaos"
+            },
+            "spans": [
+              {
+                "attributes": [
+                  {
+                    "key": "gen_ai.operation.name",
+                    "value": {
+                      "stringValue": "invoke_agent"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.input.messages",
+                    "value": {
+                      "stringValue": "SYNTHETIC PRIVATE CONTENT"
+                    }
+                  }
+                ],
+                "endTimeUnixNano": "1796688020100000000",
+                "kind": "SPAN_KIND_INTERNAL",
+                "name": "synthetic request",
+                "spanId": "0000000000000015",
+                "startTimeUnixNano": "1796688020000000000",
+                "status": {
+                  "code": "STATUS_CODE_OK"
+                },
+                "traceId": "00000000000000000000000000000015"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "checkout-agent"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "synthetic-chaos"
+            },
+            "spans": [
+              {
+                "attributes": [
+                  {
+                    "key": "gen_ai.operation.name",
+                    "value": {
+                      "stringValue": "execute_tool"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.tool.name",
+                    "value": {
+                      "stringValue": "mock_lookup"
+                    }
+                  }
+                ],
+                "endTimeUnixNano": "1796688020100000000",
+                "kind": "SPAN_KIND_INTERNAL",
+                "name": "synthetic tool",
+                "parentSpanId": "0000000000000015",
+                "spanId": "0000000000000079",
+                "startTimeUnixNano": "1796688020000000000",
+                "status": {
+                  "code": "STATUS_CODE_OK"
+                },
+                "traceId": "00000000000000000000000000000015"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "checkout-agent"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "synthetic-chaos"
+            },
+            "spans": [
+              {
+                "attributes": [
+                  {
+                    "key": "gen_ai.operation.name",
+                    "value": {
+                      "stringValue": "invoke_agent"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.input.messages",
+                    "value": {
+                      "stringValue": "SYNTHETIC PRIVATE CONTENT"
+                    }
+                  }
+                ],
+                "endTimeUnixNano": "1796688022100000000",
+                "kind": "SPAN_KIND_INTERNAL",
+                "name": "synthetic request",
+                "spanId": "0000000000000016",
+                "startTimeUnixNano": "1796688022000000000",
+                "status": {
+                  "code": "STATUS_CODE_OK"
+                },
+                "traceId": "00000000000000000000000000000016"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "checkout-agent"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "synthetic-chaos"
+            },
+            "spans": [
+              {
+                "attributes": [
+                  {
+                    "key": "gen_ai.operation.name",
+                    "value": {
+                      "stringValue": "execute_tool"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.tool.name",
+                    "value": {
+                      "stringValue": "mock_lookup"
+                    }
+                  }
+                ],
+                "endTimeUnixNano": "1796688022100000000",
+                "kind": "SPAN_KIND_INTERNAL",
+                "name": "synthetic tool",
+                "parentSpanId": "0000000000000016",
+                "spanId": "000000000000007a",
+                "startTimeUnixNano": "1796688022000000000",
+                "status": {
+                  "code": "STATUS_CODE_OK"
+                },
+                "traceId": "00000000000000000000000000000016"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "checkout-agent"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "synthetic-chaos"
+            },
+            "spans": [
+              {
+                "attributes": [
+                  {
+                    "key": "gen_ai.operation.name",
+                    "value": {
+                      "stringValue": "invoke_agent"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.input.messages",
+                    "value": {
+                      "stringValue": "SYNTHETIC PRIVATE CONTENT"
+                    }
+                  }
+                ],
+                "endTimeUnixNano": "1796688024100000000",
+                "kind": "SPAN_KIND_INTERNAL",
+                "name": "synthetic request",
+                "spanId": "0000000000000017",
+                "startTimeUnixNano": "1796688024000000000",
+                "status": {
+                  "code": "STATUS_CODE_OK"
+                },
+                "traceId": "00000000000000000000000000000017"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "checkout-agent"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": "synthetic-chaos"
+            },
+            "spans": [
+              {
+                "attributes": [
+                  {
+                    "key": "gen_ai.operation.name",
+                    "value": {
+                      "stringValue": "execute_tool"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.tool.name",
+                    "value": {
+                      "stringValue": "mock_lookup"
+                    }
+                  }
+                ],
+                "endTimeUnixNano": "1796688024100000000",
+                "kind": "SPAN_KIND_INTERNAL",
+                "name": "synthetic tool",
+                "parentSpanId": "0000000000000017",
+                "spanId": "000000000000007b",
+                "startTimeUnixNano": "1796688024000000000",
+                "status": {
+                  "code": "STATUS_CODE_OK"
+                },
+                "traceId": "00000000000000000000000000000017"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

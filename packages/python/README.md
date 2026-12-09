@@ -50,3 +50,10 @@ License: MIT.
 Analyze completed traces, reconstruct dependencies and profile overlapping work with the
 [behavioral guide](../../docs/behavior.md). Analysis does not mutate input or buffer streaming
 export batches. Rules report evidence without names, payloads or exception messages.
+
+## Chaos observability (0.5)
+
+Python `compare_experiment()` / `annotate_experiment()` and `telemetry compare --experiment`
+correlate complete request traces with explicit experiment windows, compare baseline/fault latency
+and failure rates, and report sampled recovery. Run the [offline example](../../examples/chaos/README.md)
+and see the [chaos guide](../../docs/chaos.md) for schemas, thresholds and measurement limits.

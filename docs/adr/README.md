@@ -13,3 +13,4 @@ Format: context, decision, consequences.
 | [0007](0007-weaver-for-per-span-conformance.md) | Per-span conformance via OTel Weaver; toolkit owns cross-span rules | Accepted |
 | [0008](0008-collector-routing-and-shared-mappings.md) | Route to backends through generated Collector configs; share mappings across SDKs | Accepted |
 | [0009](0009-completed-trace-behavior.md) | Completed-trace behavioral analysis and upstream tail sampling | Accepted |
+| [0010](0010-offline-chaos-comparison.md) | Offline chaos correlation, degradation comparison and sampled recovery | Accepted |

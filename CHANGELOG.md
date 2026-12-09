@@ -5,6 +5,37 @@ versioning: [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-08
+
+### Added (v0.5: Chaos engineering observability)
+- Generated experiment metadata and span-attribute JSON Schemas, shipped in both packages.
+  Explicit ordered baseline/fault/recovery windows, target service, bounded tool/fault labels,
+  precision-preserving uint64 nanosecond strings and semantic validation.
+- Python `Experiment`, `Window`, `ResilienceOptions`, `compare_experiment()` and
+  `annotate_experiment()`; TypeScript `parseExperiment()`, `compareExperiment()` and
+  `annotateExperiment()`. Complete request roots counted once; unrelated, malformed, partial,
+  boundary-crossing and conflicting traces excluded with reason counts.
+- Per-phase request/outcome counts, known-outcome failure rates and nearest-rank p50/p95 latency;
+  configurable p95 latency-percent and failure-rate percentage-point degradation thresholds.
+  UNSET remains unknown and insufficient evidence never becomes a healthy comparison.
+- Recovery after a trailing consecutive run of explicit successful requests within the baseline
+  p95 tolerance; late regressions reset evidence, equal-time completions are evaluated together,
+  and recovery time is null until sufficient observations confirm it.
+- `telemetry compare --experiment`: text/JSON, threshold options, strict exits and normalized,
+  redacted annotated OTLP. Annotation is explicit, idempotent and preserves existing conflicts.
+- Nine synthetic chaos-case report goldens shared by both SDKs and checked in CI; offline mock
+  example, chaos guide, FIS/Chaos Toolkit metadata adaptation guidance and ADR-0010.
+
+### Changed
+- Python, TypeScript and Collector distribution versions are 0.5.0.
+- CI smoke-tests the packed npm experiment API and its bundled schema.
+
+### Limitations
+- Offline completed request traces only; no fault execution, live AWS calls, journal/log ingestion,
+  streaming buffering, statistical significance, causal claims or continuous recovery guarantees.
+- Recovery is sampled request evidence. Explicit root OK/ERROR outcomes and complete traces are
+  required; workload matching, traffic sampling and clock quality remain operator responsibilities.
+
 ## [0.4.0] - 2026-12-06
 
 ### Added (v0.4: Agentic behavioural observability)

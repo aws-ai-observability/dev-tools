@@ -58,9 +58,13 @@ sampling annotations; `collector config --tail-sampling` adds opt-in policies. S
 [behavioral guide](docs/behavior.md) and [ADR-0009](docs/adr/0009-completed-trace-behavior.md).
 Backlog O-01–O-07, all done. Streaming export-path analysis remains out of scope for this release.
 
-### v0.5: Chaos engineering observability
-Experiment attribute schema, baseline vs experiment comparison, and recovery and degradation metrics,
-using mocks or existing chaos tools.
+### v0.5: Chaos engineering observability ✅ (released as 0.5.0, 2026-12-08)
+Versioned experiment metadata and span-attribute schemas, explicit offline correlation, baseline vs
+fault p95/failure-rate comparison, and sampled recovery with consecutive healthy request evidence.
+Python and TypeScript APIs share synthetic fault-case goldens; `telemetry compare` supports strict
+checks and redacted annotated OTLP. Mock example and metadata adaptation guidance for existing FIS
+and Chaos Toolkit experiments; no fault executor or live calls. See the [chaos guide](docs/chaos.md)
+and [ADR-0010](docs/adr/0010-offline-chaos-comparison.md). Backlog C-01–C-06, all done.
 
 ### v0.6: SRE and operational reliability
 SLI counters, generation of Application Signals SLO definitions, CI reliability gates.

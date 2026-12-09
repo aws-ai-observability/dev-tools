@@ -109,7 +109,23 @@ Planned enhancements:
 | O-08 | Bounded streaming trace assembly with eviction/late-span/shutdown contracts | Evaluate complete traces in-process without assuming export batches are traces |
 | O-09 | Explicit task-progress and retry-attempt telemetry | Stronger evidence than argument repetition and target/error heuristics |
 
-## v0.5 onwards
+## v0.5: Chaos engineering observability
 
-See [ROADMAP.md](../ROADMAP.md): chaos observability (v0.5), SLI counters and Application Signals
-SLO generation (v0.6, ADR-0006).
+Status 2026-12-08: all items implemented (✅). Offline observations over complete request traces;
+no fault execution or live AWS calls. See [the guide](chaos.md) and [ADR-0010](adr/0010-offline-chaos-comparison.md).
+
+| ID | Item | Notes |
+|---|---|---|
+| C-01 ✅ | Versioned experiment metadata and attribute schemas | Generated JSON Schemas; ordered uint64-string windows; bounded labels and enums |
+| C-02 ✅ | Explicit correlation and annotation | Root service/window isolation; conflict preservation; exclusion counts |
+| C-03 ✅ | Baseline vs fault degradation metrics | Request counts, explicit outcomes, p50/p95, relative latency and absolute failure-rate deltas |
+| C-04 ✅ | Sampled recovery evidence | Trailing healthy run, relapse/unknown reset, equal-completion group handling |
+| C-05 ✅ | CLI and both SDK APIs | `telemetry compare`, strict exits and redacted annotated export; Python/TypeScript goldens |
+| C-06 ✅ | Offline mocks, tool guidance and documentation | Nine synthetic cases, runnable example, FIS/Chaos Toolkit metadata adaptation; no executor |
+
+Deferred enhancements: automatic FIS log / Chaos Toolkit journal adapters; matched workload cohort
+keys; statistical uncertainty and causal inference. Streaming assembly remains O-08.
+
+## v0.6 onwards
+
+See [ROADMAP.md](../ROADMAP.md): SLI counters and Application Signals SLO generation (v0.6, ADR-0006).
