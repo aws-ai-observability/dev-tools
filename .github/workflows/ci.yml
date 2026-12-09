@@ -33,6 +33,8 @@ jobs:
         run: uv run python ../../tests/golden/generate.py --check
       - name: Behavioral analysis goldens are up to date
         run: uv run python ../../tests/golden/behavior.py --check
+      - name: Chaos analysis goldens are up to date
+        run: uv run python ../../tests/golden/resilience.py --check
       - name: Generated Collector configs are up to date
         run: uv run agentic-observability-aws collector config --check ../../collector/config/*.yaml ../../examples/collector-routing/tempo-jaeger.yaml
 
@@ -70,4 +72,12 @@ jobs:
           mkdir "$RUNNER_TEMP/smoke" && cd "$RUNNER_TEMP/smoke"
           npm init -y > /dev/null
           npm install "$RUNNER_TEMP"/agentic-observability-aws-*.tgz @opentelemetry/api@1.9 @opentelemetry/sdk-trace-base@2
-          node --input-type=module -e "import { Pipeline, analyzeBehavior, newSpan, newResource, newScope } from 'agentic-observability-aws'; new Pipeline(); const s = newSpan({traceId: 'a'.repeat(32), spanId: 'b'.repeat(16), name: 'smoke', startTimeUnixNano: 1n, endTimeUnixNano: 2n}); analyzeBehavior({resourceSpans: [{resource: newResource(), schemaUrl: '', scopeSpans: [{scope: newScope(), schemaUrl: '', spans: [s]}]}]}); console.log('ok')"
+          node --input-type=module <<'JS'
+          import { Pipeline, analyzeBehavior, newSpan, newResource, newScope, parseExperiment, compareExperiment } from 'agentic-observability-aws';
+          new Pipeline();
+          const s = newSpan({traceId: 'a'.repeat(32), spanId: 'b'.repeat(16), name: 'smoke', startTimeUnixNano: 1n, endTimeUnixNano: 2n});
+          analyzeBehavior({resourceSpans: [{resource: newResource(), schemaUrl: '', scopeSpans: [{scope: newScope(), schemaUrl: '', spans: [s]}]}]});
+          const experiment = parseExperiment({schema_version: '1.0', id: 'smoke', tool: 'mock', fault: 'timeout', service_name: 'test', baseline: {start_unix_nano: '1', end_unix_nano: '2'}, experiment: {start_unix_nano: '2', end_unix_nano: '3'}, recovery: {start_unix_nano: '3', end_unix_nano: '4'}});
+          if (compareExperiment({resourceSpans: []}, experiment).comparison.status !== 'insufficient_data') throw new Error('unexpected comparison');
+          console.log('ok');
+          JS

@@ -4,6 +4,7 @@ Fixture-based examples first. Examples that need AWS will say so at the top and 
 
 | Example | Needs | Shows |
 |---|---|---|
+| [`chaos`](chaos/README.md) | Local synthetic fixtures | Baseline/fault degradation, explicit experiment metadata and sampled recovery |
 | [`collector-routing`](collector-routing/README.md) | Docker | One Collector fanning out to Tempo and Jaeger; configs for CloudWatch, Langfuse and Datadog |
 | [`cloudwatch`](cloudwatch/README.md) | AWS (span ingestion charges) | In-process export to the CloudWatch OTLP endpoint with SigV4 or an API key; the CloudWatch Collector config |
 

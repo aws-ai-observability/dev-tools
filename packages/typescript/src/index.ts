@@ -5,7 +5,7 @@
  * driven by the same versioned mapping files as the Python SDK (ADR-0003).
  */
 
-export const VERSION = "0.4.0";
+export const VERSION = "0.5.0";
 
 export * from "./model.js";
 export * as otlpJson from "./otlpJson.js";
@@ -61,3 +61,13 @@ export {
   profileTrace,
   reconstructTrace,
 } from "./behavior.js";
+export {
+  type Experiment,
+  type ExperimentWindow,
+  type ResilienceOptions,
+  DEFAULT_RESILIENCE_OPTIONS,
+  EXPERIMENT_PREFIX,
+  parseExperiment,
+  annotateExperiment,
+  compareExperiment,
+} from "./resilience.js";

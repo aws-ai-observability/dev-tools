@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "id": "mock-tool-timeout-001",
+  "tool": "mock",
+  "fault": "timeout",
+  "service_name": "checkout-agent",
+  "baseline": {
+    "start_unix_nano": "1796688000000000000",
+    "end_unix_nano": "1796688010000000000"
+  },
+  "experiment": {
+    "start_unix_nano": "1796688010000000000",
+    "end_unix_nano": "1796688020000000000"
+  },
+  "recovery": {
+    "start_unix_nano": "1796688020000000000",
+    "end_unix_nano": "1796688030000000000"
+  }
+}
