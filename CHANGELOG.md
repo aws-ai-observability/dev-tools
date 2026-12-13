@@ -5,6 +5,28 @@ versioning: [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-12
+
+### Added (v0.6: SRE and operational reliability)
+- Explicit task/tool success and execution-latency good/total/unknown counters in Python and
+  TypeScript. Unknown evidence counts against the SLI; only exact service/agent/environment scope
+  becomes metric dimensions. Caller-owned OTel Meter emission before sampling.
+- Strict reliability config and bundled generated JSON Schema; Application Signals request-based
+  SLO request generation with custom Sum queries, rolling Goal and bounded burn-rate windows.
+- Offline minimum-sample CI gates with explicit insufficient-data results. `reliability counters`,
+  `reliability gate` and `reliability slo` CLI commands; failure/insufficient exits 1, invalid input 2.
+- Nine shared synthetic counter/gate/SLO goldens, botocore request-shape validation, real OTel
+  metric-reader tests, CI fixture gate, operating guide, runnable example and ADR-0011.
+
+### Changed
+- Python, TypeScript and Collector distribution versions are 0.6.0.
+
+### Limitations
+- Complete unsampled executions must be supplied once by the caller. No trace assembly, automatic
+  sampling interception, cross-batch deduplication, metrics exporter setup or AWS resource creation.
+- Fixture gates evaluate supplied evidence, not production rolling SLOs. Application Signals owns
+  production compliance, error budgets and burn rates; missing metrics require separate monitoring.
+
 ### Fixed
 - npm publishing leaves authentication to OIDC instead of injecting setup-node's dummy token.
   A manual `release_tag` input can retry an existing version-checked tag without retagging;

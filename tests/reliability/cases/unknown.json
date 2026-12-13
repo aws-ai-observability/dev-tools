@@ -1,0 +1,248 @@
+{
+  "config": {
+    "name": "agent-task-success",
+    "sli": "agent.task.success_rate",
+    "service_name": "synthetic-checkout",
+    "agent_name": "checkout",
+    "environment": "test",
+    "min_samples": 3
+  },
+  "otlp": {
+    "resourceSpans": [
+      {
+        "resource": {
+          "attributes": [
+            {
+              "key": "service.name",
+              "value": {
+                "stringValue": "synthetic-checkout"
+              }
+            },
+            {
+              "key": "deployment.environment.name",
+              "value": {
+                "stringValue": "test"
+              }
+            }
+          ]
+        },
+        "scopeSpans": [
+          {
+            "scope": {
+              "name": ""
+            },
+            "spans": [
+              {
+                "attributes": [
+                  {
+                    "key": "gen_ai.agent.name",
+                    "value": {
+                      "stringValue": "checkout"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.operation.name",
+                    "value": {
+                      "stringValue": "invoke_agent"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.input.messages",
+                    "value": {
+                      "stringValue": "SYNTHETIC PRIVATE CONTENT"
+                    }
+                  },
+                  {
+                    "key": "aoa.task.success",
+                    "value": {
+                      "boolValue": true
+                    }
+                  }
+                ],
+                "endTimeUnixNano": "1001000000",
+                "kind": "SPAN_KIND_INTERNAL",
+                "name": "synthetic task",
+                "spanId": "0000000000000001",
+                "startTimeUnixNano": "1000000000",
+                "status": {
+                  "code": "STATUS_CODE_OK"
+                },
+                "traceId": "00000000000000000000000000000001"
+              },
+              {
+                "attributes": [
+                  {
+                    "key": "gen_ai.agent.name",
+                    "value": {
+                      "stringValue": "checkout"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.operation.name",
+                    "value": {
+                      "stringValue": "invoke_agent"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.input.messages",
+                    "value": {
+                      "stringValue": "SYNTHETIC PRIVATE CONTENT"
+                    }
+                  },
+                  {
+                    "key": "aoa.task.success",
+                    "value": {
+                      "boolValue": true
+                    }
+                  }
+                ],
+                "endTimeUnixNano": "0",
+                "kind": "SPAN_KIND_INTERNAL",
+                "name": "child",
+                "parentSpanId": "0000000000000001",
+                "spanId": "0000000000000064",
+                "startTimeUnixNano": "0",
+                "status": {},
+                "traceId": "00000000000000000000000000000001"
+              },
+              {
+                "attributes": [
+                  {
+                    "key": "gen_ai.agent.name",
+                    "value": {
+                      "stringValue": "checkout"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.operation.name",
+                    "value": {
+                      "stringValue": "invoke_agent"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.input.messages",
+                    "value": {
+                      "stringValue": "SYNTHETIC PRIVATE CONTENT"
+                    }
+                  }
+                ],
+                "endTimeUnixNano": "1002000000",
+                "kind": "SPAN_KIND_INTERNAL",
+                "name": "synthetic task",
+                "spanId": "0000000000000002",
+                "startTimeUnixNano": "1000000000",
+                "status": {
+                  "code": "STATUS_CODE_OK"
+                },
+                "traceId": "00000000000000000000000000000002"
+              },
+              {
+                "attributes": [
+                  {
+                    "key": "gen_ai.agent.name",
+                    "value": {
+                      "stringValue": "checkout"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.operation.name",
+                    "value": {
+                      "stringValue": "invoke_agent"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.input.messages",
+                    "value": {
+                      "stringValue": "SYNTHETIC PRIVATE CONTENT"
+                    }
+                  }
+                ],
+                "endTimeUnixNano": "0",
+                "kind": "SPAN_KIND_INTERNAL",
+                "name": "child",
+                "parentSpanId": "0000000000000002",
+                "spanId": "0000000000000065",
+                "startTimeUnixNano": "0",
+                "status": {},
+                "traceId": "00000000000000000000000000000002"
+              },
+              {
+                "attributes": [
+                  {
+                    "key": "gen_ai.agent.name",
+                    "value": {
+                      "stringValue": "checkout"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.operation.name",
+                    "value": {
+                      "stringValue": "invoke_agent"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.input.messages",
+                    "value": {
+                      "stringValue": "SYNTHETIC PRIVATE CONTENT"
+                    }
+                  },
+                  {
+                    "key": "aoa.task.success",
+                    "value": {
+                      "boolValue": true
+                    }
+                  }
+                ],
+                "endTimeUnixNano": "1003000000",
+                "kind": "SPAN_KIND_INTERNAL",
+                "name": "synthetic task",
+                "spanId": "0000000000000003",
+                "startTimeUnixNano": "1000000000",
+                "status": {
+                  "code": "STATUS_CODE_OK"
+                },
+                "traceId": "00000000000000000000000000000003"
+              },
+              {
+                "attributes": [
+                  {
+                    "key": "gen_ai.agent.name",
+                    "value": {
+                      "stringValue": "checkout"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.operation.name",
+                    "value": {
+                      "stringValue": "invoke_agent"
+                    }
+                  },
+                  {
+                    "key": "gen_ai.input.messages",
+                    "value": {
+                      "stringValue": "SYNTHETIC PRIVATE CONTENT"
+                    }
+                  },
+                  {
+                    "key": "aoa.task.success",
+                    "value": {
+                      "boolValue": true
+                    }
+                  }
+                ],
+                "endTimeUnixNano": "0",
+                "kind": "SPAN_KIND_INTERNAL",
+                "name": "child",
+                "parentSpanId": "0000000000000003",
+                "spanId": "0000000000000066",
+                "startTimeUnixNano": "0",
+                "status": {},
+                "traceId": "00000000000000000000000000000003"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

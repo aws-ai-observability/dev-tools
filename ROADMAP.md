@@ -66,8 +66,14 @@ checks and redacted annotated OTLP. Mock example and metadata adaptation guidanc
 and Chaos Toolkit experiments; no fault executor or live calls. See the [chaos guide](docs/chaos.md)
 and [ADR-0010](docs/adr/0010-offline-chaos-comparison.md). Backlog C-01–C-06, all done.
 
-### v0.6: SRE and operational reliability
-SLI counters, generation of Application Signals SLO definitions, CI reliability gates.
+### v0.6: SRE and operational reliability ✅ (released as 0.6.0, 2026-12-12)
+Explicit task/tool outcome and execution-latency good/total/unknown counters, OTel metric emission,
+generation of scoped Application Signals request-based SLO definitions, and fail-closed offline CI
+gates. Python and TypeScript share nine synthetic case goldens; generated requests are checked
+against the botocore API model without AWS calls. See the [reliability guide](docs/reliability.md)
+and [ADR-0011](docs/adr/0011-explicit-outcome-reliability.md). Backlog R-01–R-06, all done.
+The caller owns complete unsampled execution assembly, once-only delivery and metrics export;
+Application Signals owns production rolling compliance, error budgets and burn rates.
 
 ### v1.0: Production-ready
 Stable APIs, Python + TypeScript SDKs, Collector image, benchmarks, security hardening, reference

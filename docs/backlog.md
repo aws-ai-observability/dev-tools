@@ -126,6 +126,17 @@ no fault execution or live AWS calls. See [the guide](chaos.md) and [ADR-0010](a
 Deferred enhancements: automatic FIS log / Chaos Toolkit journal adapters; matched workload cohort
 keys; statistical uncertainty and causal inference. Streaming assembly remains O-08.
 
-## v0.6 onwards
+## v0.6: SRE and operational reliability (completed 2026-12-12)
 
-See [ROADMAP.md](../ROADMAP.md): SLI counters and Application Signals SLO generation (v0.6, ADR-0006).
+| ID | Item | Evidence |
+|---|---|---|
+| R-01 ✅ | Explicit task and tool SLIs | Boolean application/evaluator outcomes; unknowns count bad; exact scope |
+| R-02 ✅ | Execution latency SLI | Threshold-qualified metric series; request roots only |
+| R-03 ✅ | OTel counters in both SDKs | Caller-owned Meter; good/total/unknown; three fixed dimensions |
+| R-04 ✅ | Application Signals request generation | Scoped Sum queries, Goal and burn windows; offline botocore contract tests |
+| R-05 ✅ | CI reliability gates | Minimum samples, unknown fail closed, target comparison; CLI exits 0/1/2 |
+| R-06 ✅ | Contracts, parity and documentation | Nine synthetic goldens, generated config schema, CI example, ADR-0011 |
+
+Deferred: automatic unsampled execution assembly and cross-batch deduplication; metrics backend
+export pipelines; multi-SLO config orchestration. These are caller responsibilities in v0.6.
+See [ROADMAP.md](../ROADMAP.md) for v1.0.

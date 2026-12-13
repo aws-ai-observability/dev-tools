@@ -1,8 +1,8 @@
 # agentic-observability-aws
 
-> [`0.5.0` on PyPI](https://pypi.org/project/agentic-observability-aws/): `pip install agentic-observability-aws`.
-> [TypeScript `0.5.0` release tarball](https://github.com/aws-ai-observability/dev-tools/releases/download/v0.5.0/agentic-observability-aws-0.5.0.tgz): `npm install https://github.com/aws-ai-observability/dev-tools/releases/download/v0.5.0/agentic-observability-aws-0.5.0.tgz`.
-> Reconciliation, validation and redaction (v0.1); Bedrock Guardrail and Knowledge Base telemetry, cost estimates, error classes, failure taxonomy and AgentCore checks (v0.2); CloudWatch export, multi-backend Collector routing and the TypeScript SDK (v0.3); completed-trace behavioural analysis, concurrency profiling and AI-aware tail sampling (v0.4); offline chaos-experiment comparison and sampled recovery metrics (v0.5).
+> [`0.6.0` on PyPI](https://pypi.org/project/agentic-observability-aws/): `pip install agentic-observability-aws`.
+> [TypeScript `0.6.0` release tarball](https://github.com/aws-ai-observability/dev-tools/releases/download/v0.6.0/agentic-observability-aws-0.6.0.tgz): `npm install https://github.com/aws-ai-observability/dev-tools/releases/download/v0.6.0/agentic-observability-aws-0.6.0.tgz`.
+> Reconciliation, validation and redaction (v0.1); Bedrock Guardrail and Knowledge Base telemetry, cost estimates, error classes, failure taxonomy and AgentCore checks (v0.2); CloudWatch export, multi-backend Collector routing and the TypeScript SDK (v0.3); completed-trace behavioural analysis, concurrency profiling and AI-aware tail sampling (v0.4); offline chaos-experiment comparison and sampled recovery metrics (v0.5); outcome SLIs, Application Signals SLO generation and CI gates (v0.6).
 > Start with the [quickstart](docs/quickstart.md), which runs entirely on captured fixtures. See the [ROADMAP](ROADMAP.md).
 
 An open-source, AWS-first, OpenTelemetry-native toolkit for the telemetry of production AI and
@@ -30,7 +30,8 @@ It **extends** the telemetry those services and frameworks already emit. It does
   ([guide](docs/behavior.md)). Opt-in Collector tail sampling keeps anomalies and costly calls.
 - **Chaos observability**: compare baseline/fault request latency and failure rates, correlate
   experiment metadata, and measure sampled recovery in both SDKs ([guide](docs/chaos.md)).
-- **Planned for v0.6**: agent-outcome SLIs that feed CloudWatch Application Signals SLOs.
+- **Operational reliability**: explicit task/tool outcomes, latency threshold counters, offline CI
+  gates and generated Application Signals request-based SLO definitions ([guide](docs/reliability.md)).
 
 It is deliberately **not** a backend, dashboard, agent framework or chaos platform.
 
@@ -74,6 +75,7 @@ aoa.configure()  # wraps the existing provider's exporters: reconcile, enrich, c
 | `telemetry analyze` | Completed-trace behavioral rules, dependency graph and concurrency profile; `--strict` and `--annotated-output` for sampling ([guide](docs/behavior.md)) |
 | `telemetry compare` | Offline experiment correlation, baseline/fault degradation and sampled recovery; `--experiment`, `--strict` and redacted annotated OTLP ([guide](docs/chaos.md)) |
 | `telemetry diagnose` | Failure category, root-cause span, evidence and confidence per failing trace ([taxonomy](specifications/reliability-models/failure-taxonomy@1.yaml)); Bedrock cost estimate per trace ([price tables](specifications/pricing/README.md)) |
+| `reliability counters / gate / slo` | Explicit outcome SLI counters, offline CI gates and generated Application Signals request JSON ([guide](docs/reliability.md)) |
 | `telemetry inspect` | Span tree with GenAI attributes and model-span token totals |
 | `collector ottl` | Generates the Collector `transform` block from the same mapping file |
 | `collector config` | Generates complete Collector configs for `cloudwatch`, `langfuse`, `datadog`, `tempo` and `jaeger`, with content redaction; `--tail-sampling` adds AI-aware sampling ([configs](collector/config), [routing example](examples/collector-routing/README.md)) |
