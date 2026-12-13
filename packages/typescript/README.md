@@ -91,3 +91,6 @@ TypeScript `parseExperiment()`, `compareExperiment()` and `annotateExperiment()`
 correlate complete request traces with explicit experiment windows, compare baseline/fault latency
 and failure rates, and report sampled recovery. Run the [offline example](../../examples/chaos/README.md)
 and see the [chaos guide](../../docs/chaos.md) for schemas, thresholds and measurement limits.
+
+See the [v0.6 reliability guide](../../docs/reliability.md) for outcome SLI counters,
+Application Signals SLO request generation, OTel metric emission and offline CI gates.

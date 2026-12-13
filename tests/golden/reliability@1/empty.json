@@ -1,0 +1,100 @@
+{
+  "gate": {
+    "allowed_bad_requests": 0.0,
+    "dimensions": {
+      "deployment.environment.name": "test",
+      "gen_ai.agent.name": "checkout",
+      "service.name": "synthetic-checkout"
+    },
+    "good": 0,
+    "metric_prefix": "agent.task",
+    "min_samples": 3,
+    "observed_bad_requests": 0,
+    "schema_version": "1.0",
+    "sli": "agent.task.success_rate",
+    "status": "insufficient_data",
+    "success_rate": null,
+    "target": 0.99,
+    "total": 0,
+    "unknown": 0
+  },
+  "slo": {
+    "BurnRateConfigurations": [
+      {
+        "LookBackWindowMinutes": 60
+      }
+    ],
+    "Goal": {
+      "AttainmentGoal": 99.0,
+      "Interval": {
+        "RollingInterval": {
+          "Duration": 30,
+          "DurationUnit": "DAY"
+        }
+      }
+    },
+    "Name": "agent-task-success",
+    "RequestBasedSliConfig": {
+      "RequestBasedSliMetricConfig": {
+        "MonitoredRequestCountMetric": {
+          "GoodCountMetric": [
+            {
+              "Id": "good",
+              "MetricStat": {
+                "Metric": {
+                  "Dimensions": [
+                    {
+                      "Name": "service.name",
+                      "Value": "synthetic-checkout"
+                    },
+                    {
+                      "Name": "gen_ai.agent.name",
+                      "Value": "checkout"
+                    },
+                    {
+                      "Name": "deployment.environment.name",
+                      "Value": "test"
+                    }
+                  ],
+                  "MetricName": "agent.task.good",
+                  "Namespace": "AgenticObservability"
+                },
+                "Period": 60,
+                "Stat": "Sum"
+              },
+              "ReturnData": true
+            }
+          ]
+        },
+        "TotalRequestCountMetric": [
+          {
+            "Id": "total",
+            "MetricStat": {
+              "Metric": {
+                "Dimensions": [
+                  {
+                    "Name": "service.name",
+                    "Value": "synthetic-checkout"
+                  },
+                  {
+                    "Name": "gen_ai.agent.name",
+                    "Value": "checkout"
+                  },
+                  {
+                    "Name": "deployment.environment.name",
+                    "Value": "test"
+                  }
+                ],
+                "MetricName": "agent.task.total",
+                "Namespace": "AgenticObservability"
+              },
+              "Period": 60,
+              "Stat": "Sum"
+            },
+            "ReturnData": true
+          }
+        ]
+      }
+    }
+  }
+}

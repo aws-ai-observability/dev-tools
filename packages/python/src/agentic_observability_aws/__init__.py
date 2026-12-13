@@ -38,6 +38,13 @@ from agentic_observability_aws.reliability.resilience import (
     annotate_experiment,
     compare_experiment,
 )
+from agentic_observability_aws.reliability.slo import (
+    ReliabilityConfig,
+    application_signals_slo,
+    emit_sli_counters,
+    evaluate_gate,
+    sli_counters,
+)
 from agentic_observability_aws.sdk import ConfigurationError, ConfigureResult, configure
 
 try:
@@ -55,6 +62,7 @@ __all__ = [
     "PipelineConfig",
     "ReconcilingSpanExporter",
     "RedactionPolicy",
+    "ReliabilityConfig",
     "Report",
     "ResilienceOptions",
     "Severity",
@@ -64,12 +72,16 @@ __all__ = [
     "analyze_behavior",
     "annotate_behavior",
     "annotate_experiment",
+    "application_signals_slo",
     "compare_experiment",
     "configure",
     "dump_otlp_json",
+    "emit_sli_counters",
+    "evaluate_gate",
     "instrument_bedrock",
     "load_otlp_json",
     "profile_trace",
     "reconstruct_trace",
+    "sli_counters",
     "validate",
 ]

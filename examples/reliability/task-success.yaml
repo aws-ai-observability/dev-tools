@@ -1,0 +1,7 @@
+name: agent-task-success
+sli: agent.task.success_rate
+service_name: synthetic-checkout
+agent_name: checkout
+environment: test
+target: 0.99
+min_samples: 3

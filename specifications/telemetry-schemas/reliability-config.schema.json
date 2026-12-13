@@ -1,0 +1,106 @@
+{
+  "additionalProperties": false,
+  "description": "One explicitly scoped SLI and request-based SLO; rejects unknown config keys.",
+  "properties": {
+    "agent_name": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Agent Name",
+      "type": "string"
+    },
+    "burn_rate_windows_minutes": {
+      "items": {
+        "type": "integer"
+      },
+      "maxItems": 10,
+      "title": "Burn Rate Windows Minutes",
+      "type": "array"
+    },
+    "environment": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Environment",
+      "type": "string"
+    },
+    "min_samples": {
+      "default": 20,
+      "minimum": 1,
+      "title": "Min Samples",
+      "type": "integer"
+    },
+    "name": {
+      "maxLength": 128,
+      "minLength": 2,
+      "pattern": "^[A-Za-z0-9][-._ A-Za-z0-9]*[A-Za-z0-9]$",
+      "title": "Name",
+      "type": "string"
+    },
+    "namespace": {
+      "default": "AgenticObservability",
+      "maxLength": 255,
+      "minLength": 1,
+      "title": "Namespace",
+      "type": "string"
+    },
+    "period_seconds": {
+      "default": 60,
+      "maximum": 3600,
+      "minimum": 60,
+      "multipleOf": 60,
+      "title": "Period Seconds",
+      "type": "integer"
+    },
+    "service_name": {
+      "maxLength": 128,
+      "minLength": 1,
+      "title": "Service Name",
+      "type": "string"
+    },
+    "sli": {
+      "enum": [
+        "agent.task.success_rate",
+        "agent.tool.success_rate",
+        "agent.execution.duration"
+      ],
+      "title": "Sli",
+      "type": "string"
+    },
+    "target": {
+      "default": 0.99,
+      "exclusiveMinimum": 0,
+      "maximum": 1,
+      "title": "Target",
+      "type": "number"
+    },
+    "threshold_ms": {
+      "anyOf": [
+        {
+          "exclusiveMinimum": 0,
+          "maximum": 1000000000,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Threshold Ms"
+    },
+    "window_days": {
+      "default": 30,
+      "maximum": 30,
+      "minimum": 1,
+      "title": "Window Days",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "name",
+    "sli",
+    "service_name",
+    "agent_name",
+    "environment"
+  ],
+  "title": "ReliabilityConfig",
+  "type": "object"
+}
