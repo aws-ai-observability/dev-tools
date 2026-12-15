@@ -21,8 +21,9 @@ only on tag creation. If a registry rejects authentication, retain the release a
 the failed workflow and repair its trusted-publisher settings before retrying; never move the
 version tag or publish different bytes under the same version. npm can retry with the existing
 `release_tag` workflow input. For historical versions, run the current workflow with
-`release_tag=ts-v0.4.0` and `dist_tag=v0.4.0` (substituting the intended version); this builds the
-original immutable tag without moving `latest` backwards. Use `latest` for the current release.
+`release_tag=ts-v0.4.0` and `dist_tag=release-0.4.0` (substituting the intended version); this builds the
+original immutable tag without moving `latest` backwards. Use `latest` for the current release. Dist-tags must not parse as SemVer ranges;
+`v0.4.0` is rejected by npm, while `release-0.4.0` is valid.
 Push release tags individually: GitHub does not emit tag-push events for a batch of more than
 three tags. Existing tags can instead be dispatched explicitly with `gh workflow run --ref TAG`. Python can rerun a failed publish job, and Collector can rerun its
 failed workflow. Avoid concurrent publishes for the same version.
