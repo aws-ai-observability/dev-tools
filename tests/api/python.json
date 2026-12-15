@@ -1,0 +1,640 @@
+{
+  "BehaviorOptions": [
+    {
+      "name": "repeat_threshold",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    },
+    {
+      "name": "retry_threshold",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    },
+    {
+      "name": "tool_call_threshold",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    },
+    {
+      "name": "tools_per_model_threshold",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    },
+    {
+      "name": "fan_out_threshold",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    },
+    {
+      "name": "slow_span_ms",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    }
+  ],
+  "ConfigurationError": null,
+  "ConfigureResult": [
+    {
+      "name": "provider",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": true
+    },
+    {
+      "name": "created_provider",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    },
+    {
+      "name": "wrapped",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    },
+    {
+      "name": "already_wrapped",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    },
+    {
+      "name": "not_wrapped",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    },
+    {
+      "name": "bedrock_hooks",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    }
+  ],
+  "Experiment": [
+    {
+      "name": "schema_version",
+      "kind": "KEYWORD_ONLY",
+      "required": true
+    },
+    {
+      "name": "id",
+      "kind": "KEYWORD_ONLY",
+      "required": true
+    },
+    {
+      "name": "tool",
+      "kind": "KEYWORD_ONLY",
+      "required": true
+    },
+    {
+      "name": "fault",
+      "kind": "KEYWORD_ONLY",
+      "required": true
+    },
+    {
+      "name": "service_name",
+      "kind": "KEYWORD_ONLY",
+      "required": true
+    },
+    {
+      "name": "baseline",
+      "kind": "KEYWORD_ONLY",
+      "required": true
+    },
+    {
+      "name": "experiment",
+      "kind": "KEYWORD_ONLY",
+      "required": true
+    },
+    {
+      "name": "recovery",
+      "kind": "KEYWORD_ONLY",
+      "required": true
+    }
+  ],
+  "Finding": [
+    {
+      "name": "code",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": true
+    },
+    {
+      "name": "severity",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": true
+    },
+    {
+      "name": "message",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": true
+    },
+    {
+      "name": "check",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": true
+    },
+    {
+      "name": "source",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    },
+    {
+      "name": "trace_id",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    },
+    {
+      "name": "span_id",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    },
+    {
+      "name": "span_name",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    },
+    {
+      "name": "context",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    }
+  ],
+  "Pipeline": [
+    {
+      "name": "config",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    }
+  ],
+  "PipelineConfig": [
+    {
+      "name": "mapping",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    },
+    {
+      "name": "normalize",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    },
+    {
+      "name": "enrich_session",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    },
+    {
+      "name": "classify_errors",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    },
+    {
+      "name": "failure_taxonomy",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    },
+    {
+      "name": "fingerprint_tools",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    },
+    {
+      "name": "cost",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    },
+    {
+      "name": "price_table",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    },
+    {
+      "name": "default_region",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    },
+    {
+      "name": "redaction",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    },
+    {
+      "name": "max_traces",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    }
+  ],
+  "ReconcilingSpanExporter": [
+    {
+      "name": "exporter",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": true
+    },
+    {
+      "name": "config",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    }
+  ],
+  "RedactionPolicy": [
+    {
+      "name": "content",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    },
+    {
+      "name": "content_attributes",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    },
+    {
+      "name": "content_events",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    },
+    {
+      "name": "content_event_keys",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    },
+    {
+      "name": "detectors",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    },
+    {
+      "name": "custom_patterns",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    },
+    {
+      "name": "stacktrace_paths",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    },
+    {
+      "name": "placeholder",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    },
+    {
+      "name": "content_placeholder",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    }
+  ],
+  "ReliabilityConfig": [
+    {
+      "name": "name",
+      "kind": "KEYWORD_ONLY",
+      "required": true
+    },
+    {
+      "name": "sli",
+      "kind": "KEYWORD_ONLY",
+      "required": true
+    },
+    {
+      "name": "service_name",
+      "kind": "KEYWORD_ONLY",
+      "required": true
+    },
+    {
+      "name": "agent_name",
+      "kind": "KEYWORD_ONLY",
+      "required": true
+    },
+    {
+      "name": "environment",
+      "kind": "KEYWORD_ONLY",
+      "required": true
+    },
+    {
+      "name": "namespace",
+      "kind": "KEYWORD_ONLY",
+      "required": false
+    },
+    {
+      "name": "target",
+      "kind": "KEYWORD_ONLY",
+      "required": false
+    },
+    {
+      "name": "window_days",
+      "kind": "KEYWORD_ONLY",
+      "required": false
+    },
+    {
+      "name": "period_seconds",
+      "kind": "KEYWORD_ONLY",
+      "required": false
+    },
+    {
+      "name": "threshold_ms",
+      "kind": "KEYWORD_ONLY",
+      "required": false
+    },
+    {
+      "name": "min_samples",
+      "kind": "KEYWORD_ONLY",
+      "required": false
+    },
+    {
+      "name": "burn_rate_windows_minutes",
+      "kind": "KEYWORD_ONLY",
+      "required": false
+    }
+  ],
+  "Report": [
+    {
+      "name": "changes",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    },
+    {
+      "name": "findings",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    },
+    {
+      "name": "diagnoses",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    },
+    {
+      "name": "trace_costs",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    }
+  ],
+  "ResilienceOptions": [
+    {
+      "name": "min_samples",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    },
+    {
+      "name": "recovery_consecutive",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    },
+    {
+      "name": "latency_tolerance_pct",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    },
+    {
+      "name": "failure_tolerance_pp",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    }
+  ],
+  "Severity": null,
+  "ValidationOptions": [
+    {
+      "name": "profile",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    },
+    {
+      "name": "conformance",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    },
+    {
+      "name": "weaver",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    },
+    {
+      "name": "now_ns",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    },
+    {
+      "name": "env",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    },
+    {
+      "name": "repeated_tool_threshold",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    }
+  ],
+  "Window": [
+    {
+      "name": "start_unix_nano",
+      "kind": "KEYWORD_ONLY",
+      "required": true
+    },
+    {
+      "name": "end_unix_nano",
+      "kind": "KEYWORD_ONLY",
+      "required": true
+    }
+  ],
+  "analyze_behavior": [
+    {
+      "name": "batch",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": true
+    },
+    {
+      "name": "options",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    }
+  ],
+  "annotate_behavior": [
+    {
+      "name": "batch",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": true
+    },
+    {
+      "name": "options",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    }
+  ],
+  "annotate_experiment": [
+    {
+      "name": "batch",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": true
+    },
+    {
+      "name": "experiment",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": true
+    }
+  ],
+  "application_signals_slo": [
+    {
+      "name": "config",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": true
+    }
+  ],
+  "compare_experiment": [
+    {
+      "name": "batch",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": true
+    },
+    {
+      "name": "experiment",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": true
+    },
+    {
+      "name": "options",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    }
+  ],
+  "configure": [
+    {
+      "name": "mapping",
+      "kind": "KEYWORD_ONLY",
+      "required": false
+    },
+    {
+      "name": "redaction",
+      "kind": "KEYWORD_ONLY",
+      "required": false
+    },
+    {
+      "name": "enrich_session",
+      "kind": "KEYWORD_ONLY",
+      "required": false
+    },
+    {
+      "name": "classify_errors",
+      "kind": "KEYWORD_ONLY",
+      "required": false
+    },
+    {
+      "name": "failure_taxonomy",
+      "kind": "KEYWORD_ONLY",
+      "required": false
+    },
+    {
+      "name": "cost",
+      "kind": "KEYWORD_ONLY",
+      "required": false
+    },
+    {
+      "name": "default_region",
+      "kind": "KEYWORD_ONLY",
+      "required": false
+    },
+    {
+      "name": "bedrock_hooks",
+      "kind": "KEYWORD_ONLY",
+      "required": false
+    },
+    {
+      "name": "exporter",
+      "kind": "KEYWORD_ONLY",
+      "required": false
+    },
+    {
+      "name": "tracer_provider",
+      "kind": "KEYWORD_ONLY",
+      "required": false
+    }
+  ],
+  "dump_otlp_json": [
+    {
+      "name": "batch",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": true
+    },
+    {
+      "name": "indent",
+      "kind": "KEYWORD_ONLY",
+      "required": false
+    }
+  ],
+  "emit_sli_counters": [
+    {
+      "name": "batch",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": true
+    },
+    {
+      "name": "config",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": true
+    },
+    {
+      "name": "meter",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": true
+    }
+  ],
+  "evaluate_gate": [
+    {
+      "name": "batch",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": true
+    },
+    {
+      "name": "config",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": true
+    }
+  ],
+  "instrument_bedrock": [
+    {
+      "name": "instrument_botocore",
+      "kind": "KEYWORD_ONLY",
+      "required": false
+    },
+    {
+      "name": "botocore_kwargs",
+      "kind": "VAR_KEYWORD",
+      "required": true
+    }
+  ],
+  "load_otlp_json": [
+    {
+      "name": "path",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": true
+    }
+  ],
+  "profile_trace": [
+    {
+      "name": "spans",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": true
+    }
+  ],
+  "reconstruct_trace": [
+    {
+      "name": "spans",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": true
+    }
+  ],
+  "sli_counters": [
+    {
+      "name": "batch",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": true
+    },
+    {
+      "name": "config",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": true
+    }
+  ],
+  "validate": [
+    {
+      "name": "batch",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": true
+    },
+    {
+      "name": "options",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "required": false
+    }
+  ]
+}
