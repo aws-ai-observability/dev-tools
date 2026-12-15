@@ -15,7 +15,7 @@ on:
         default: ''
         type: string
       dist_tag:
-        description: 'npm dist-tag (use v0.4.0 etc. for historical versions; latest for the current release)'
+        description: 'npm dist-tag (use release-0.4.0 etc. for historical versions; latest for the current release)'
         required: false
         default: 'latest'
         type: string
