@@ -7,7 +7,7 @@
  * - **By pattern**: every remaining string value is scanned with the detectors and matches are
  *   masked. Exception stack traces are scanned too, and their file paths cut to the basename.
  *
- * If redacting a span throws, the span is kept but every content attribute and every event is
+ * If redacting a span throws, the span is kept but all span attributes, link attributes, status text and events are
  * dropped (fail closed).
  */
 
@@ -252,9 +252,9 @@ export class Redactor {
     } catch {
       // Fail closed: never let content through because a rule broke.
       span.events = [];
-      for (const k of Object.keys(span.attributes)) {
-        if (this.contentAttrs.matches(k)) delete span.attributes[k];
-      }
+      span.attributes = {};
+      span.status.message = "";
+      for (const link of span.links) link.attributes = {};
       bump(stats, "failures");
       this.failures += 1;
     }

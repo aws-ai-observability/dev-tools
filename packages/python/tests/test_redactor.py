@@ -142,9 +142,13 @@ def test_fails_closed(monkeypatch: pytest.MonkeyPatch) -> None:
     tool = by_op(batch, "execute_tool")[0]
     r = Redactor()
     report = Report()
+    tool.status.message = "private status payload"
+    tool.attributes["custom"] = "private attribute payload"
     r.redact(tool, report)
     assert tool.events == []  # every event dropped, including the stack trace
     assert "gen_ai.tool.call.arguments" not in tool.attributes
-    assert tool.attributes["gen_ai.tool.name"] == "failing_inventory_check"  # span kept
+    assert tool.attributes == {}
+    assert tool.status.message == ""
+    assert all(link.attributes == {} for link in tool.links)
     assert r.failures == 1
     assert report.changes[0].detail == {"failures": 1}

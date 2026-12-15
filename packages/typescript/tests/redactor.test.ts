@@ -72,7 +72,11 @@ describe("Redactor", () => {
     (r.detectors as unknown as { pattern: { [Symbol.matchAll]: unknown } }[]).at(-1)!.pattern[Symbol.matchAll] = () => {
       throw new Error("broken");
     };
+    s.status.message = "private status payload";
+    s.attributes.custom = "private attribute payload";
     r.redact(s);
+    expect(s.attributes).toEqual({});
+    expect(s.status.message).toBe("");
     expect(r.failures).toBe(1);
     expect(s.events).toEqual([]);
     expect(s.attributes["gen_ai.input.messages"]).toBeUndefined();
