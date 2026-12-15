@@ -367,3 +367,9 @@ def test_generated_jaeger_config_end_to_end(tmp_path: Path) -> None:
         assert not {k for k in tags if k in DEFAULT_POLICY.content_attributes}
         events = {f["value"] for log in s["logs"] for f in log["fields"] if f["key"] == "event"}
         assert "gen_ai.client.inference.operation.details" not in events
+
+
+def test_redaction_processor_errors_drop_data() -> None:
+    cfg = _parse(config.ConfigSpec(("tempo",)))
+    for name in (redaction.FILTER, redaction.TRANSFORM):
+        assert cfg["processors"][name]["error_mode"] == "propagate"
