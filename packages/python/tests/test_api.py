@@ -1,8 +1,8 @@
 """Reviewable snapshots guard the supported package-root API at 1.x."""
 
 import inspect
-from enum import EnumMeta
 import json
+from enum import EnumMeta
 
 from conftest import REPO
 

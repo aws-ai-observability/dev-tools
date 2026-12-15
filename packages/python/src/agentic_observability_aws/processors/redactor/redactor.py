@@ -8,8 +8,8 @@ Two mechanisms run together:
 * **By pattern**: every remaining string value is scanned with the detectors and matches are
   masked. Exception stack traces are scanned too, and their file paths cut to the basename.
 
-If redacting a span raises, the span is kept but all span attributes, link attributes, status text and events are
-dropped, and ``agentic_observability_aws.redaction.failures`` is incremented (fail closed).
+If redacting a span raises, all span attributes, link attributes, status text and events
+are dropped, and ``agentic_observability_aws.redaction.failures`` is incremented (fail closed).
 """
 
 from __future__ import annotations
