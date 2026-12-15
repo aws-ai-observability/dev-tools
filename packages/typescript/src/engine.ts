@@ -71,7 +71,11 @@ export class TraceState {
 /** Bounded LRU of per-trace state. Evicting a trace only weakens cross-span rules for it. */
 export class TraceStateStore {
   private states = new Map<string, TraceState>();
-  constructor(readonly maxTraces = 10_000) {}
+  constructor(readonly maxTraces = 10_000) {
+    if (!Number.isSafeInteger(maxTraces) || maxTraces < 1) {
+      throw new RangeError("maxTraces must be a positive safe integer");
+    }
+  }
 
   get(traceId: string): TraceState {
     let st = this.states.get(traceId);

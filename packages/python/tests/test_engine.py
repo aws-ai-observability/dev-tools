@@ -195,3 +195,9 @@ def test_streaming_matches_offline() -> None:
         pipeline.process_span(s)
     assert otlp_json.to_dict(streamed) == otlp_json.to_dict(offline)
     assert len(pipeline.states) == 0  # state released when the root ended
+
+
+@pytest.mark.parametrize("capacity", [0, -1, True, 1.5, float("inf"), float("nan")])
+def test_trace_state_requires_bounded_capacity(capacity: int) -> None:
+    with pytest.raises(ValueError, match="positive integer"):
+        Pipeline(PipelineConfig(max_traces=capacity))

@@ -94,6 +94,8 @@ class TraceStateStore:
     """Bounded LRU of per-trace state. Evicting a trace only weakens cross-span rules for it."""
 
     def __init__(self, max_traces: int = 10_000) -> None:
+        if isinstance(max_traces, bool) or not isinstance(max_traces, int) or max_traces < 1:
+            raise ValueError("max_traces must be a positive integer")
         self.max_traces = max_traces
         self._states: OrderedDict[str, TraceState] = OrderedDict()
 
