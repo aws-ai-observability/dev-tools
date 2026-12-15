@@ -20,7 +20,11 @@ assets and checksum manifest to the GitHub release. Do not report registry publi
 only on tag creation. If a registry rejects authentication, retain the release artifact, record
 the failed workflow and repair its trusted-publisher settings before retrying; never move the
 version tag or publish different bytes under the same version. npm can retry with the existing
-`release_tag` workflow input. Python can rerun a failed publish job, and Collector can rerun its
+`release_tag` workflow input. For historical versions, run the current workflow with
+`release_tag=ts-v0.4.0` and `dist_tag=v0.4.0` (substituting the intended version); this builds the
+original immutable tag without moving `latest` backwards. Use `latest` for the current release.
+Push release tags individually: GitHub does not emit tag-push events for a batch of more than
+three tags. Existing tags can instead be dispatched explicitly with `gh workflow run --ref TAG`. Python can rerun a failed publish job, and Collector can rerun its
 failed workflow. Avoid concurrent publishes for the same version.
 
 The npm trusted publisher must name organization `aws-ai-observability`, repository `dev-tools`,
