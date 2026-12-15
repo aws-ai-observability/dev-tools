@@ -1,6 +1,6 @@
 # Build from the repository root: docker build -f collector/Dockerfile -t aoa-collector:local .
 # Digests pin the multi-platform base manifests; refresh deliberately with security review.
-FROM golang:1.26@sha256:5f240956f965ebed294243ca174e775f8357e25d3a7bce8923d69c0909b08f7f AS build
+FROM golang:1.27@sha256:69a66737734b5ce5a8fd0d5f4a6f2cfa052d4c5771d9617947b0603680551deb AS build
 ENV CGO_ENABLED=0 GOMAXPROCS=2 GOFLAGS=-p=2
 WORKDIR /src
 RUN go install go.opentelemetry.io/collector/cmd/builder@v0.166.0
