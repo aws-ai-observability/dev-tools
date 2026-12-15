@@ -152,10 +152,10 @@ export class ReconcilingSpanExporter implements SpanExporter {
     let out: ReadableSpan[];
     try {
       out = this.transform(spans);
-    } catch (error) {
+    } catch {
       // Fail closed: an unprocessed batch may contain unredacted content (ADR-0004).
       this.batchFailures += 1;
-      resultCallback({ code: FAILED, error: error as Error });
+      resultCallback({ code: FAILED, error: new Error("agentic-observability-aws: batch processing failed") });
       return;
     }
     this.exporter.export(out, resultCallback);

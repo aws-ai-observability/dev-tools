@@ -62,11 +62,12 @@ describe("ReconcilingSpanExporter", () => {
     const memory = new InMemorySpanExporter();
     const exporter = new ReconcilingSpanExporter(memory);
     exporter.transform = () => {
-      throw new Error("broken");
+      throw new Error("private prompt payload");
     };
     let code: number | undefined;
     exporter.export([{} as ReadableSpan], (r) => {
       code = r.code;
+      expect(r.error?.message).not.toContain("private prompt payload");
     });
     expect(code).toBe(1);
     expect(exporter.batchFailures).toBe(1);

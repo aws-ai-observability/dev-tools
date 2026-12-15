@@ -223,3 +223,17 @@ def test_sdk_bridge_round_trip() -> None:
         back = from_readable(to_readable(s))
         s.flags = None  # OTLP span flags are recomputed by the SDK encoder on export
         assert otlp_json.encode_span(back) == otlp_json.encode_span(s)
+
+
+def test_batch_failure_does_not_log_exception_payload(caplog: pytest.LogCaptureFixture) -> None:
+    memory = InMemorySpanExporter()
+    wrapper = ReconcilingSpanExporter(memory)
+
+    def fail(*args: Any) -> Any:
+        raise RuntimeError("private prompt payload")
+
+    wrapper._transform = fail  # type: ignore[method-assign]
+    assert wrapper.export([]) is SpanExportResult.FAILURE
+    assert "private prompt payload" not in caplog.text
+    assert "dropped a batch" in caplog.text
+    assert all(record.exc_info is None for record in caplog.records)

@@ -138,7 +138,7 @@ class Pipeline:
             except Exception:
                 # Normalization is best effort; redaction below must still run.
                 self.normalize_failures += 1
-                logger.exception("agentic-observability-aws: normalization failed for a span")
+                logger.error("agentic-observability-aws: normalization failed for a span")
         if self.config.enrich_session:
             session.enrich(span, state, report)
             session.observe(span, state)
@@ -152,7 +152,7 @@ class Pipeline:
                 self._diagnose(span, state, report)
         except Exception:
             self.enrich_failures += 1
-            logger.exception("agentic-observability-aws: enrichment failed for a span")
+            logger.error("agentic-observability-aws: enrichment failed for a span")
         if self.redactor is not None:
             self.redactor.redact(span, report)
 
