@@ -24,7 +24,7 @@ jobs:
         run: |
           uv export --locked --no-hashes --no-emit-project --extra dev --extra conformance --format requirements-txt -o "$RUNNER_TEMP/requirements.txt" > /dev/null
           uvx pip-audit -r "$RUNNER_TEMP/requirements.txt" --disable-pip --no-deps
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
       - name: Audit locked npm dependencies including development tools
