@@ -3,7 +3,7 @@
 dist:
   name: agentic-observability-aws-collector
   description: agentic-observability-aws reference Collector distribution
-  version: 0.6.0
+  version: 1.0.0
   output_path: ./_build
 
 receivers:
