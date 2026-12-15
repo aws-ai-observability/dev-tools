@@ -5,6 +5,38 @@ versioning: [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-14
+
+### Added
+- Stable package-root SDK API contract, migration guide and reviewed Python parameter/TypeScript
+  export guards. Coordinated Python, TypeScript and Collector versions with a CI consistency check.
+- Pinned multi-stage Collector build with a distroless nonroot runtime; actual-image reference-config
+  and Jaeger export checks, read-only startup, Trivy gate, tagged GHCR publishing with SBOM/provenance.
+- Isolated wheel-through-sdist installation, Node 20/22/24 checks, locked dependency audits,
+  CodeQL and scheduled Dependabot updates.
+- Reproducible Python/TypeScript export benchmarks and raw results, production operating guide,
+  three architecture paths, offline API-validated ECS reference, rollout/rollback and release procedures.
+
+### Security
+- Detector failures now clear all span attributes, events, link attributes and status text rather
+  than retaining potentially unscanned custom values. Span identity/timing remain available.
+- Suppress internal exception payloads from Python pipeline/exporter logs and TypeScript exporter
+  failure callbacks. Prototype-shaped OTLP keys are decoded as data without inherited properties.
+- Reject nonpositive or unbounded trace-cache capacities; Collector privacy processor errors
+  propagate to drop affected data rather than continuing with partially processed content.
+
+### Fixed
+- CloudWatch Collector trace exports include the destination log group/stream headers, matching
+  the current CloudWatch OTLP setup guidance.
+
+### Compatibility and limits
+- Existing supported 0.6 calls remain valid apart from documented security hardening. Mapping,
+  chaos and reliability schema versions do not change with the package major version.
+- The image initially targets Linux amd64. AWS reference validation is offline; a live-account
+  canary and workload-level latency measurement are deployment responsibilities. No full Python/
+  TypeScript enrichment parity, complete trace assembly, crash durability or universal PII detection
+  is claimed. See `docs/api-stability.md`, `docs/production.md` and `SECURITY.md`.
+
 ## [0.6.0] - 2026-12-12
 
 ### Added (v0.6: SRE and operational reliability)

@@ -140,3 +140,21 @@ keys; statistical uncertainty and causal inference. Streaming assembly remains O
 Deferred: automatic unsampled execution assembly and cross-batch deduplication; metrics backend
 export pipelines; multi-SLO config orchestration. These are caller responsibilities in v0.6.
 See [ROADMAP.md](../ROADMAP.md) for v1.0.
+
+## v1.0: Production-ready (2026-12-14)
+
+| ID | Item | Evidence |
+|---|---|---|
+| P-01 ✅ | Stable APIs and migration policy | `tests/api/`, both API guard tests, `api-stability.md` |
+| P-02 ✅ | Installed artifacts and compatibility | Wheel-through-sdist isolated install; Node 20/22/24 CI |
+| P-03 ✅ | Collector distribution image | Pinned multi-stage build, nonroot/read-only checks, all configs + Jaeger test |
+| P-04 ✅ | Release image provenance and scans | GHCR tagged workflow, SBOM/provenance, Trivy gate |
+| P-05 ✅ | Privacy hardening | Sanitized diagnostics, all-span-payload fallback, prototype-safe ingestion, Collector error propagation |
+| P-06 ✅ | Security maintenance | Locked dependency audits, CodeQL, Dependabot, documented trust boundaries |
+| P-07 ✅ | Measured benchmarks | Python/TypeScript scripts and raw 1.0 results with explicit limits |
+| P-08 ✅ | Production references and operations | Three architectures, offline ECS request contract, canary and rollback guidance |
+| P-09 ✅ | Coordinated release | Version consistency guard; immutable release and registry verification procedure |
+
+Deferred items from earlier milestones remain enhancements. Live AWS canaries belong to each
+deployment; microbenchmarks do not prove the application-level 5% latency target. The initial image
+is Linux amd64; other architectures require native testing before publication.
