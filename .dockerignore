@@ -1,0 +1,6 @@
+**
+!collector/
+!collector/Dockerfile
+!collector/builder-config.yaml
+!collector/config/
+!collector/config/*.yaml

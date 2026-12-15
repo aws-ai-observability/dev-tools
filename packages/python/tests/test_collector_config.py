@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import fnmatch
 import json
+import os
 import subprocess
 import time
 import urllib.error
@@ -30,7 +31,9 @@ CHECKED_IN = [
     *sorted(CONFIG_DIR.glob("*.yaml")),
     REPO / "examples" / "collector-routing" / "tempo-jaeger.yaml",
 ]
-COLLECTOR_IMAGE = "otel/opentelemetry-collector-contrib:0.166.0"
+COLLECTOR_IMAGE = os.environ.get(
+    "AOA_COLLECTOR_IMAGE", "otel/opentelemetry-collector-contrib:0.166.0"
+)
 JAEGER_IMAGE = "cr.jaegertracing.io/jaegertracing/jaeger:2.23.0"
 runner = CliRunner()
 
