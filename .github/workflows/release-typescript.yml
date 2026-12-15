@@ -64,7 +64,7 @@ jobs:
           # Leave authentication to npm's GitHub OIDC trusted publisher.
       # Trusted publishing needs npm 11.5.1 or later.
       - run: npm install -g npm@latest
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: package
       - name: Skip a version that is already on npm
