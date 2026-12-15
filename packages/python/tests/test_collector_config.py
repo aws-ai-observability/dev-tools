@@ -90,6 +90,10 @@ def test_cloudwatch_endpoints_and_sigv4() -> None:
     cfg = _parse(config.ConfigSpec(("cloudwatch",)))
     traces = cfg["exporters"]["otlphttp/cloudwatch_traces"]
     assert traces["traces_endpoint"] == "https://xray.${env:AWS_REGION}.amazonaws.com/v1/traces"
+    assert traces["headers"] == {
+        "x-aws-log-group": "${env:AGENTIC_OBSERVABILITY_AWS_LOG_GROUP}",
+        "x-aws-log-stream": "default",
+    }
     assert cfg["extensions"]["sigv4auth/xray"] == {"region": "${env:AWS_REGION}", "service": "xray"}
     assert cfg["exporters"]["otlphttp/cloudwatch_logs"]["auth"] == {
         "authenticator": "sigv4auth/logs"

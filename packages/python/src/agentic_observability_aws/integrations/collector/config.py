@@ -73,6 +73,10 @@ BACKENDS: dict[str, Backend] = {
                     "compression": "gzip",
                     "traces_endpoint": "https://xray.${env:AWS_REGION}.amazonaws.com/v1/traces",
                     "auth": {"authenticator": "sigv4auth/xray"},
+                    "headers": {
+                        "x-aws-log-group": "${env:AGENTIC_OBSERVABILITY_AWS_LOG_GROUP}",
+                        "x-aws-log-stream": "default",
+                    },
                 },
                 "otlphttp/cloudwatch_logs": {
                     "compression": "gzip",
