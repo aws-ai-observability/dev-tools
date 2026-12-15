@@ -77,7 +77,7 @@ export function encodeValue(v: AttrValue | undefined): Json {
 }
 
 export function decodeAttributes(items: unknown): Attributes {
-  const out: Attributes = {};
+  const out: Attributes = Object.create(null) as Attributes;
   if (!Array.isArray(items)) return out;
   for (const a of items) {
     if (isObject(a) && "key" in a) out[String(a.key)] = decodeValue(a.value);
