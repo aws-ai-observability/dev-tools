@@ -75,9 +75,18 @@ and [ADR-0011](docs/adr/0011-explicit-outcome-reliability.md). Backlog R-01–R-
 The caller owns complete unsampled execution assembly, once-only delivery and metrics export;
 Application Signals owns production rolling compliance, error budgets and burn rates.
 
-### v1.0: Production-ready
-Stable APIs, Python + TypeScript SDKs, Collector image, benchmarks, security hardening, reference
-architectures.
+### v1.0: Production-ready ✅ (1.0.0, 2026-12-14)
+Stable package-root Python and TypeScript APIs with reviewed compatibility guards and migration
+policy. Pinned multi-stage nonroot Collector image with real-config and Jaeger CI checks, GHCR
+publication, SBOM and provenance. Python wheel isolation and Node 20/22/24 checks; dependency
+and image audits, CodeQL and Dependabot. Fail-closed privacy hardening. Reproducible export-path
+benchmarks in both languages. Production operations, rollout/rollback guidance, three reference
+architectures and an offline API-validated private ECS task template. See the
+[production guide](docs/production.md), [API contract](docs/api-stability.md) and
+[ADR-0012](docs/adr/0012-stable-production-release.md).
+
+Live AWS validation, workload-level latency targets, universal secret detection, multi-architecture
+image publication and previously deferred feature enhancements are not claimed by this milestone.
 
 ## Out of scope
 Proprietary backend, standalone dashboard, agent framework, MCP gateway, inference platform, chaos

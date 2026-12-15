@@ -15,3 +15,4 @@ Format: context, decision, consequences.
 | [0009](0009-completed-trace-behavior.md) | Completed-trace behavioral analysis and upstream tail sampling | Accepted |
 | [0010](0010-offline-chaos-comparison.md) | Offline chaos correlation, degradation comparison and sampled recovery | Accepted |
 | [0011](0011-explicit-outcome-reliability.md) | Explicit outcome SLIs, scoped counters and offline CI reliability gates | Accepted |
+| [0012](0012-stable-production-release.md) | Stable 1.x APIs, reproducible Collector image and production contracts | Accepted |

@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 from conftest import STRANDS_FIXTURES, by_op, load
 
-from agentic_observability_aws.core.model import Event, Span, Status
+from agentic_observability_aws.core.model import Event, Link, Span, Status
 from agentic_observability_aws.processors.normalizer.engine import Report
 from agentic_observability_aws.processors.redactor import redactor as redactor_mod
 from agentic_observability_aws.processors.redactor.detectors import BUILTIN_DETECTORS, find_all
@@ -142,9 +142,16 @@ def test_fails_closed(monkeypatch: pytest.MonkeyPatch) -> None:
     tool = by_op(batch, "execute_tool")[0]
     r = Redactor()
     report = Report()
+    tool.links = [
+        Link(trace_id="1" * 32, span_id="3" * 16, attributes={"custom": "private link payload"})
+    ]
+    tool.status.message = "private status payload"
+    tool.attributes["custom"] = "private attribute payload"
     r.redact(tool, report)
     assert tool.events == []  # every event dropped, including the stack trace
     assert "gen_ai.tool.call.arguments" not in tool.attributes
-    assert tool.attributes["gen_ai.tool.name"] == "failing_inventory_check"  # span kept
+    assert tool.attributes == {}
+    assert tool.status.message == ""
+    assert all(link.attributes == {} for link in tool.links)
     assert r.failures == 1
     assert report.changes[0].detail == {"failures": 1}

@@ -89,14 +89,14 @@ def render(policy: RedactionPolicy = DEFAULT_POLICY) -> str:
         "  # From the default RedactionPolicy (ADR-0004). Do not edit by hand.",
         "  # Pattern detectors and stack-trace path trimming run in the SDK and CLI.",
         f"  {FILTER}:",
-        "    error_mode: ignore",
+        "    error_mode: propagate",
         "    traces:",
         "      spanevent:",
     ]
     lines += [f"        - {_yaml_scalar(c)}" for c in event_conditions(policy)]
     lines += [
         f"  {TRANSFORM}:",
-        "    error_mode: ignore",
+        "    error_mode: propagate",
         "    trace_statements:",
         "      - context: span",
         "        statements:",

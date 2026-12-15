@@ -94,3 +94,13 @@ and see the [chaos guide](../../docs/chaos.md) for schemas, thresholds and measu
 
 See the [v0.6 reliability guide](../../docs/reliability.md) for outcome SLI counters,
 Application Signals SLO request generation, OTel metric emission and offline CI gates.
+
+## Stable 1.x contract
+
+Read the [API/migration guide](https://github.com/aws-ai-observability/dev-tools/blob/main/docs/api-stability.md)
+and [production operations](https://github.com/aws-ai-observability/dev-tools/blob/main/docs/production.md).
+The TypeScript SDK performs synchronous transformation on Node's event loop. Use the batch
+processor, flush/shut down on termination, and measure application latency under representative
+load. Python-only cost/error/Bedrock enrichment is not added by this SDK. Detector failures clear
+all span attributes, events, link attributes and status text; resource/scope metadata and names
+must be content-free at their source.

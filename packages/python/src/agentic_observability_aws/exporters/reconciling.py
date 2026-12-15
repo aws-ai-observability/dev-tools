@@ -51,7 +51,7 @@ class ReconcilingSpanExporter(SpanExporter):
         except Exception:
             # Fail closed: an unprocessed batch may contain unredacted content (ADR-0004).
             self.batch_failures += 1
-            logger.exception("agentic-observability-aws: dropped a batch of %d spans", len(spans))
+            logger.error("agentic-observability-aws: dropped a batch of %d spans", len(spans))
             return SpanExportResult.FAILURE
         return self.exporter.export(out)
 

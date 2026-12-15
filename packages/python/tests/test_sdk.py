@@ -223,3 +223,44 @@ def test_sdk_bridge_round_trip() -> None:
         back = from_readable(to_readable(s))
         s.flags = None  # OTLP span flags are recomputed by the SDK encoder on export
         assert otlp_json.encode_span(back) == otlp_json.encode_span(s)
+
+
+def test_batch_failure_does_not_log_exception_payload(caplog: pytest.LogCaptureFixture) -> None:
+    memory = InMemorySpanExporter()
+    wrapper = ReconcilingSpanExporter(memory)
+
+    def fail(*args: Any) -> Any:
+        raise RuntimeError("private prompt payload")
+
+    wrapper._transform = fail  # type: ignore[method-assign]
+    assert wrapper.export([]) is SpanExportResult.FAILURE
+    assert "private prompt payload" not in caplog.text
+    assert "dropped a batch" in caplog.text
+    assert all(record.exc_info is None for record in caplog.records)
+
+
+@pytest.mark.parametrize("stage", ["normalize", "enrich"])
+def test_pipeline_errors_redact_without_logging_payloads(
+    stage: str, monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
+) -> None:
+    from agentic_observability_aws.core.model import Span
+
+    pipeline = Pipeline()
+    model = Span(
+        trace_id="1" * 32,
+        span_id="2" * 16,
+        name="synthetic",
+        attributes={"gen_ai.input.messages": "private prompt payload"},
+    )
+
+    def fail(*args: Any, **kwargs: Any) -> Any:
+        raise RuntimeError("private prompt payload")
+
+    target = pipeline.engine if stage == "normalize" else pipeline
+    method = "apply" if stage == "normalize" else "_classify"
+    monkeypatch.setattr(target, method, fail)
+    pipeline.process_span(model)
+    assert "gen_ai.input.messages" not in model.attributes
+    assert getattr(pipeline, f"{stage}_failures") == 1
+    assert "private prompt payload" not in caplog.text
+    assert all(record.exc_info is None for record in caplog.records)

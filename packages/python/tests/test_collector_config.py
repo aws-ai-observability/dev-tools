@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import fnmatch
 import json
+import os
 import subprocess
 import time
 import urllib.error
@@ -30,7 +31,9 @@ CHECKED_IN = [
     *sorted(CONFIG_DIR.glob("*.yaml")),
     REPO / "examples" / "collector-routing" / "tempo-jaeger.yaml",
 ]
-COLLECTOR_IMAGE = "otel/opentelemetry-collector-contrib:0.166.0"
+COLLECTOR_IMAGE = os.environ.get(
+    "AOA_COLLECTOR_IMAGE", "otel/opentelemetry-collector-contrib:0.166.0"
+)
 JAEGER_IMAGE = "cr.jaegertracing.io/jaegertracing/jaeger:2.23.0"
 runner = CliRunner()
 
@@ -87,6 +90,10 @@ def test_cloudwatch_endpoints_and_sigv4() -> None:
     cfg = _parse(config.ConfigSpec(("cloudwatch",)))
     traces = cfg["exporters"]["otlphttp/cloudwatch_traces"]
     assert traces["traces_endpoint"] == "https://xray.${env:AWS_REGION}.amazonaws.com/v1/traces"
+    assert traces["headers"] == {
+        "x-aws-log-group": "${env:AGENTIC_OBSERVABILITY_AWS_LOG_GROUP}",
+        "x-aws-log-stream": "default",
+    }
     assert cfg["extensions"]["sigv4auth/xray"] == {"region": "${env:AWS_REGION}", "service": "xray"}
     assert cfg["exporters"]["otlphttp/cloudwatch_logs"]["auth"] == {
         "authenticator": "sigv4auth/logs"
@@ -367,3 +374,9 @@ def test_generated_jaeger_config_end_to_end(tmp_path: Path) -> None:
         assert not {k for k in tags if k in DEFAULT_POLICY.content_attributes}
         events = {f["value"] for log in s["logs"] for f in log["fields"] if f["key"] == "event"}
         assert "gen_ai.client.inference.operation.details" not in events
+
+
+def test_redaction_processor_errors_drop_data() -> None:
+    cfg = _parse(config.ConfigSpec(("tempo",)))
+    for name in (redaction.FILTER, redaction.TRANSFORM):
+        assert cfg["processors"][name]["error_mode"] == "propagate"

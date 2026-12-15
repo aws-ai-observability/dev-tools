@@ -50,3 +50,38 @@ Generate with `collector config --backend tempo --tail-sampling`. See
 [the behavioral guide](../docs/behavior.md#tail-sampling) for annotation, policy semantics,
 trace routing and capacity requirements. `config/ai-tail-sampling.yaml` is a generated reference.
 Sampling is opt-in and runs after content redaction.
+
+## Versioned image
+
+Build from the repository root; Go and OCB run inside the builder stage:
+
+```bash
+docker build -f collector/Dockerfile -t aoa-collector:local .
+docker run --rm --read-only --cap-drop=ALL --security-opt=no-new-privileges \
+  -e AWS_REGION=us-east-1 -e AGENTIC_OBSERVABILITY_AWS_LOG_GROUP=agents \
+  aoa-collector:local validate --config=/etc/otelcol/config.yaml
+```
+
+Tagged releases publish `ghcr.io/aws-ai-observability/agentic-observability-aws-collector:1.0.0`
+for Linux amd64. Deploy by the published digest; tags are convenient discovery names. Build other
+architectures from source and validate in that environment before deployment. Both base image
+manifests and every Collector module are pinned. The runtime is distroless, runs as UID/GID 65532,
+and contains no shell or build tools. The image entrypoint accepts Collector subcommands and a
+replacement `--config`. Mount configuration read-only at `/etc/otelcol/config.yaml` and publish
+only the OTLP ports your private clients need. Use workload credentials, not image-baked keys.
+
+CI builds the actual distribution, validates every checked-in reference config with it, and sends
+a fixture through it to Jaeger. To reproduce after building:
+
+```bash
+cd packages/python
+AOA_INTEGRATION=1 AOA_COLLECTOR_IMAGE=aoa-collector:local uv run pytest \
+  tests/test_collector_config.py -k 'accepts_checked_in_config or generated_jaeger'
+```
+
+The separate upstream-contrib integration suite also uses the file exporter to compare redaction;
+that debugging exporter is deliberately absent from this image. Redaction processors propagate
+errors, dropping affected data rather than passing partially processed content. Name-based trace
+content removal does not sanitize arbitrary logs, resource/scope metadata, span names or every
+possible secret. See the [production guide](../docs/production.md) for trust boundaries, capacity,
+transport security, failure handling and rollout.

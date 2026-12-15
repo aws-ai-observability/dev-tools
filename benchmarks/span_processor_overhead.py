@@ -76,6 +76,8 @@ def main() -> None:
     ap.add_argument("--rounds", type=int, default=200)
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
+    if args.rounds < 2:
+        ap.error("--rounds must be at least 2")
 
     spans = fixture_spans()
     configs: dict[str, PipelineConfig | None] = {

@@ -76,3 +76,15 @@ describe("OTLP/JSON codec", () => {
     expect(readFileSync(join(FIXTURES, "README.md"), "utf8")).toContain("fixture");
   });
 });
+
+
+it("treats prototype-shaped attribute keys as data", () => {
+  const attrs = otlpJson.decodeAttributes([
+    {key: "__proto__", value: {kvlistValue: {values: [{key: "injected", value: {boolValue: true}}]}}},
+    {key: "constructor", value: {stringValue: "telemetry"}},
+  ]);
+  expect(Object.getPrototypeOf(attrs)).toBeNull();
+  expect(Object.hasOwn(attrs, "__proto__")).toBe(true);
+  expect(attrs.injected).toBeUndefined();
+  expect(otlpJson.decodeAttributes(otlpJson.encodeAttributes(attrs))).toEqual(attrs);
+});

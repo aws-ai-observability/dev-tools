@@ -1,0 +1,28 @@
+{
+  "conditions": {
+    "node": "v22.23.5",
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "AMD Ryzen 5 7640HS w/ Radeon 760M Graphics",
+    "cpus": 12,
+    "version": "1.0.0",
+    "rounds": 300,
+    "spans_per_round": 80,
+    "workload": "80 independent synthetic model spans, one content event and email attribute each"
+  },
+  "results": {
+    "baseline": {
+      "p50_us": 0.09000000000014552,
+      "p95_us": 0.4710000000045511,
+      "p99_us": 0.7819999999867377,
+      "batch_mean_us": 0.09724029166666882
+    },
+    "pipeline": {
+      "p50_us": 7.363999999995485,
+      "p95_us": 13.304999999945721,
+      "p99_us": 18.994999999961237,
+      "batch_mean_us": 8.073201291666633
+    },
+    "added_p95_us": 12.83399999994117
+  }
+}

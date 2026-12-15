@@ -31,7 +31,7 @@ function toHrTime(ns: bigint): HrTime {
 }
 
 function copyAttributes(attrs: OtelAttributes | undefined): Attributes {
-  const out: Attributes = {};
+  const out: Attributes = Object.create(null) as Attributes;
   for (const [k, v] of Object.entries(attrs ?? {})) {
     if (v === undefined) continue;
     out[k] = Array.isArray(v) ? [...(v as AttrValue[])] : (v as AttrValue);
@@ -45,7 +45,7 @@ function isOtelScalar(v: unknown): v is string | number | boolean {
 
 /** Back to OpenTelemetry JS attribute values: primitives and homogeneous primitive arrays. */
 function toOtelAttributes(attrs: Attributes): OtelAttributes {
-  const out: OtelAttributes = {};
+  const out: OtelAttributes = Object.create(null) as OtelAttributes;
   for (const [k, v] of Object.entries(attrs)) {
     if (isOtelScalar(v)) out[k] = v;
     else if (typeof v === "bigint") out[k] = Number(v);
@@ -152,10 +152,10 @@ export class ReconcilingSpanExporter implements SpanExporter {
     let out: ReadableSpan[];
     try {
       out = this.transform(spans);
-    } catch (error) {
+    } catch {
       // Fail closed: an unprocessed batch may contain unredacted content (ADR-0004).
       this.batchFailures += 1;
-      resultCallback({ code: FAILED, error: error as Error });
+      resultCallback({ code: FAILED, error: new Error("agentic-observability-aws: batch processing failed") });
       return;
     }
     this.exporter.export(out, resultCallback);

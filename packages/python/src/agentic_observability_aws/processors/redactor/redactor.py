@@ -8,8 +8,8 @@ Two mechanisms run together:
 * **By pattern**: every remaining string value is scanned with the detectors and matches are
   masked. Exception stack traces are scanned too, and their file paths cut to the basename.
 
-If redacting a span raises, the span is kept but every content attribute and *every* event is
-dropped, and ``agentic_observability_aws.redaction.failures`` is incremented (fail closed).
+If redacting a span raises, all span attributes, link attributes, status text and events
+are dropped, and ``agentic_observability_aws.redaction.failures`` is incremented (fail closed).
 """
 
 from __future__ import annotations
@@ -146,8 +146,10 @@ class Redactor:
 
     def _fail_closed(self, span: Span) -> None:
         span.events = []
-        for k in [k for k in span.attributes if self._content_attrs.matches(k)]:
-            del span.attributes[k]
+        span.attributes = {}
+        span.status.message = ""
+        for link in span.links:
+            link.attributes = {}
 
     def _count_failure(self) -> None:
         try:

@@ -69,7 +69,7 @@ processors:
   # From the default RedactionPolicy (ADR-0004). Do not edit by hand.
   # Pattern detectors and stack-trace path trimming run in the SDK and CLI.
   filter/content_events:
-    error_mode: ignore
+    error_mode: propagate
     traces:
       spanevent:
         - 'IsMatch(name, "^gen_ai\\..*\\.message$")'
@@ -78,7 +78,7 @@ processors:
         - 'IsMatch(name, "^gen_ai\\.content\\.prompt$")'
         - 'IsMatch(name, "^gen_ai\\.content\\.completion$")'
   transform/redact:
-    error_mode: ignore
+    error_mode: propagate
     trace_statements:
       - context: span
         statements:
@@ -126,6 +126,9 @@ exporters:
     traces_endpoint: https://xray.${env:AWS_REGION}.amazonaws.com/v1/traces
     auth:
       authenticator: sigv4auth/xray
+    headers:
+      x-aws-log-group: ${env:AGENTIC_OBSERVABILITY_AWS_LOG_GROUP}
+      x-aws-log-stream: default
   otlphttp/cloudwatch_logs:
     compression: gzip
     logs_endpoint: https://logs.${env:AWS_REGION}.amazonaws.com/v1/logs

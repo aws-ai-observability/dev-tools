@@ -1,0 +1,49 @@
+{
+  "conditions": {
+    "python": "3.14.7",
+    "implementation": "CPython",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "cpus": 12,
+    "opentelemetry-sdk": "1.45.2",
+    "agentic-observability-aws": "1.0.0",
+    "spans_per_round": 80,
+    "rounds": 300
+  },
+  "results": [
+    {
+      "config": "baseline (in-memory exporter)",
+      "p50_us": 0.171,
+      "p95_us": 0.191,
+      "p99_us": 0.24,
+      "batch_mean_us": 0.00798625
+    },
+    {
+      "config": "normalize only",
+      "p50_us": 17.683,
+      "p95_us": 24.16495,
+      "p99_us": 29.4239,
+      "batch_mean_us": 16.179547875,
+      "added_p95_us": 23.973950000000002,
+      "added_batch_mean_us": 16.171561625000002
+    },
+    {
+      "config": "v0.1 default (normalize + enrich + redact)",
+      "p50_us": 34.904,
+      "p95_us": 61.961949999999995,
+      "p99_us": 131.8208,
+      "batch_mean_us": 39.51621320833333,
+      "added_p95_us": 61.77094999999999,
+      "added_batch_mean_us": 39.50822695833333
+    },
+    {
+      "config": "v0.2 default (+ classify, fingerprint, cost)",
+      "p50_us": 36.938,
+      "p95_us": 68.4245,
+      "p99_us": 140.87789999999998,
+      "batch_mean_us": 41.115187875000004,
+      "added_p95_us": 68.23349999999999,
+      "added_batch_mean_us": 41.107201625
+    }
+  ]
+}

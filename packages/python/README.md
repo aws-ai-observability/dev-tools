@@ -60,3 +60,8 @@ and see the [chaos guide](../../docs/chaos.md) for schemas, thresholds and measu
 
 See the [v0.6 reliability guide](../../docs/reliability.md) for outcome SLI counters,
 Application Signals SLO request generation, OTel metric emission and offline CI gates.
+
+Version 1.x stabilizes the package-root API. Read the
+[API and migration contract](https://github.com/aws-ai-observability/dev-tools/blob/main/docs/api-stability.md)
+and [production operations guide](https://github.com/aws-ai-observability/dev-tools/blob/main/docs/production.md)
+before rollout. Python-only integrations and trust boundaries are documented there.

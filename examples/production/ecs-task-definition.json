@@ -1,0 +1,34 @@
+{
+  "family": "agentic-observability-aws-collector",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "512",
+  "memory": "1024",
+  "taskRoleArn": "arn:aws:iam::REPLACE_ACCOUNT_ID:role/aoa-collector",
+  "executionRoleArn": "arn:aws:iam::REPLACE_ACCOUNT_ID:role/aoa-collector-execution",
+  "runtimePlatform": {"cpuArchitecture": "X86_64", "operatingSystemFamily": "LINUX"},
+  "containerDefinitions": [
+    {
+      "name": "collector",
+      "image": "ghcr.io/aws-ai-observability/agentic-observability-aws-collector@sha256:REPLACE_IMAGE_DIGEST",
+      "essential": true,
+      "user": "65532:65532",
+      "readonlyRootFilesystem": true,
+      "linuxParameters": {"capabilities": {"drop": ["ALL"]}},
+      "stopTimeout": 60,
+      "portMappings": [{"containerPort": 4318, "protocol": "tcp"}],
+      "environment": [
+        {"name": "AWS_REGION", "value": "REPLACE_REGION"},
+        {"name": "AGENTIC_OBSERVABILITY_AWS_LOG_GROUP", "value": "/ai/agents"}
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/aoa-collector",
+          "awslogs-region": "REPLACE_REGION",
+          "awslogs-stream-prefix": "collector"
+        }
+      }
+    }
+  ]
+}

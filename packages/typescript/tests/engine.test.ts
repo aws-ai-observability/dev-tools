@@ -93,3 +93,8 @@ describe("Pipeline", () => {
     expect(s.attributes["gen_ai.input.messages"]).toBe("x");
   });
 });
+
+
+it.each([0, -1, 1.5, Infinity, NaN, Number.MAX_SAFE_INTEGER + 1])("rejects unsafe trace capacity %s", (maxTraces) => {
+  expect(() => new Pipeline({maxTraces})).toThrow(RangeError);
+});
